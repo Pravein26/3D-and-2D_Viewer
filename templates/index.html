@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STEP Measure Viewer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "{{ url_for('static', filename='vendor/three/three.module.js') }}",
+      "three/addons/": "{{ url_for('static', filename='vendor/three/') }}"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <strong class="brand">STEP Measure</strong>
+    <input type="file" id="fileInput" accept=".step,.stp" hidden>
+    <button class="btn primary" id="btnOpen">Open STEP file</button>
+    <span class="file-name" id="fileName">No file open</span>
+    <span class="status" id="status">Ready</span>
+    <div class="views" role="group" aria-label="Views">
+      <button class="btn small" data-view="fit">Fit</button>
+      <button class="btn small" data-view="iso">Iso</button>
+      <button class="btn small" data-view="top">Top</button>
+      <button class="btn small" data-view="front">Front</button>
+      <button class="btn small" data-view="right">Right</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <nav class="tools" aria-label="Measurement tools">
+      <button class="tool active" data-tool="inspect">
+        <span class="t-name">Inspect face</span>
+        <span class="t-desc">Click any face. Holes report diameter and depth.</span>
+      </button>
+      <button class="tool" data-tool="hole">
+        <span class="t-name">Hole diameter and depth</span>
+        <span class="t-desc">Click the wall of a hole.</span>
+      </button>
+      <button class="tool" data-tool="s2h">
+        <span class="t-name">Surface to hole</span>
+        <span class="t-desc">Flat face, then the wall of a hole.</span>
+      </button>
+      <button class="tool" data-tool="h2h">
+        <span class="t-name">Hole to hole</span>
+        <span class="t-desc">Wall of hole A, then wall of hole B.</span>
+      </button>
+      <button class="tool" data-tool="f2f">
+        <span class="t-name">Face to face</span>
+        <span class="t-desc">Two faces. Exact minimum distance.</span>
+      </button>
+      <button class="tool" data-tool="p2p">
+        <span class="t-name">Point to point</span>
+        <span class="t-desc">Two points, snapped to vertices, edges or the exact surface.</span>
+      </button>
+      <button class="tool clear" id="btnClear">Clear all measurements</button>
+    </nav>
+
+    <section class="stage" id="stage">
+      <div id="viewer"></div>
+      <div class="hint" id="hint"></div>
+      <div id="labels"></div>
+      <div class="empty" id="empty">
+        <p>Open a STEP file exported from NX to measure on its exact geometry.</p>
+        <button class="btn primary" id="btnOpen2">Open STEP file</button>
+      </div>
+      <div class="loading" id="loading"><div class="spinner"></div><span id="loadingText">Loading…</span></div>
+      <div class="toast" id="toast" role="alert"></div>
+    </section>
+
+    <aside class="side">
+      <section class="block">
+        <h2>Parts <span class="count" id="partCount">0</span></h2>
+        <div class="part-list" id="partList"></div>
+      </section>
+      <section class="block grow">
+        <h2>Measurements <span class="count" id="resultCount">0</span></h2>
+        <div class="results" id="results">
+          <p class="muted">Results appear here. Values are computed on the exact B-rep, in the units of the STEP file (millimetres).</p>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
