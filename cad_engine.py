@@ -1,15 +1,3 @@
-"""
-cad_engine.py - exact B-rep measurement engine (Open CASCADE via OCP).
-
-The browser only DISPLAYS a tessellated copy of the model. Every triangle is
-tagged with the id of the exact B-rep face it came from. All numbers (diameter,
-depth, distances) are computed here on the exact geometry, so they do not
-depend on tessellation quality or on where exactly the user clicked.
-
-Units: whatever the STEP file is converted to by Open CASCADE (default: mm).
-Coordinates are returned in the model's own coordinate system (no axis swap),
-so they can be compared directly with NX.
-"""
 import math
 import threading
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>STEP Measure Viewer</title>
+  <title>3D_STEP_Viewer</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <script type="importmap">
   {
@@ -16,7 +16,7 @@
 </head>
 <body>
   <header class="topbar">
-    <strong class="brand">STEP Measure</strong>
+    <strong class="brand">3D_STEP_Viewer</strong>
     <input type="file" id="fileInput" accept=".step,.stp" hidden>
     <button class="btn primary" id="btnOpen">Open STEP file</button>
     <span class="file-name" id="fileName">No file open</span>
@@ -64,7 +64,7 @@
       <div class="hint" id="hint"></div>
       <div id="labels"></div>
       <div class="empty" id="empty">
-        <p>Open a STEP file exported from NX to measure on its exact geometry.</p>
+        <p>Open a STEP file from your Library .</p>
         <button class="btn primary" id="btnOpen2">Open STEP file</button>
       </div>
       <div class="loading" id="loading"><div class="spinner"></div><span id="loadingText">Loading…</span></div>
@@ -79,7 +79,7 @@
       <section class="block grow">
         <h2>Measurements <span class="count" id="resultCount">0</span></h2>
         <div class="results" id="results">
-          <p class="muted">Results appear here. Values are computed on the exact B-rep, in the units of the STEP file (millimetres).</p>
+          <p class="muted">Results appear here in (Millimetres).</p>
         </div>
       </section>
     </aside>

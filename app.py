@@ -1,9 +1,3 @@
-"""
-Exact-measurement 3D viewer (STEP + Open CASCADE).
-
-Run:   python app.py        ->  http://127.0.0.1:5001
-Independent of the original GLB viewer (different folder, different port).
-"""
 import os
 import time
 import uuid
