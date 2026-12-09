@@ -1,3 +1,38 @@
+@font-face {
+  font-family: 'beachday';
+  src: url("../fonts/ProductSans-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'beachday';
+  src: url("../fonts/ProductSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'beachday';
+  src: url("../fonts/ProductSans-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'beachday';
+  src: url("../fonts/ProductSans-Bold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'beachday';
+  src: url("../fonts/ProductSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
 :root {
   --bg: #14171b;
   --panel: #1b1f24;
@@ -10,7 +45,7 @@
   --dim: #ffd24a;
   --ok: #3ddc97;
   --danger: #ff6b6b;
-  --ui: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --ui: 'beachday', sans-serif;
   --num: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
 }
 
@@ -159,7 +194,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .block { padding: 12px; border-bottom: 1px solid var(--line); }
 .block.grow { flex: 1; min-height: 0; overflow-y: auto; border-bottom: none; }
+.block-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.block-head h2 { margin-bottom: 0; }
 .block h2 { font-size: 13px; font-weight: 650; margin-bottom: 8px; }
+.part-actions { display: flex; gap: 6px; }
 .count { color: var(--muted); font-weight: 400; margin-left: 4px; }
 .muted { color: var(--muted); line-height: 1.45; }
 
@@ -191,6 +229,31 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rows { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin-top: 6px; font-size: 12px; }
 .rows .k { color: var(--muted); }
 .rows .v { font-family: var(--num); text-align: right; overflow-wrap: anywhere; }
+
+/* ---------- right-click context menu ---------- */
+.ctx-menu {
+  position: fixed;
+  z-index: 9999;
+  min-width: 180px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .55);
+  padding: 4px 0;
+  display: none;
+}
+.ctx-menu.open { display: block; }
+.ctx-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+}
+.ctx-menu button:hover { background: var(--panel-2); }
 
 @media (max-width: 1000px) {
   .tools { width: 180px; }

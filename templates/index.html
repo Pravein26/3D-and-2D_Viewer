@@ -73,7 +73,12 @@
 
     <aside class="side">
       <section class="block">
-        <h2>Parts <span class="count" id="partCount">0</span></h2>
+        <div class="block-head">
+          <h2>Parts <span class="count" id="partCount">0</span></h2>
+          <div class="part-actions">
+            <button class="btn small" id="btnShowAll" type="button">Show all</button>
+          </div>
+        </div>
         <div class="part-list" id="partList"></div>
       </section>
       <section class="block grow">
@@ -84,6 +89,11 @@
       </section>
     </aside>
   </main>
+
+  <div class="ctx-menu" id="ctxMenu" role="menu">
+    <button type="button" id="ctxHide">Hide this part</button>
+    <button type="button" id="ctxShowOnly">Show only this part</button>
+  </div>
 
   <script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>

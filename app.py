@@ -38,7 +38,13 @@ def _too_big(_):
 
 
 @app.route("/")
-def index():
+def intro():
+    """Splash / intro page – shows for ~6 seconds then redirects to main app."""
+    return render_template("intro.html")
+
+
+@app.route("/app")
+def main_app():
     return render_template("index.html")
 
 

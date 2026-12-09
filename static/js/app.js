@@ -35,7 +35,10 @@ headlight.target.position.set(0, 0, -1);
 camera.add(headlight, headlight.target);
 
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = false;
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.autoRotate = false;
+controls.enableZoom = false;
 
 let dirty = true;
 const requestRender = () => { dirty = true; };
@@ -68,6 +71,9 @@ let hoverMesh = null;
 let activeMesh = null;
 let activeId = null;
 const pickMeshes = [];
+const undoStack = [];
+const MAX_UNDO = 40;
+let partCheckboxes = [];
 
 const TOOLS = {
   inspect: { name: 'Inspect face', steps: [{ need: 'any', hint: 'Click a face to inspect it.' }] },
@@ -152,6 +158,9 @@ async function openFile(file) {
 }
 
 function disposeModel() {
+  hideCtxMenu();
+  undoStack.length = 0;
+  partCheckboxes = [];
   clearResults();
   resetPicks();
   clearHover();
@@ -222,13 +231,18 @@ function setView(name) {
   if (name === 'fit') dir = camera.position.clone().sub(controls.target).normalize();
   else dir = new THREE.Vector3(...dirs[name]).normalize();
   const dist = model.diag * 1.15;
-  camera.near = model.diag / 500;
+  camera.near = Math.max(0.01, model.diag / 5000);
   camera.far = model.diag * 60;
   camera.updateProjectionMatrix();
   controls.target.copy(model.center);
+  controls.minDistance = Math.max(model.diag * 0.002, 0.01);
+  controls.maxDistance = model.diag * 30;
   camera.position.copy(model.center).addScaledVector(dir, dist);
   camera.lookAt(model.center);
+  const wasDamping = controls.enableDamping;
+  controls.enableDamping = false;
   controls.update();
+  controls.enableDamping = wasDamping;
   requestRender();
 }
 
@@ -320,13 +334,55 @@ function processHover() {
 }
 
 let down = null;
-renderer.domElement.addEventListener('pointerdown', (ev) => { down = { x: ev.clientX, y: ev.clientY }; });
+let rightDown = null;
+renderer.domElement.addEventListener('pointerdown', (ev) => {
+  if (ev.button === 0) down = { x: ev.clientX, y: ev.clientY };
+  else if (ev.button === 2) rightDown = { x: ev.clientX, y: ev.clientY };
+});
 renderer.domElement.addEventListener('pointerup', (ev) => {
   if (!down || ev.button !== 0) return;
   const moved = Math.hypot(ev.clientX - down.x, ev.clientY - down.y);
   down = null;
   if (moved < 5) handleClick(ev);
 });
+
+/* ------------------------------------------------------------------ smart zoom toward cursor */
+function onWheel(ev) {
+  ev.preventDefault();
+  if (!model) return;
+  const rect = renderer.domElement.getBoundingClientRect();
+  ndc.set(((ev.clientX - rect.left) / rect.width) * 2 - 1, -((ev.clientY - rect.top) / rect.height) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+
+  let targetPoint = null;
+  const meshes = model.partMeshes.filter((m) => m.visible);
+  const hits = raycaster.intersectObjects(meshes, false);
+
+  if (hits.length > 0) {
+    targetPoint = hits[0].point.clone();
+  } else {
+    const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(
+      camera.getWorldDirection(new THREE.Vector3()).negate(),
+      controls.target
+    );
+    targetPoint = new THREE.Vector3();
+    if (!raycaster.ray.intersectPlane(plane, targetPoint)) {
+      targetPoint = controls.target.clone();
+    }
+  }
+
+  const factor = ev.deltaY > 0 ? 1.12 : 0.88;
+  const offset = camera.position.clone().sub(targetPoint);
+  offset.multiplyScalar(factor);
+  camera.position.copy(targetPoint).add(offset);
+
+  const targetOffset = controls.target.clone().sub(targetPoint);
+  targetOffset.multiplyScalar(factor);
+  controls.target.copy(targetPoint).add(targetOffset);
+  controls.update();
+  requestRender();
+}
+renderer.domElement.addEventListener('wheel', onWheel, { passive: false });
 
 /* ------------------------------------------------------------------ measuring */
 function resetPicks() {
@@ -538,23 +594,146 @@ function renderResults() {
   }
 }
 
-/* ------------------------------------------------------------------ parts list */
+/* ------------------------------------------------------------------ parts list & visibility */
+function syncPartCheckboxes() {
+  if (!model) return;
+  model.partMeshes.forEach((m, i) => {
+    if (partCheckboxes[i]) partCheckboxes[i].checked = m.visible;
+  });
+}
+
+function changeVisibility(label, mutate) {
+  if (!model || !model.partMeshes.length) return false;
+  const before = model.partMeshes.map((m) => m.visible);
+  mutate();
+  if (!model.partMeshes.some((m, i) => m.visible !== before[i])) return false;
+
+  undoStack.push({ label, vis: before });
+  if (undoStack.length > MAX_UNDO) undoStack.shift();
+
+  clearHover();
+  syncPartCheckboxes();
+  requestRender();
+  return true;
+}
+
+function undoVisibility() {
+  const action = undoStack.pop();
+  if (!action || !model || action.vis.length !== model.partMeshes.length) {
+    setStatus('Nothing to undo');
+    return;
+  }
+  model.partMeshes.forEach((m, i) => { m.visible = !!action.vis[i]; });
+  clearHover();
+  syncPartCheckboxes();
+  requestRender();
+  setStatus(`Undo: ${action.label}`);
+}
+
 function renderPartList() {
   const box = $('partList');
   box.replaceChildren();
+  partCheckboxes = [];
   $('partCount').textContent = String(model.meta.parts.length);
   model.meta.parts.forEach((p, i) => {
     const row = el('label', 'part-row');
     const cb = document.createElement('input');
     cb.type = 'checkbox';
-    cb.checked = true;
-    cb.onchange = () => { model.partMeshes[i].visible = cb.checked; requestRender(); };
+    cb.checked = model.partMeshes[i].visible;
+    cb.onchange = () => {
+      const next = cb.checked;
+      cb.checked = !next; // let changeVisibility set final state & record undo
+      changeVisibility(next ? `show ${p.name}` : `hide ${p.name}`, () => {
+        model.partMeshes[i].visible = next;
+      });
+    };
+    partCheckboxes.push(cb);
     const sw = el('span', 'swatch');
     sw.style.background = '#' + PART_COLORS[i % PART_COLORS.length].toString(16).padStart(6, '0');
     row.append(cb, sw, el('span', '', `${p.name} (${p.faces.length} faces)`));
     box.appendChild(row);
   });
 }
+
+/* ------------------------------------------------------------------ right-click context menu */
+const ctxMenu = $('ctxMenu');
+const ctxHide = $('ctxHide');
+const ctxShowOnly = $('ctxShowOnly');
+let ctxPartIdx = -1;
+
+function hideCtxMenu() {
+  ctxMenu.classList.remove('open');
+  ctxPartIdx = -1;
+}
+
+function showCtxMenu(clientX, clientY, partIdx) {
+  ctxPartIdx = partIdx;
+  ctxMenu.classList.add('open');
+  const w = ctxMenu.offsetWidth;
+  const h = ctxMenu.offsetHeight;
+  const x = Math.min(clientX, window.innerWidth - w - 4);
+  const y = Math.min(clientY, window.innerHeight - h - 4);
+  ctxMenu.style.left = Math.max(0, x) + 'px';
+  ctxMenu.style.top = Math.max(0, y) + 'px';
+}
+
+renderer.domElement.addEventListener('contextmenu', (ev) => {
+  ev.preventDefault();
+  const moved = rightDown ? Math.hypot(ev.clientX - rightDown.x, ev.clientY - rightDown.y) : 0;
+  rightDown = null;
+  if (moved >= 5 || !model) { hideCtxMenu(); return; }
+
+  const rect = renderer.domElement.getBoundingClientRect();
+  ndc.set(((ev.clientX - rect.left) / rect.width) * 2 - 1, -((ev.clientY - rect.top) / rect.height) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+  const meshes = model.partMeshes.filter((m) => m.visible);
+  const hits = raycaster.intersectObjects(meshes, false);
+  if (!hits.length) { hideCtxMenu(); return; }
+
+  const partIdx = hits[0].object.userData.part;
+  if (partIdx === undefined || partIdx < 0) { hideCtxMenu(); return; }
+  showCtxMenu(ev.clientX, ev.clientY, partIdx);
+});
+
+document.addEventListener('pointerdown', (ev) => {
+  if (!ctxMenu.contains(ev.target)) hideCtxMenu();
+});
+document.addEventListener('wheel', hideCtxMenu, { passive: true });
+
+ctxHide.onclick = (ev) => {
+  ev.stopPropagation();
+  if (model && ctxPartIdx >= 0 && model.partMeshes[ctxPartIdx]) {
+    const idx = ctxPartIdx;
+    const name = model.meta.parts[idx].name;
+    changeVisibility('hide this part', () => {
+      model.partMeshes[idx].visible = false;
+    });
+    setStatus(`Hidden: ${name}`);
+  }
+  hideCtxMenu();
+};
+
+ctxShowOnly.onclick = (ev) => {
+  ev.stopPropagation();
+  if (model && ctxPartIdx >= 0 && model.partMeshes[ctxPartIdx]) {
+    const keep = ctxPartIdx;
+    const name = model.meta.parts[keep].name;
+    changeVisibility('show only this part', () => {
+      model.partMeshes.forEach((m, i) => { m.visible = i === keep; });
+    });
+    setStatus(`Showing only: ${name}`);
+  }
+  hideCtxMenu();
+};
+
+$('btnShowAll').onclick = () => {
+  if (!model) return;
+  if (changeVisibility('show all parts', () => {
+    model.partMeshes.forEach((m) => { m.visible = true; });
+  })) {
+    setStatus('All parts shown');
+  }
+};
 
 /* ------------------------------------------------------------------ labels + render loop */
 const tmp = new THREE.Vector3();
@@ -575,6 +754,7 @@ function updateLabels() {
 
 function loop() {
   requestAnimationFrame(loop);
+  if (controls.update()) dirty = true;
   if (!dirty) return;
   dirty = false;
   renderer.render(scene, camera);
@@ -599,4 +779,16 @@ document.querySelectorAll('.tool[data-tool]').forEach((b) => {
 });
 $('btnClear').onclick = () => { clearResults(); resetPicks(); };
 document.querySelectorAll('[data-view]').forEach((b) => { b.onclick = () => setView(b.dataset.view); });
-window.addEventListener('keydown', (e) => { if (e.key === 'Escape') resetPicks(); });
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if (ctxMenu.classList.contains('open')) hideCtxMenu();
+    else resetPicks();
+    return;
+  }
+  if ((e.ctrlKey || e.metaKey) && (e.key || '').toLowerCase() === 'z' && !e.shiftKey) {
+    const t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    e.preventDefault();
+    undoVisibility();
+  }
+});

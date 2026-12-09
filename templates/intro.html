@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>3D Viewer – Loading</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @font-face {
+      font-family: 'beachday';
+      src: url("{{ url_for('static', filename='fonts/ProductSans-Regular.ttf') }}") format('truetype');
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: 'beachday';
+      src: url("{{ url_for('static', filename='fonts/ProductSans-Bold.ttf') }}") format('truetype');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    /* Palette shared with the main viewer page */
+    :root {
+      --bg: #0a0a0a;
+      --panel: #1e1e1e;
+      --line: #333;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --blue: #60a5fa;
+      --blue-strong: #2563eb;
+      --violet: #a78bfa;
+      --amber: #fbbf24;
+      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'beachday', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ---------- Background layers ---------- */
+    #gl {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block;
+    }
+
+    .glow {
+      position: fixed;
+      left: 50%;
+      top: 46%;
+      width: min(720px, 90vw);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(59,130,246,0.14) 0%, transparent 68%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,0.65) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* CAD-style corner ticks */
+    .corner {
+      position: fixed;
+      width: 16px;
+      height: 16px;
+      border: 1px solid #3a3a3a;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .corner.tl { top: 22px; left: 22px; border-right: 0; border-bottom: 0; }
+    .corner.tr { top: 22px; right: 22px; border-left: 0; border-bottom: 0; }
+    .corner.bl { bottom: 22px; left: 22px; border-right: 0; border-top: 0; }
+    .corner.br { bottom: 22px; right: 22px; border-left: 0; border-top: 0; }
+
+    /* Floating dimension readout (positioned from the 3D scene) */
+    .dim-label {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 3;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--amber);
+      background: rgba(15,15,15,0.9);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 4px 9px;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      will-change: transform, opacity;
+    }
+
+    /* ---------- Foreground ---------- */
+    .intro {
+      position: relative;
+      z-index: 4;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: clamp(36px, 8vh, 72px) 24px clamp(30px, 6vh, 56px);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    h1 .word { display: inline-block; }
+    h1 .word + .word { margin-left: 0.3em; }
+    h1 .accent { color: var(--blue); }
+
+    /* per-letter mask used by the GSAP reveal */
+    .ch {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: top;
+      padding-bottom: 0.12em;
+    }
+    .ch > span { display: inline-block; will-change: transform; }
+
+    .foot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(22px, 4.5vh, 40px);
+      width: 100%;
+    }
+
+    .logos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(1.2rem, 3vw, 2.4rem);
+    }
+
+    .logo img {
+      display: block;
+      max-height: clamp(56px, 11vh, 140px);
+      max-width: min(280px, 38vw);
+      object-fit: contain;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+      transition: transform 0.3s ease;
+    }
+    .logo img:hover { transform: scale(1.04); }
+
+    .sep {
+      width: 1px;
+      height: clamp(36px, 7vh, 64px);
+      background: linear-gradient(to bottom, transparent, #444, transparent);
+    }
+
+    .loader { width: min(260px, 70vw); }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .pct {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text);
+      min-width: 4ch;
+      text-align: right;
+    }
+
+    .bar {
+      height: 3px;
+      background: #262626;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      width: 100%;
+      transform: scaleX(0);
+      transform-origin: left center;
+      background: linear-gradient(90deg, var(--blue-strong), var(--violet));
+      border-radius: 3px;
+      box-shadow: 0 0 12px rgba(96,165,250,0.55);
+    }
+
+    /* page-exit curtain – matches the main viewer background */
+    .curtain {
+      position: fixed;
+      inset: 0;
+      background: #14171b;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    @media (max-width: 600px) {
+      .corner { width: 12px; height: 12px; }
+      .corner.tl, .corner.tr { top: 14px; }
+      .corner.bl, .corner.br { bottom: 14px; }
+      .corner.tl, .corner.bl { left: 14px; }
+      .corner.tr, .corner.br { right: 14px; }
+    }
+  </style>
+</head>
+<body data-next="{{ url_for('main_app') }}">
+
+  <canvas id="gl"></canvas>
+  <div class="glow"></div>
+  <div class="vignette"></div>
+
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <div class="dim-label" id="dimLabel">0.00 mm</div>
+
+  <main class="intro" id="intro">
+    <header>
+      <h1 id="title" aria-label="3D Viewer">
+        <span class="word accent" aria-hidden="true">3D</span><span class="word" aria-hidden="true">Viewer</span>
+      </h1>
+    </header>
+
+    <footer class="foot">
+      <div class="logos">
+        <!-- Plastmoldtek logo -->
+        <div class="logo">
+          <img
+            src="{{ url_for('static', filename='images/plastmoldtek_logo-removebg-preview.png') }}"
+            alt="Plastmoldtek"
+          >
+        </div>
+
+        <span class="sep"></span>
+
+        <!-- Second logo -->
+        <div class="logo">
+          <img
+            src="{{ url_for('static', filename='images/login_footer.png') }}"
+            alt="Partner Logo"
+          >
+        </div>
+      </div>
+
+      <div class="loader" id="loader">
+        <div class="meta">
+          <span id="status">Initializing renderer</span>
+          <span class="pct"><span id="pct">0</span>%</span>
+        </div>
+        <div class="bar"><div class="fill" id="fill"></div></div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="curtain" id="curtain"></div>
+
+  <!-- GSAP (classic script: runs the whole UI timeline, independent of WebGL) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <script>
+    (function () {
+      var next = document.body.dataset.next;
+      var left = false;
+      function go() {
+        if (left) return;
+        left = true;
+        window.location.href = next;
+      }
+
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Shared values the Three.js scene reads every frame
+      var S = window.__intro = { assemble: 0, edges: 0, dim: 0, exit: 0, reduce: reduce };
+
+      // If GSAP could not load, still move on after ~6s
+      if (!window.gsap) {
+        setTimeout(go, 6000);
+        return;
+      }
+      // Failsafe in case something stalls
+      setTimeout(go, 9000);
+
+      // Split title into masked letters
+      document.querySelectorAll('#title .word').forEach(function (word) {
+        var text = word.textContent;
+        word.textContent = '';
+        text.split('').forEach(function (c) {
+          var mask = document.createElement('span');
+          mask.className = 'ch';
+          var inner = document.createElement('span');
+          inner.textContent = c;
+          mask.appendChild(inner);
+          word.appendChild(mask);
+        });
+      });
+
+      var statusEl = document.getElementById('status');
+      var pctEl = document.getElementById('pct');
+      var fillEl = document.getElementById('fill');
+      var prog = { v: 0 };
+      var steps = [
+        [0,  'Initializing renderer'],
+        [28, 'Reading geometry'],
+        [58, 'Preparing measurement tools'],
+        [88, 'Almost ready']
+      ];
+      var lastStatus = '';
+      function renderProgress() {
+        var v = prog.v;
+        pctEl.textContent = Math.round(v);
+        gsap.set(fillEl, { scaleX: v / 100 });
+        var label = steps[0][1];
+        for (var i = 0; i < steps.length; i++) if (v >= steps[i][0]) label = steps[i][1];
+        if (label !== lastStatus) { statusEl.textContent = label; lastStatus = label; }
+      }
+
+      // Initial states
+      gsap.set('.ch > span', { yPercent: 115 });
+      gsap.set('.logo', { autoAlpha: 0, y: 18 });
+      gsap.set('.sep', { autoAlpha: 0, scaleY: 0 });
+      gsap.set('#loader', { autoAlpha: 0, y: 10 });
+      gsap.set('.corner', { autoAlpha: 0, scale: 0.6 });
+
+      var tl = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: go });
+
+      tl.to('.corner',      { autoAlpha: 1, scale: 1, duration: 0.8, stagger: 0.08 }, 0)
+        .to('.ch > span',   { yPercent: 0, duration: 1.1, stagger: 0.05, ease: 'expo.out' }, 0.2)
+        .to(S,              { assemble: 1, duration: 2.8, ease: 'power2.inOut' }, 0.2)
+        .to('.logo',        { autoAlpha: 1, y: 0, duration: 1, stagger: 0.2 }, 1.0)
+        .to('.sep',         { autoAlpha: 1, scaleY: 1, duration: 0.8 }, 1.2)
+        .to('#loader',      { autoAlpha: 1, y: 0, duration: 0.6 }, 1.2)
+        .to(S,              { edges: 1, duration: 1.4, ease: 'power1.inOut' }, 2.4)
+        .to(S,              { dim: 1, duration: 1.2, ease: 'power2.inOut' }, 3.4)
+        .to(prog,           { v: 100, duration: 5.0, ease: 'power1.inOut', onUpdate: renderProgress }, 0.3)
+        // exit
+        .to(S,              { exit: 1, duration: 0.7, ease: 'power2.in' }, 5.3)
+        .to('#intro',       { autoAlpha: 0, duration: 0.5, ease: 'power2.in' }, 5.4)
+        .to('.corner',      { autoAlpha: 0, duration: 0.4, ease: 'power2.in' }, 5.4)
+        .to('#curtain',     { autoAlpha: 1, duration: 0.4, ease: 'none' }, 5.6);
+
+      if (reduce) tl.timeScale(2.5);
+    })();
+  </script>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "{{ url_for('static', filename='vendor/three/three.module.js') }}"
+    }
+  }
+  </script>
+
+  <!-- Three.js scene: a wireframe part assembling from particles, then a measurement line between two holes -->
+  <script type="module">
+    import * as THREE from 'three';
+
+    const S = window.__intro || { assemble: 1, edges: 1, dim: 1, exit: 0, reduce: true };
+    const canvas = document.getElementById('gl');
+    const label = document.getElementById('dimLabel');
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    } catch (err) {
+      console.warn('WebGL unavailable, intro continues without 3D.', err);
+    }
+
+    if (renderer) {
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setClearColor(0x000000, 0);
+
+      const COL = { blue: 0x60a5fa, violet: 0xa78bfa, amber: 0xfbbf24, light: 0x93c5fd };
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog(0x0a0a0a, 7, 16);
+
+      const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+
+      // Ground grid (fades out through the fog)
+      const grid = new THREE.GridHelper(16, 32, 0x2a2a2a, 0x1c1c1c);
+      grid.position.y = -0.9;
+      grid.material.transparent = true;
+      grid.material.opacity = 0.7;
+      scene.add(grid);
+
+      // ----- The part -----
+      const part = new THREE.Group();
+      part.position.y = 0.35;
+      scene.add(part);
+
+      const W = 4, H = 0.5, D = 2.6;
+      const holeA = new THREE.Vector3(-1.1, 0, -0.2);
+      const holeB = new THREE.Vector3( 1.0, 0,  0.35);
+      const wireMats = [];
+
+      function addEdges(geo, color, pos) {
+        const mat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0 });
+        const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), mat);
+        if (pos) e.position.copy(pos);
+        part.add(e);
+        wireMats.push(mat);
+      }
+      addEdges(new THREE.BoxGeometry(W, H, D), COL.blue);
+      addEdges(new THREE.CylinderGeometry(0.42, 0.42, H, 48, 1, true), COL.violet, holeA);
+      addEdges(new THREE.CylinderGeometry(0.28, 0.28, H, 48, 1, true), COL.violet, holeB);
+
+      // ----- Particles that assemble into the part's surface -----
+      const N = 2200;
+      const start = new Float32Array(N * 3);
+      const target = new Float32Array(N * 3);
+      const pos = new Float32Array(N * 3);
+      const delay = new Float32Array(N);
+
+      function surfacePoint() {
+        const aTB = W * D, aFB = W * H, aLR = D * H;
+        const total = 2 * (aTB + aFB + aLR);
+        const r = Math.random() * total;
+        let x = (Math.random() - 0.5) * W;
+        let y = (Math.random() - 0.5) * H;
+        let z = (Math.random() - 0.5) * D;
+        if (r < 2 * aTB)                   y = r < aTB ? H / 2 : -H / 2;
+        else if (r < 2 * aTB + 2 * aFB)    z = (r - 2 * aTB) < aFB ? D / 2 : -D / 2;
+        else                               x = (r - 2 * aTB - 2 * aFB) < aLR ? W / 2 : -W / 2;
+        return [x, y, z];
+      }
+
+      for (let i = 0; i < N; i++) {
+        const t = surfacePoint();
+        target.set(t, i * 3);
+        const dir = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
+        dir.multiplyScalar(4 + Math.random() * 5);
+        start.set([dir.x, dir.y, dir.z], i * 3);
+        delay[i] = Math.random();
+      }
+      pos.set(start);
+
+      const ptsGeo = new THREE.BufferGeometry();
+      const posAttr = new THREE.BufferAttribute(pos, 3);
+      ptsGeo.setAttribute('position', posAttr);
+      const ptsMat = new THREE.PointsMaterial({
+        color: COL.light, size: 0.035, transparent: true, opacity: 0.9,
+        depthWrite: false, blending: THREE.AdditiveBlending
+      });
+      const points = new THREE.Points(ptsGeo, ptsMat);
+      points.frustumCulled = false;
+      part.add(points);
+
+      let lastAssemble = -1;
+      function updateParticles(s) {
+        for (let i = 0; i < N; i++) {
+          let k = THREE.MathUtils.clamp(s * 1.5 - delay[i] * 0.5, 0, 1);
+          k = k * k * (3 - 2 * k);
+          const j = i * 3;
+          pos[j]     = start[j]     + (target[j]     - start[j])     * k;
+          pos[j + 1] = start[j + 1] + (target[j + 1] - start[j + 1]) * k;
+          pos[j + 2] = start[j + 2] + (target[j + 2] - start[j + 2]) * k;
+        }
+        posAttr.needsUpdate = true;
+      }
+
+      // ----- Ambient dust -----
+      const dustN = 260;
+      const dustPos = new Float32Array(dustN * 3);
+      for (let i = 0; i < dustN; i++) {
+        dustPos[i * 3]     = (Math.random() - 0.5) * 14;
+        dustPos[i * 3 + 1] = (Math.random() - 0.3) * 6;
+        dustPos[i * 3 + 2] = (Math.random() - 0.5) * 14;
+      }
+      const dustGeo = new THREE.BufferGeometry();
+      dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+      const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+        color: 0x64748b, size: 0.02, transparent: true, opacity: 0.5, depthWrite: false
+      }));
+      scene.add(dust);
+
+      // ----- Measurement line between the two hole centres -----
+      const topY = H / 2 + 0.02;
+      const a = new THREE.Vector3(holeA.x, topY, holeA.z);
+      const b = new THREE.Vector3(holeB.x, topY, holeB.z);
+
+      const dimGeo = new THREE.BufferGeometry().setFromPoints([a.clone(), a.clone()]);
+      const dimLine = new THREE.Line(dimGeo, new THREE.LineBasicMaterial({
+        color: COL.amber, transparent: true, opacity: 0, depthWrite: false
+      }));
+      dimLine.frustumCulled = false;
+      dimLine.renderOrder = 5;
+      part.add(dimLine);
+
+      const markerGeo = new THREE.SphereGeometry(0.05, 16, 16);
+      const markerMat = new THREE.MeshBasicMaterial({ color: COL.amber, depthWrite: false });
+      const mA = new THREE.Mesh(markerGeo, markerMat);
+      const mB = new THREE.Mesh(markerGeo, markerMat);
+      mA.position.copy(a); mB.position.copy(b);
+      mA.scale.setScalar(0); mB.scale.setScalar(0);
+      mA.renderOrder = mB.renderOrder = 6;
+      part.add(mA, mB);
+
+      const tmpEnd = new THREE.Vector3();
+      const tmpMid = new THREE.Vector3();
+
+      // ----- Resize -----
+      function resize() {
+        const w = window.innerWidth, h = window.innerHeight;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        part.scale.setScalar(THREE.MathUtils.clamp(camera.aspect / 1.6, 0.5, 1.05));
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      // ----- Mouse parallax -----
+      let tx = 0, ty = 0, px = 0, py = 0;
+      if (!S.reduce) {
+        window.addEventListener('pointermove', (e) => {
+          tx = (e.clientX / window.innerWidth - 0.5) * 2;
+          ty = (e.clientY / window.innerHeight - 0.5) * 2;
+        });
+      }
+
+      // ----- Loop -----
+      const clock = new THREE.Clock();
+      let time = 0;
+      const lookAt = new THREE.Vector3(0, 0.1, 0);
+
+      function frame() {
+        requestAnimationFrame(frame);
+        const dt = Math.min(clock.getDelta(), 0.05);
+        time += dt;
+
+        // particles
+        if (S.assemble !== lastAssemble) {
+          updateParticles(S.assemble);
+          lastAssemble = S.assemble;
+        }
+        ptsMat.opacity = 0.9 - S.edges * 0.45;
+        wireMats.forEach(m => { m.opacity = S.edges * 0.85; });
+
+        // part spin-in
+        part.rotation.y = (1 - S.assemble) * -1.2;
+        dust.rotation.y += dt * 0.02;
+
+        // dimension line
+        const p = S.dim;
+        tmpEnd.copy(a).lerp(b, p);
+        dimGeo.attributes.position.setXYZ(1, tmpEnd.x, tmpEnd.y, tmpEnd.z);
+        dimGeo.attributes.position.needsUpdate = true;
+        dimLine.material.opacity = Math.min(1, p * 4);
+        mA.scale.setScalar(Math.min(1, p * 5));
+        mB.scale.setScalar(THREE.MathUtils.clamp((p - 0.75) * 4, 0, 1));
+
+        // floating label follows the middle of the line
+        part.updateMatrixWorld(true);
+        tmpMid.copy(a).lerp(b, p * 0.5);
+        part.localToWorld(tmpMid);
+        tmpMid.project(camera);
+        const sx = (tmpMid.x * 0.5 + 0.5) * window.innerWidth;
+        const sy = (-tmpMid.y * 0.5 + 0.5) * window.innerHeight;
+        label.style.transform = 'translate(' + sx + 'px,' + (sy - 22) + 'px) translate(-50%,-100%)';
+        label.style.opacity = String(Math.min(1, p * 2) * (1 - S.exit));
+        label.textContent = (p * 142.6).toFixed(2) + ' mm';
+
+        // camera: gentle sway + parallax + exit dolly
+        px += (tx - px) * 0.05;
+        py += (ty - py) * 0.05;
+        const sway = S.reduce ? 0 : Math.sin(time * 0.35) * 0.35;
+        const ang = Math.PI * 0.28 + sway + (1 - S.assemble) * 0.5;
+        const R = 7.2 * (1 - S.exit * 0.3);
+        camera.position.set(
+          Math.cos(ang) * R + px * 0.5,
+          2.8 + py * -0.35 - S.exit * 0.6,
+          Math.sin(ang) * R
+        );
+        camera.lookAt(lookAt);
+
+        renderer.render(scene, camera);
+      }
+      frame();
+    }
+  </script>
+</body>
+</html>
