@@ -1,0 +1,1629 @@
+{
+  "name": "openexr",
+  "version": "3.5.5",
+  "build": "h455ad1b_2",
+  "build_number": 2,
+  "channel": "https://conda.anaconda.org/conda-forge/win-64",
+  "subdir": "win-64",
+  "fn": "openexr-3.5.5-h455ad1b_2.conda",
+  "md5": "3223f3c2333a56dd592f2f6a4abec26f",
+  "url": "https://conda.anaconda.org/conda-forge/win-64/openexr-3.5.5-h455ad1b_2.conda",
+  "sha256": "f140f58a8ed15db08499da7370e590879b45774bcf0ef7d8b52b1800f893f961",
+  "depends": [
+    "vc >=14.3,<15",
+    "vc14_runtime >=14.44.35211",
+    "ucrt >=10.0.20348.0",
+    "zstd >=1.6.0,<1.7.0a0",
+    "libzlib >=1.3.2,<2.0a0",
+    "openjph >=0.33.0,<0.34.0a0",
+    "libdeflate >=1.27,<1.28.0a0",
+    "imath >=3.2.3,<3.2.4.0a0"
+  ],
+  "constrains": [],
+  "track_features": "",
+  "features": "",
+  "license": "BSD-3-Clause",
+  "license_family": "BSD",
+  "timestamp": 1796263674107,
+  "size": 972390,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\openexr-3.5.5-h455ad1b_2.conda",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\openexr-3.5.5-h455ad1b_2",
+  "files": [
+    "Library/bin/Iex.dll",
+    "Library/bin/IlmThread.dll",
+    "Library/bin/OpenEXR.dll",
+    "Library/bin/OpenEXRCore.dll",
+    "Library/bin/OpenEXRUtil.dll",
+    "Library/bin/exr2aces.exe",
+    "Library/bin/exrenvmap.exe",
+    "Library/bin/exrheader.exe",
+    "Library/bin/exrinfo.exe",
+    "Library/bin/exrmakepreview.exe",
+    "Library/bin/exrmaketiled.exe",
+    "Library/bin/exrmanifest.exe",
+    "Library/bin/exrmetrics.exe",
+    "Library/bin/exrmultipart.exe",
+    "Library/bin/exrmultiview.exe",
+    "Library/bin/exrstdattr.exe",
+    "Library/include/OpenEXR/Iex.h",
+    "Library/include/OpenEXR/IexBaseExc.h",
+    "Library/include/OpenEXR/IexConfig.h",
+    "Library/include/OpenEXR/IexErrnoExc.h",
+    "Library/include/OpenEXR/IexExport.h",
+    "Library/include/OpenEXR/IexForward.h",
+    "Library/include/OpenEXR/IexMacros.h",
+    "Library/include/OpenEXR/IexMathExc.h",
+    "Library/include/OpenEXR/IexMathFloatExc.h",
+    "Library/include/OpenEXR/IexMathIeeeExc.h",
+    "Library/include/OpenEXR/IexNamespace.h",
+    "Library/include/OpenEXR/IexThrowErrnoExc.h",
+    "Library/include/OpenEXR/IlmThread.h",
+    "Library/include/OpenEXR/IlmThreadConfig.h",
+    "Library/include/OpenEXR/IlmThreadExport.h",
+    "Library/include/OpenEXR/IlmThreadForward.h",
+    "Library/include/OpenEXR/IlmThreadMutex.h",
+    "Library/include/OpenEXR/IlmThreadNamespace.h",
+    "Library/include/OpenEXR/IlmThreadPool.h",
+    "Library/include/OpenEXR/IlmThreadProcessGroup.h",
+    "Library/include/OpenEXR/IlmThreadSemaphore.h",
+    "Library/include/OpenEXR/ImfAcesFile.h",
+    "Library/include/OpenEXR/ImfArray.h",
+    "Library/include/OpenEXR/ImfAttribute.h",
+    "Library/include/OpenEXR/ImfBoxAttribute.h",
+    "Library/include/OpenEXR/ImfBytesAttribute.h",
+    "Library/include/OpenEXR/ImfCRgbaFile.h",
+    "Library/include/OpenEXR/ImfChannelList.h",
+    "Library/include/OpenEXR/ImfChannelListAttribute.h",
+    "Library/include/OpenEXR/ImfCheckFile.h",
+    "Library/include/OpenEXR/ImfChromaticities.h",
+    "Library/include/OpenEXR/ImfChromaticitiesAttribute.h",
+    "Library/include/OpenEXR/ImfColorMetadata.h",
+    "Library/include/OpenEXR/ImfCompositeDeepScanLine.h",
+    "Library/include/OpenEXR/ImfCompression.h",
+    "Library/include/OpenEXR/ImfCompressionAttribute.h",
+    "Library/include/OpenEXR/ImfCompressor.h",
+    "Library/include/OpenEXR/ImfContext.h",
+    "Library/include/OpenEXR/ImfContextInit.h",
+    "Library/include/OpenEXR/ImfConvert.h",
+    "Library/include/OpenEXR/ImfDeepCompositing.h",
+    "Library/include/OpenEXR/ImfDeepFrameBuffer.h",
+    "Library/include/OpenEXR/ImfDeepImage.h",
+    "Library/include/OpenEXR/ImfDeepImageChannel.h",
+    "Library/include/OpenEXR/ImfDeepImageIO.h",
+    "Library/include/OpenEXR/ImfDeepImageLevel.h",
+    "Library/include/OpenEXR/ImfDeepImageState.h",
+    "Library/include/OpenEXR/ImfDeepImageStateAttribute.h",
+    "Library/include/OpenEXR/ImfDeepScanLineInputFile.h",
+    "Library/include/OpenEXR/ImfDeepScanLineInputPart.h",
+    "Library/include/OpenEXR/ImfDeepScanLineOutputFile.h",
+    "Library/include/OpenEXR/ImfDeepScanLineOutputPart.h",
+    "Library/include/OpenEXR/ImfDeepTiledInputFile.h",
+    "Library/include/OpenEXR/ImfDeepTiledInputPart.h",
+    "Library/include/OpenEXR/ImfDeepTiledOutputFile.h",
+    "Library/include/OpenEXR/ImfDeepTiledOutputPart.h",
+    "Library/include/OpenEXR/ImfDoubleAttribute.h",
+    "Library/include/OpenEXR/ImfEnvmap.h",
+    "Library/include/OpenEXR/ImfEnvmapAttribute.h",
+    "Library/include/OpenEXR/ImfExport.h",
+    "Library/include/OpenEXR/ImfFlatImage.h",
+    "Library/include/OpenEXR/ImfFlatImageChannel.h",
+    "Library/include/OpenEXR/ImfFlatImageIO.h",
+    "Library/include/OpenEXR/ImfFlatImageLevel.h",
+    "Library/include/OpenEXR/ImfFloatAttribute.h",
+    "Library/include/OpenEXR/ImfFloatVectorAttribute.h",
+    "Library/include/OpenEXR/ImfForward.h",
+    "Library/include/OpenEXR/ImfFrameBuffer.h",
+    "Library/include/OpenEXR/ImfFramesPerSecond.h",
+    "Library/include/OpenEXR/ImfGenericInputFile.h",
+    "Library/include/OpenEXR/ImfGenericOutputFile.h",
+    "Library/include/OpenEXR/ImfHTCompressor.h",
+    "Library/include/OpenEXR/ImfHeader.h",
+    "Library/include/OpenEXR/ImfHuf.h",
+    "Library/include/OpenEXR/ImfIDManifest.h",
+    "Library/include/OpenEXR/ImfIDManifestAttribute.h",
+    "Library/include/OpenEXR/ImfIO.h",
+    "Library/include/OpenEXR/ImfImage.h",
+    "Library/include/OpenEXR/ImfImageChannel.h",
+    "Library/include/OpenEXR/ImfImageChannelRenaming.h",
+    "Library/include/OpenEXR/ImfImageDataWindow.h",
+    "Library/include/OpenEXR/ImfImageIO.h",
+    "Library/include/OpenEXR/ImfImageLevel.h",
+    "Library/include/OpenEXR/ImfInputFile.h",
+    "Library/include/OpenEXR/ImfInputPart.h",
+    "Library/include/OpenEXR/ImfInt64.h",
+    "Library/include/OpenEXR/ImfIntAttribute.h",
+    "Library/include/OpenEXR/ImfKeyCode.h",
+    "Library/include/OpenEXR/ImfKeyCodeAttribute.h",
+    "Library/include/OpenEXR/ImfLineOrder.h",
+    "Library/include/OpenEXR/ImfLineOrderAttribute.h",
+    "Library/include/OpenEXR/ImfLut.h",
+    "Library/include/OpenEXR/ImfMatrixAttribute.h",
+    "Library/include/OpenEXR/ImfMisc.h",
+    "Library/include/OpenEXR/ImfMultiPartInputFile.h",
+    "Library/include/OpenEXR/ImfMultiPartOutputFile.h",
+    "Library/include/OpenEXR/ImfMultiView.h",
+    "Library/include/OpenEXR/ImfName.h",
+    "Library/include/OpenEXR/ImfNamespace.h",
+    "Library/include/OpenEXR/ImfOpaqueAttribute.h",
+    "Library/include/OpenEXR/ImfOutputFile.h",
+    "Library/include/OpenEXR/ImfOutputPart.h",
+    "Library/include/OpenEXR/ImfPartHelper.h",
+    "Library/include/OpenEXR/ImfPartType.h",
+    "Library/include/OpenEXR/ImfPixelType.h",
+    "Library/include/OpenEXR/ImfPreviewImage.h",
+    "Library/include/OpenEXR/ImfPreviewImageAttribute.h",
+    "Library/include/OpenEXR/ImfRational.h",
+    "Library/include/OpenEXR/ImfRationalAttribute.h",
+    "Library/include/OpenEXR/ImfRgba.h",
+    "Library/include/OpenEXR/ImfRgbaFile.h",
+    "Library/include/OpenEXR/ImfRgbaYca.h",
+    "Library/include/OpenEXR/ImfSampleCountChannel.h",
+    "Library/include/OpenEXR/ImfStandardAttributes.h",
+    "Library/include/OpenEXR/ImfStdIO.h",
+    "Library/include/OpenEXR/ImfStringAttribute.h",
+    "Library/include/OpenEXR/ImfStringVectorAttribute.h",
+    "Library/include/OpenEXR/ImfTestFile.h",
+    "Library/include/OpenEXR/ImfThreading.h",
+    "Library/include/OpenEXR/ImfTileDescription.h",
+    "Library/include/OpenEXR/ImfTileDescriptionAttribute.h",
+    "Library/include/OpenEXR/ImfTiledInputFile.h",
+    "Library/include/OpenEXR/ImfTiledInputPart.h",
+    "Library/include/OpenEXR/ImfTiledOutputFile.h",
+    "Library/include/OpenEXR/ImfTiledOutputPart.h",
+    "Library/include/OpenEXR/ImfTiledRgbaFile.h",
+    "Library/include/OpenEXR/ImfTimeCode.h",
+    "Library/include/OpenEXR/ImfTimeCodeAttribute.h",
+    "Library/include/OpenEXR/ImfUtilExport.h",
+    "Library/include/OpenEXR/ImfVecAttribute.h",
+    "Library/include/OpenEXR/ImfVersion.h",
+    "Library/include/OpenEXR/ImfWav.h",
+    "Library/include/OpenEXR/ImfXdr.h",
+    "Library/include/OpenEXR/OpenEXRConfig.h",
+    "Library/include/OpenEXR/openexr.h",
+    "Library/include/OpenEXR/openexr_attr.h",
+    "Library/include/OpenEXR/openexr_base.h",
+    "Library/include/OpenEXR/openexr_chunkio.h",
+    "Library/include/OpenEXR/openexr_coding.h",
+    "Library/include/OpenEXR/openexr_color_metadata.h",
+    "Library/include/OpenEXR/openexr_compression.h",
+    "Library/include/OpenEXR/openexr_config.h",
+    "Library/include/OpenEXR/openexr_context.h",
+    "Library/include/OpenEXR/openexr_debug.h",
+    "Library/include/OpenEXR/openexr_decode.h",
+    "Library/include/OpenEXR/openexr_encode.h",
+    "Library/include/OpenEXR/openexr_errors.h",
+    "Library/include/OpenEXR/openexr_part.h",
+    "Library/include/OpenEXR/openexr_std_attr.h",
+    "Library/include/OpenEXR/openexr_version.h",
+    "Library/lib/Iex.lib",
+    "Library/lib/IlmThread.lib",
+    "Library/lib/OpenEXR.lib",
+    "Library/lib/OpenEXRCore.lib",
+    "Library/lib/OpenEXRUtil.lib",
+    "Library/lib/cmake/OpenEXR/OpenEXRConfig.cmake",
+    "Library/lib/cmake/OpenEXR/OpenEXRConfigVersion.cmake",
+    "Library/lib/cmake/OpenEXR/OpenEXRTargets-release.cmake",
+    "Library/lib/cmake/OpenEXR/OpenEXRTargets.cmake",
+    "Library/lib/pkgconfig/OpenEXR.pc",
+    "Library/share/doc/OpenEXR/examples/deepExamples.cpp",
+    "Library/share/doc/OpenEXR/examples/deepExamples.h",
+    "Library/share/doc/OpenEXR/examples/deepTiledExamples.cpp",
+    "Library/share/doc/OpenEXR/examples/deepTiledExamples.h",
+    "Library/share/doc/OpenEXR/examples/drawImage.cpp",
+    "Library/share/doc/OpenEXR/examples/drawImage.h",
+    "Library/share/doc/OpenEXR/examples/generalInterfaceExamples.cpp",
+    "Library/share/doc/OpenEXR/examples/generalInterfaceExamples.h",
+    "Library/share/doc/OpenEXR/examples/generalInterfaceTiledExamples.cpp",
+    "Library/share/doc/OpenEXR/examples/generalInterfaceTiledExamples.h",
+    "Library/share/doc/OpenEXR/examples/lowLevelIoExamples.cpp",
+    "Library/share/doc/OpenEXR/examples/lowLevelIoExamples.h",
+    "Library/share/doc/OpenEXR/examples/main.cpp",
+    "Library/share/doc/OpenEXR/examples/multipartExamples.cpp",
+    "Library/share/doc/OpenEXR/examples/multipartExamples.h",
+    "Library/share/doc/OpenEXR/examples/namespaceAlias.h",
+    "Library/share/doc/OpenEXR/examples/previewImageExamples.cpp",
+    "Library/share/doc/OpenEXR/examples/previewImageExamples.h",
+    "Library/share/doc/OpenEXR/examples/rgbaInterfaceExamples.cpp",
+    "Library/share/doc/OpenEXR/examples/rgbaInterfaceExamples.h",
+    "Library/share/doc/OpenEXR/examples/rgbaInterfaceTiledExamples.cpp",
+    "Library/share/doc/OpenEXR/examples/rgbaInterfaceTiledExamples.h"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "Library/bin/Iex.dll",
+        "path_type": "hardlink",
+        "sha256": "702554e8cb97eadefa8e62d66539fa65ef9aac17e1613c9b494444e0062ee2aa",
+        "size_in_bytes": 284160,
+        "sha256_in_prefix": "702554e8cb97eadefa8e62d66539fa65ef9aac17e1613c9b494444e0062ee2aa"
+      },
+      {
+        "_path": "Library/bin/IlmThread.dll",
+        "path_type": "hardlink",
+        "sha256": "ca4db3ece40667a7527a2cbf5fb8963630b89cc6ff4e0a7aa5fc6ada0c6c1854",
+        "size_in_bytes": 45568,
+        "sha256_in_prefix": "ca4db3ece40667a7527a2cbf5fb8963630b89cc6ff4e0a7aa5fc6ada0c6c1854"
+      },
+      {
+        "_path": "Library/bin/OpenEXR.dll",
+        "path_type": "hardlink",
+        "sha256": "f40cee77bd10cb7bab1b4b1945983637c61405b4bdfd3c8052a9d8afcb282109",
+        "size_in_bytes": 846848,
+        "sha256_in_prefix": "f40cee77bd10cb7bab1b4b1945983637c61405b4bdfd3c8052a9d8afcb282109"
+      },
+      {
+        "_path": "Library/bin/OpenEXRCore.dll",
+        "path_type": "hardlink",
+        "sha256": "339972aede9a1e7e21c7ea3fe7231e333f5b24661a6ce8488a3ffa780513f248",
+        "size_in_bytes": 343552,
+        "sha256_in_prefix": "339972aede9a1e7e21c7ea3fe7231e333f5b24661a6ce8488a3ffa780513f248"
+      },
+      {
+        "_path": "Library/bin/OpenEXRUtil.dll",
+        "path_type": "hardlink",
+        "sha256": "123b39c7e7c20267e514694fb2f7220efb58f543f4cbcf436a4c7083b4434a91",
+        "size_in_bytes": 160768,
+        "sha256_in_prefix": "123b39c7e7c20267e514694fb2f7220efb58f543f4cbcf436a4c7083b4434a91"
+      },
+      {
+        "_path": "Library/bin/exr2aces.exe",
+        "path_type": "hardlink",
+        "sha256": "af6cade0626e9470050fbcd34dfc7f72276ba0b2078e9cf2e45384b47073be32",
+        "size_in_bytes": 22528,
+        "sha256_in_prefix": "af6cade0626e9470050fbcd34dfc7f72276ba0b2078e9cf2e45384b47073be32"
+      },
+      {
+        "_path": "Library/bin/exrenvmap.exe",
+        "path_type": "hardlink",
+        "sha256": "a84b674b8fb57861209860f113a648bee3bde16afb15385cc7712d29a0e27a59",
+        "size_in_bytes": 58368,
+        "sha256_in_prefix": "a84b674b8fb57861209860f113a648bee3bde16afb15385cc7712d29a0e27a59"
+      },
+      {
+        "_path": "Library/bin/exrheader.exe",
+        "path_type": "hardlink",
+        "sha256": "d53bb1dea4fb713d015c5a39cb770ad2ae636972dd9c955379e4fd2cf3604f45",
+        "size_in_bytes": 33280,
+        "sha256_in_prefix": "d53bb1dea4fb713d015c5a39cb770ad2ae636972dd9c955379e4fd2cf3604f45"
+      },
+      {
+        "_path": "Library/bin/exrinfo.exe",
+        "path_type": "hardlink",
+        "sha256": "a543fbb6d69cdc8892a55d4f9643f810736afbc3dcd1720aab74f82f81cc1acc",
+        "size_in_bytes": 16896,
+        "sha256_in_prefix": "a543fbb6d69cdc8892a55d4f9643f810736afbc3dcd1720aab74f82f81cc1acc"
+      },
+      {
+        "_path": "Library/bin/exrmakepreview.exe",
+        "path_type": "hardlink",
+        "sha256": "5bbefc8f7b0227648d49453e2ec1279c1750f37163e10978059f91e86dd49fb6",
+        "size_in_bytes": 25600,
+        "sha256_in_prefix": "5bbefc8f7b0227648d49453e2ec1279c1750f37163e10978059f91e86dd49fb6"
+      },
+      {
+        "_path": "Library/bin/exrmaketiled.exe",
+        "path_type": "hardlink",
+        "sha256": "4f9471b353c5bb832602db135df334f1637d2a731cce3f61ffadc2336cca85d6",
+        "size_in_bytes": 73216,
+        "sha256_in_prefix": "4f9471b353c5bb832602db135df334f1637d2a731cce3f61ffadc2336cca85d6"
+      },
+      {
+        "_path": "Library/bin/exrmanifest.exe",
+        "path_type": "hardlink",
+        "sha256": "2f9daa2da479f26704c5b6d1c32fc3026e4c5f65cadb71f93d650a306b0b4481",
+        "size_in_bytes": 28160,
+        "sha256_in_prefix": "2f9daa2da479f26704c5b6d1c32fc3026e4c5f65cadb71f93d650a306b0b4481"
+      },
+      {
+        "_path": "Library/bin/exrmetrics.exe",
+        "path_type": "hardlink",
+        "sha256": "3c319131c9a3e0c03aeee0d57ae71884832d4bd9f5ec070dff0a80ff1db69bef",
+        "size_in_bytes": 107008,
+        "sha256_in_prefix": "3c319131c9a3e0c03aeee0d57ae71884832d4bd9f5ec070dff0a80ff1db69bef"
+      },
+      {
+        "_path": "Library/bin/exrmultipart.exe",
+        "path_type": "hardlink",
+        "sha256": "1eb33bd0b46cf2d2d758784cd3bda5353473cc4602801ddfc673f1956ec097e8",
+        "size_in_bytes": 103424,
+        "sha256_in_prefix": "1eb33bd0b46cf2d2d758784cd3bda5353473cc4602801ddfc673f1956ec097e8"
+      },
+      {
+        "_path": "Library/bin/exrmultiview.exe",
+        "path_type": "hardlink",
+        "sha256": "a09f99f35ce614022766107aabcd38a94253e8ca113a4b9d61188afb16ea946a",
+        "size_in_bytes": 46592,
+        "sha256_in_prefix": "a09f99f35ce614022766107aabcd38a94253e8ca113a4b9d61188afb16ea946a"
+      },
+      {
+        "_path": "Library/bin/exrstdattr.exe",
+        "path_type": "hardlink",
+        "sha256": "afc984359cbca1931fc9728b8cedbaca48250640350fccd15235ea6c51e23811",
+        "size_in_bytes": 72192,
+        "sha256_in_prefix": "afc984359cbca1931fc9728b8cedbaca48250640350fccd15235ea6c51e23811"
+      },
+      {
+        "_path": "Library/include/OpenEXR/Iex.h",
+        "path_type": "hardlink",
+        "sha256": "f3e0330d8e4bae0214b95989f7fb4daa1d63cb7f3a9b2547919c3f925c25765d",
+        "size_in_bytes": 697,
+        "sha256_in_prefix": "f3e0330d8e4bae0214b95989f7fb4daa1d63cb7f3a9b2547919c3f925c25765d"
+      },
+      {
+        "_path": "Library/include/OpenEXR/IexBaseExc.h",
+        "path_type": "hardlink",
+        "sha256": "a1f31977d01a7c606f1ececba38f5ee64ab1f8f921d4a921d9020dbb5874bd11",
+        "size_in_bytes": 9699,
+        "sha256_in_prefix": "a1f31977d01a7c606f1ececba38f5ee64ab1f8f921d4a921d9020dbb5874bd11"
+      },
+      {
+        "_path": "Library/include/OpenEXR/IexConfig.h",
+        "path_type": "hardlink",
+        "sha256": "2ec1786b29738f537538c9ddf7b94efed98ac1fa3c889b5f8976a2d0aa481c83",
+        "size_in_bytes": 679,
+        "sha256_in_prefix": "2ec1786b29738f537538c9ddf7b94efed98ac1fa3c889b5f8976a2d0aa481c83"
+      },
+      {
+        "_path": "Library/include/OpenEXR/IexErrnoExc.h",
+        "path_type": "hardlink",
+        "sha256": "de4e8fcaa9931587393ba12d42c09e161dc0a9a77e871973e776471d278159c2",
+        "size_in_bytes": 8324,
+        "sha256_in_prefix": "de4e8fcaa9931587393ba12d42c09e161dc0a9a77e871973e776471d278159c2"
+      },
+      {
+        "_path": "Library/include/OpenEXR/IexExport.h",
+        "path_type": "hardlink",
+        "sha256": "ee770e15bc33fc6477e80d6dd620b8152c1bd3db64d6303808a9ce9aa5647021",
+        "size_in_bytes": 936,
+        "sha256_in_prefix": "ee770e15bc33fc6477e80d6dd620b8152c1bd3db64d6303808a9ce9aa5647021"
+      },
+      {
+        "_path": "Library/include/OpenEXR/IexForward.h",
+        "path_type": "hardlink",
+        "sha256": "cd15c411b0081c8568e203deb89fc229f2b2a3b7c7336274728fcb20c17d1494",
+        "size_in_bytes": 3526,
+        "sha256_in_prefix": "cd15c411b0081c8568e203deb89fc229f2b2a3b7c7336274728fcb20c17d1494"
+      },
+      {
+        "_path": "Library/include/OpenEXR/IexMacros.h",
+        "path_type": "hardlink",
+        "sha256": "8254f62739dac5ea101069ce38d941511ffefe17f394d7c2f85ed42353876171",
+        "size_in_bytes": 5103,
+        "sha256_in_prefix": "8254f62739dac5ea101069ce38d941511ffefe17f394d7c2f85ed42353876171"
+      },
+      {
+        "_path": "Library/include/OpenEXR/IexMathExc.h",
+        "path_type": "hardlink",
+        "sha256": "28d376b1190211d6e82aa9b5e2320b798650870066f2458f0181fb4933f2ebdc",
+        "size_in_bytes": 842,
+        "sha256_in_prefix": "28d376b1190211d6e82aa9b5e2320b798650870066f2458f0181fb4933f2ebdc"
+      },
+      {
+        "_path": "Library/include/OpenEXR/IexMathFloatExc.h",
+        "path_type": "hardlink",
+        "sha256": "227b68d52edb70dd5b960b019a7ac3b32b525e132583190ef338a5d555320615",
+        "size_in_bytes": 2644,
+        "sha256_in_prefix": "227b68d52edb70dd5b960b019a7ac3b32b525e132583190ef338a5d555320615"
+      },
+      {
+        "_path": "Library/include/OpenEXR/IexMathIeeeExc.h",
+        "path_type": "hardlink",
+        "sha256": "22903861919d298453972fccb2d7f932699457668d26bdc178f2a9f3232854cb",
+        "size_in_bytes": 696,
+        "sha256_in_prefix": "22903861919d298453972fccb2d7f932699457668d26bdc178f2a9f3232854cb"
+      },
+      {
+        "_path": "Library/include/OpenEXR/IexNamespace.h",
+        "path_type": "hardlink",
+        "sha256": "3c5380dce1587f8134dccbc7f43118849ff4a6dd044e9549aba7c5636f879b1b",
+        "size_in_bytes": 2885,
+        "sha256_in_prefix": "3c5380dce1587f8134dccbc7f43118849ff4a6dd044e9549aba7c5636f879b1b"
+      },
+      {
+        "_path": "Library/include/OpenEXR/IexThrowErrnoExc.h",
+        "path_type": "hardlink",
+        "sha256": "cc64f45343d9ea91c68acdbd9541d8da1f7b57ef9f8ac7dd986902cf1ed70295",
+        "size_in_bytes": 1778,
+        "sha256_in_prefix": "cc64f45343d9ea91c68acdbd9541d8da1f7b57ef9f8ac7dd986902cf1ed70295"
+      },
+      {
+        "_path": "Library/include/OpenEXR/IlmThread.h",
+        "path_type": "hardlink",
+        "sha256": "e4741a38c9a7032bbc99323126c527187b766c3e9857f01d5719ba4961c66445",
+        "size_in_bytes": 3302,
+        "sha256_in_prefix": "e4741a38c9a7032bbc99323126c527187b766c3e9857f01d5719ba4961c66445"
+      },
+      {
+        "_path": "Library/include/OpenEXR/IlmThreadConfig.h",
+        "path_type": "hardlink",
+        "sha256": "a5c7e016d1014f7a284cfb232e2af9ce79aec195dccdd87c12c6a71e7fa845f7",
+        "size_in_bytes": 1204,
+        "sha256_in_prefix": "a5c7e016d1014f7a284cfb232e2af9ce79aec195dccdd87c12c6a71e7fa845f7"
+      },
+      {
+        "_path": "Library/include/OpenEXR/IlmThreadExport.h",
+        "path_type": "hardlink",
+        "sha256": "00238b09bef528a1a8985108c69b14d66e2c62617a76270f0b7d22421f72d66b",
+        "size_in_bytes": 1152,
+        "sha256_in_prefix": "00238b09bef528a1a8985108c69b14d66e2c62617a76270f0b7d22421f72d66b"
+      },
+      {
+        "_path": "Library/include/OpenEXR/IlmThreadForward.h",
+        "path_type": "hardlink",
+        "sha256": "d22bd95e71560653f31dfa2cba8a1fb72338fdeb2ad7d82b34cf224f5a4a369f",
+        "size_in_bytes": 606,
+        "sha256_in_prefix": "d22bd95e71560653f31dfa2cba8a1fb72338fdeb2ad7d82b34cf224f5a4a369f"
+      },
+      {
+        "_path": "Library/include/OpenEXR/IlmThreadMutex.h",
+        "path_type": "hardlink",
+        "sha256": "aa07e599b032bad2887fd9d9c67428fe1e23ce2c9169d0fd30c9498f48339c16",
+        "size_in_bytes": 1869,
+        "sha256_in_prefix": "aa07e599b032bad2887fd9d9c67428fe1e23ce2c9169d0fd30c9498f48339c16"
+      },
+      {
+        "_path": "Library/include/OpenEXR/IlmThreadNamespace.h",
+        "path_type": "hardlink",
+        "sha256": "805747105ba8723e6fcd1e2b86c241a05e6ebbd76948b7cb68492cf1564c934d",
+        "size_in_bytes": 3118,
+        "sha256_in_prefix": "805747105ba8723e6fcd1e2b86c241a05e6ebbd76948b7cb68492cf1564c934d"
+      },
+      {
+        "_path": "Library/include/OpenEXR/IlmThreadPool.h",
+        "path_type": "hardlink",
+        "sha256": "2404497a39e51873f61b80726e2714d685ef734d285868e9159630a342f1a9c5",
+        "size_in_bytes": 7169,
+        "sha256_in_prefix": "2404497a39e51873f61b80726e2714d685ef734d285868e9159630a342f1a9c5"
+      },
+      {
+        "_path": "Library/include/OpenEXR/IlmThreadProcessGroup.h",
+        "path_type": "hardlink",
+        "sha256": "01857406559d60c64d40a1c4f53aeab3e89652ff560cbc074655f11d3212fc8e",
+        "size_in_bytes": 4197,
+        "sha256_in_prefix": "01857406559d60c64d40a1c4f53aeab3e89652ff560cbc074655f11d3212fc8e"
+      },
+      {
+        "_path": "Library/include/OpenEXR/IlmThreadSemaphore.h",
+        "path_type": "hardlink",
+        "sha256": "5301e80e9701e20c3d95c985626178af98580f879cefe45231e1e2dfa51b83e5",
+        "size_in_bytes": 2889,
+        "sha256_in_prefix": "5301e80e9701e20c3d95c985626178af98580f879cefe45231e1e2dfa51b83e5"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfAcesFile.h",
+        "path_type": "hardlink",
+        "sha256": "9ce55c79a21f7016c8b4d062d5cd543cbaa576e36e3780fed29a9562a8b581ec",
+        "size_in_bytes": 10058,
+        "sha256_in_prefix": "9ce55c79a21f7016c8b4d062d5cd543cbaa576e36e3780fed29a9562a8b581ec"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfArray.h",
+        "path_type": "hardlink",
+        "sha256": "893d9898829353f5f9af7fbdc851f97281d0f253090e41dda7ed7bfcffd7698b",
+        "size_in_bytes": 6742,
+        "sha256_in_prefix": "893d9898829353f5f9af7fbdc851f97281d0f253090e41dda7ed7bfcffd7698b"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "d72b0f1610aba5c9cb9439f0ac782cc309fa5a04f7e812a21ddf8b839767fa4f",
+        "size_in_bytes": 10098,
+        "sha256_in_prefix": "d72b0f1610aba5c9cb9439f0ac782cc309fa5a04f7e812a21ddf8b839767fa4f"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfBoxAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "29c5dfab31748bce170477ccea381694ef9666660274978a3e4a9d83dafdc4af",
+        "size_in_bytes": 950,
+        "sha256_in_prefix": "29c5dfab31748bce170477ccea381694ef9666660274978a3e4a9d83dafdc4af"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfBytesAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "272b7ba721afa9e72d23ca06810f44a7b3f5f1826931ea9adf3e47e7dd59efec",
+        "size_in_bytes": 3848,
+        "sha256_in_prefix": "272b7ba721afa9e72d23ca06810f44a7b3f5f1826931ea9adf3e47e7dd59efec"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfCRgbaFile.h",
+        "path_type": "hardlink",
+        "sha256": "5fda0c1ce7039902af43e07bcd5ea5fb09aafa8873c257d57f5beb9b20c29f21",
+        "size_in_bytes": 10949,
+        "sha256_in_prefix": "5fda0c1ce7039902af43e07bcd5ea5fb09aafa8873c257d57f5beb9b20c29f21"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfChannelList.h",
+        "path_type": "hardlink",
+        "sha256": "078992be9aea7978c7f8ecf570eeb3c6d4189d81fc8609d7660edfff43e47e3c",
+        "size_in_bytes": 13450,
+        "sha256_in_prefix": "078992be9aea7978c7f8ecf570eeb3c6d4189d81fc8609d7660edfff43e47e3c"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfChannelListAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "edca7b0645121f98bb7dcf192a4e6275f1b0559c176c0c77fe28eb1e92a0cff8",
+        "size_in_bytes": 855,
+        "sha256_in_prefix": "edca7b0645121f98bb7dcf192a4e6275f1b0559c176c0c77fe28eb1e92a0cff8"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfCheckFile.h",
+        "path_type": "hardlink",
+        "sha256": "3ed160af6d0b98081d0fc65e1e767f0837c28d549512ba94d44ea56056dc4ce0",
+        "size_in_bytes": 1685,
+        "sha256_in_prefix": "3ed160af6d0b98081d0fc65e1e767f0837c28d549512ba94d44ea56056dc4ce0"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfChromaticities.h",
+        "path_type": "hardlink",
+        "sha256": "393fd71802b979196f1b7b9c2bbacce9f2dec601a40d0c6c36f067b7b49b431f",
+        "size_in_bytes": 4551,
+        "sha256_in_prefix": "393fd71802b979196f1b7b9c2bbacce9f2dec601a40d0c6c36f067b7b49b431f"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfChromaticitiesAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "5f28666e5f3a0fb5f0a22f6e20857eaec6dd3fb24cb2ebb81313f5072bbbdc00",
+        "size_in_bytes": 826,
+        "sha256_in_prefix": "5f28666e5f3a0fb5f0a22f6e20857eaec6dd3fb24cb2ebb81313f5072bbbdc00"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfColorMetadata.h",
+        "path_type": "hardlink",
+        "sha256": "33102dd43e5c6249ee035376c4b88bf64b24e8c8f8b89a9e7d903d19e34ca1b5",
+        "size_in_bytes": 4519,
+        "sha256_in_prefix": "33102dd43e5c6249ee035376c4b88bf64b24e8c8f8b89a9e7d903d19e34ca1b5"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfCompositeDeepScanLine.h",
+        "path_type": "hardlink",
+        "sha256": "2896309507b9bfdc8af27dabb84dfaef2c68b3d892f4be5ac00793cb641064cd",
+        "size_in_bytes": 4428,
+        "sha256_in_prefix": "2896309507b9bfdc8af27dabb84dfaef2c68b3d892f4be5ac00793cb641064cd"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfCompression.h",
+        "path_type": "hardlink",
+        "sha256": "2452fb629017fe8ef947ec2843b2b3deb05e6560655e47949a5cf59ad8a13a26",
+        "size_in_bytes": 3210,
+        "sha256_in_prefix": "2452fb629017fe8ef947ec2843b2b3deb05e6560655e47949a5cf59ad8a13a26"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfCompressionAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "46f3052241d3acdb57f016addb037fc0061c3ca7cf91538f4802a5055542ba16",
+        "size_in_bytes": 802,
+        "sha256_in_prefix": "46f3052241d3acdb57f016addb037fc0061c3ca7cf91538f4802a5055542ba16"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfCompressor.h",
+        "path_type": "hardlink",
+        "sha256": "506664f743fd4e0f20917786fd9d56c75018b0f54d7f6118f1fa1935c2bc3e52",
+        "size_in_bytes": 8819,
+        "sha256_in_prefix": "506664f743fd4e0f20917786fd9d56c75018b0f54d7f6118f1fa1935c2bc3e52"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfContext.h",
+        "path_type": "hardlink",
+        "sha256": "c0d326daa7356e2f505221419ea01c7529cb55be470754427529203af17928e1",
+        "size_in_bytes": 2943,
+        "sha256_in_prefix": "c0d326daa7356e2f505221419ea01c7529cb55be470754427529203af17928e1"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfContextInit.h",
+        "path_type": "hardlink",
+        "sha256": "3541e50c9fc93c500f2c4086fc7168b7c62f88d94dcaff62de8b70ff45e39504",
+        "size_in_bytes": 4455,
+        "sha256_in_prefix": "3541e50c9fc93c500f2c4086fc7168b7c62f88d94dcaff62de8b70ff45e39504"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfConvert.h",
+        "path_type": "hardlink",
+        "sha256": "433a8c41dbb739c3cf4d6277d724aa7ce00ce29c11d3d31fefc30c6c1ff3b433",
+        "size_in_bytes": 1776,
+        "sha256_in_prefix": "433a8c41dbb739c3cf4d6277d724aa7ce00ce29c11d3d31fefc30c6c1ff3b433"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfDeepCompositing.h",
+        "path_type": "hardlink",
+        "sha256": "98586872ee51ca35e4c313a2665e641e5662e1489e1c5cf2f746f71e105d7e66",
+        "size_in_bytes": 4014,
+        "sha256_in_prefix": "98586872ee51ca35e4c313a2665e641e5662e1489e1c5cf2f746f71e105d7e66"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfDeepFrameBuffer.h",
+        "path_type": "hardlink",
+        "sha256": "a10e8f9e055f32a2ed87ebcbba963f5989544ce16474c0085b698355545afc43",
+        "size_in_bytes": 7236,
+        "sha256_in_prefix": "a10e8f9e055f32a2ed87ebcbba963f5989544ce16474c0085b698355545afc43"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfDeepImage.h",
+        "path_type": "hardlink",
+        "sha256": "0deffa97e664f2f6fd8e5f3d0ef04506cf07ca75a76b76123c331c03898f2c13",
+        "size_in_bytes": 1729,
+        "sha256_in_prefix": "0deffa97e664f2f6fd8e5f3d0ef04506cf07ca75a76b76123c331c03898f2c13"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfDeepImageChannel.h",
+        "path_type": "hardlink",
+        "sha256": "7e40cea7891f13998406fe4a9f79c3998134c0b37065daab0986766175e0d1a4",
+        "size_in_bytes": 8116,
+        "sha256_in_prefix": "7e40cea7891f13998406fe4a9f79c3998134c0b37065daab0986766175e0d1a4"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfDeepImageIO.h",
+        "path_type": "hardlink",
+        "sha256": "f8ff581eba53a12afbcd419752aa4ad871941c4af36e0e908b48b83cb74e6979",
+        "size_in_bytes": 5450,
+        "sha256_in_prefix": "f8ff581eba53a12afbcd419752aa4ad871941c4af36e0e908b48b83cb74e6979"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfDeepImageLevel.h",
+        "path_type": "hardlink",
+        "sha256": "d78f95e79acc833cb236e966bda80e0907d681a876d2cfa4bce9a173fd3c89fd",
+        "size_in_bytes": 9613,
+        "sha256_in_prefix": "d78f95e79acc833cb236e966bda80e0907d681a876d2cfa4bce9a173fd3c89fd"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfDeepImageState.h",
+        "path_type": "hardlink",
+        "sha256": "3d14bb7ef7b51619df744033b92319d5f4cff0f14030a8b71b53471f633946de",
+        "size_in_bytes": 2112,
+        "sha256_in_prefix": "3d14bb7ef7b51619df744033b92319d5f4cff0f14030a8b71b53471f633946de"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfDeepImageStateAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "c58f89c790b8c86a15853bb3c579e2d6bc90e2f4134ca8d7cb8b144bad0a2071",
+        "size_in_bytes": 851,
+        "sha256_in_prefix": "c58f89c790b8c86a15853bb3c579e2d6bc90e2f4134ca8d7cb8b144bad0a2071"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfDeepScanLineInputFile.h",
+        "path_type": "hardlink",
+        "sha256": "ce4819b158c3a08f5edb6134b9880a7ad2ce777223687d6e399168aeb0ad7849",
+        "size_in_bytes": 9254,
+        "sha256_in_prefix": "ce4819b158c3a08f5edb6134b9880a7ad2ce777223687d6e399168aeb0ad7849"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfDeepScanLineInputPart.h",
+        "path_type": "hardlink",
+        "sha256": "e0182c83c3fc197e17819467ef93230845918dc66bb6b26a112b94ef03a36f06",
+        "size_in_bytes": 5092,
+        "sha256_in_prefix": "e0182c83c3fc197e17819467ef93230845918dc66bb6b26a112b94ef03a36f06"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfDeepScanLineOutputFile.h",
+        "path_type": "hardlink",
+        "sha256": "8d93c042fbe1767480cb209dfed40fe5f51ba0eced4142fef639ca78f07cca27",
+        "size_in_bytes": 8154,
+        "sha256_in_prefix": "8d93c042fbe1767480cb209dfed40fe5f51ba0eced4142fef639ca78f07cca27"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfDeepScanLineOutputPart.h",
+        "path_type": "hardlink",
+        "sha256": "d27b935da609b47e694c50228a5612db025e0c5e39faa398c2222dd523380769",
+        "size_in_bytes": 4888,
+        "sha256_in_prefix": "d27b935da609b47e694c50228a5612db025e0c5e39faa398c2222dd523380769"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfDeepTiledInputFile.h",
+        "path_type": "hardlink",
+        "sha256": "89f505daba90dc9c0b07e0c8ce56d8e65f9315fbdc97b91b580f8ac05ce853da",
+        "size_in_bytes": 13754,
+        "sha256_in_prefix": "89f505daba90dc9c0b07e0c8ce56d8e65f9315fbdc97b91b580f8ac05ce853da"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfDeepTiledInputPart.h",
+        "path_type": "hardlink",
+        "sha256": "6f92fa3401f71b9b8992415f613603c7407220948937bb0a928d62ea76f66516",
+        "size_in_bytes": 11552,
+        "sha256_in_prefix": "6f92fa3401f71b9b8992415f613603c7407220948937bb0a928d62ea76f66516"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfDeepTiledOutputFile.h",
+        "path_type": "hardlink",
+        "sha256": "984abef20d94f4877fb83c962639777fe8d719fd9873bbaacb95ed1c7757daf0",
+        "size_in_bytes": 16644,
+        "sha256_in_prefix": "984abef20d94f4877fb83c962639777fe8d719fd9873bbaacb95ed1c7757daf0"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfDeepTiledOutputPart.h",
+        "path_type": "hardlink",
+        "sha256": "0f370a4dce9df143a393710d114718a3791dc9e2b58e10d8b72efe3d91fa26a7",
+        "size_in_bytes": 13270,
+        "sha256_in_prefix": "0f370a4dce9df143a393710d114718a3791dc9e2b58e10d8b72efe3d91fa26a7"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfDoubleAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "1a2aeb5073e2045479c9519f7ad2b10713b5f144a288cff9f0c089c9e7ff7108",
+        "size_in_bytes": 690,
+        "sha256_in_prefix": "1a2aeb5073e2045479c9519f7ad2b10713b5f144a288cff9f0c089c9e7ff7108"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfEnvmap.h",
+        "path_type": "hardlink",
+        "sha256": "3557d1b0ccfb08caacb25ec973be040f4e6a882ef3276b51fc5339a3b2278c31",
+        "size_in_bytes": 9662,
+        "sha256_in_prefix": "3557d1b0ccfb08caacb25ec973be040f4e6a882ef3276b51fc5339a3b2278c31"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfEnvmapAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "9f0f1b52246043b661db549c385bdead1a37778c367325993f2bf1d46128ab63",
+        "size_in_bytes": 781,
+        "sha256_in_prefix": "9f0f1b52246043b661db549c385bdead1a37778c367325993f2bf1d46128ab63"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfExport.h",
+        "path_type": "hardlink",
+        "sha256": "55d7d48c2c709525dd9680c62a2cbfddd7ca81b4349262a93e20d4992665fb8e",
+        "size_in_bytes": 2194,
+        "sha256_in_prefix": "55d7d48c2c709525dd9680c62a2cbfddd7ca81b4349262a93e20d4992665fb8e"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfFlatImage.h",
+        "path_type": "hardlink",
+        "sha256": "c660df3548ca9ee301de97b269523049389a29be103298ceeaa059e4a0b76160",
+        "size_in_bytes": 1725,
+        "sha256_in_prefix": "c660df3548ca9ee301de97b269523049389a29be103298ceeaa059e4a0b76160"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfFlatImageChannel.h",
+        "path_type": "hardlink",
+        "sha256": "e6aca1e38e117e17538502fbb8ff1e68086cc60d523338b7dc9bfc8837e28ee9",
+        "size_in_bytes": 6459,
+        "sha256_in_prefix": "e6aca1e38e117e17538502fbb8ff1e68086cc60d523338b7dc9bfc8837e28ee9"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfFlatImageIO.h",
+        "path_type": "hardlink",
+        "sha256": "05eadc187dbdcaaa0051cecff84a708521e9e5df98e5c5506ae8d2bdf2649a10",
+        "size_in_bytes": 5424,
+        "sha256_in_prefix": "05eadc187dbdcaaa0051cecff84a708521e9e5df98e5c5506ae8d2bdf2649a10"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfFlatImageLevel.h",
+        "path_type": "hardlink",
+        "sha256": "e8d2a2f3a0047e08ad23fb38ef2467cb626da97fad657c9a93b6f25fb477d476",
+        "size_in_bytes": 8615,
+        "sha256_in_prefix": "e8d2a2f3a0047e08ad23fb38ef2467cb626da97fad657c9a93b6f25fb477d476"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfFloatAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "f6ca257294ccd6ad4484e468c0b25f9fcb7dc168b57184dde955c414a7ee2e46",
+        "size_in_bytes": 710,
+        "sha256_in_prefix": "f6ca257294ccd6ad4484e468c0b25f9fcb7dc168b57184dde955c414a7ee2e46"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfFloatVectorAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "0a58f8829dbd92035356d59a30096289f8cb702696c57e0cce4356d204446719",
+        "size_in_bytes": 871,
+        "sha256_in_prefix": "0a58f8829dbd92035356d59a30096289f8cb702696c57e0cce4356d204446719"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfForward.h",
+        "path_type": "hardlink",
+        "sha256": "1ab3d566544a45a9ce406ac0370f5e9cc5e96d1bc711386e88750428fb35d09a",
+        "size_in_bytes": 2821,
+        "sha256_in_prefix": "1ab3d566544a45a9ce406ac0370f5e9cc5e96d1bc711386e88750428fb35d09a"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfFrameBuffer.h",
+        "path_type": "hardlink",
+        "sha256": "346d0e4ab4755657b1f662bb591c1bee92854770d45850686fa5817cda15963b",
+        "size_in_bytes": 9800,
+        "sha256_in_prefix": "346d0e4ab4755657b1f662bb591c1bee92854770d45850686fa5817cda15963b"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfFramesPerSecond.h",
+        "path_type": "hardlink",
+        "sha256": "c10bb4773fc0b3eee4ceb4345ffa7fe9aea8551638dc633070318b596d23bbb9",
+        "size_in_bytes": 2248,
+        "sha256_in_prefix": "c10bb4773fc0b3eee4ceb4345ffa7fe9aea8551638dc633070318b596d23bbb9"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfGenericInputFile.h",
+        "path_type": "hardlink",
+        "sha256": "6d7b9fb830b11456bbedce5e4958ba4912292a0bb1b6f6ce885bc6554fe0ad9e",
+        "size_in_bytes": 594,
+        "sha256_in_prefix": "6d7b9fb830b11456bbedce5e4958ba4912292a0bb1b6f6ce885bc6554fe0ad9e"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfGenericOutputFile.h",
+        "path_type": "hardlink",
+        "sha256": "8a270e49332a0c6d331e3b224bd64f936909427a820506d7cb63098ec47666ec",
+        "size_in_bytes": 832,
+        "sha256_in_prefix": "8a270e49332a0c6d331e3b224bd64f936909427a820506d7cb63098ec47666ec"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfHTCompressor.h",
+        "path_type": "hardlink",
+        "sha256": "01aa053690f5b1a4fd6436aaabff16605f78f85a8e8fcf3ed3396abb1e99f3ec",
+        "size_in_bytes": 999,
+        "sha256_in_prefix": "01aa053690f5b1a4fd6436aaabff16605f78f85a8e8fcf3ed3396abb1e99f3ec"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfHeader.h",
+        "path_type": "hardlink",
+        "sha256": "5d45971424f5120b4b07073625baad89f767de2b8ad452ebf83bc9bac8f2e94e",
+        "size_in_bytes": 20144,
+        "sha256_in_prefix": "5d45971424f5120b4b07073625baad89f767de2b8ad452ebf83bc9bac8f2e94e"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfHuf.h",
+        "path_type": "hardlink",
+        "sha256": "61d7dfbd1e13dbd4fdc0f00be6c7269edfe48c6ba1cb90ef603f5b8c12f38e5c",
+        "size_in_bytes": 1285,
+        "sha256_in_prefix": "61d7dfbd1e13dbd4fdc0f00be6c7269edfe48c6ba1cb90ef603f5b8c12f38e5c"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfIDManifest.h",
+        "path_type": "hardlink",
+        "sha256": "1cb7981ee1740ca464361040a8624815839493f65ba91a6b110ccda5f3a97ce7",
+        "size_in_bytes": 14297,
+        "sha256_in_prefix": "1cb7981ee1740ca464361040a8624815839493f65ba91a6b110ccda5f3a97ce7"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfIDManifestAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "12cddedd4ba650e471512fd56c61d093dc9a9d4a41d061efbc8d8844b0e551ec",
+        "size_in_bytes": 816,
+        "sha256_in_prefix": "12cddedd4ba650e471512fd56c61d093dc9a9d4a41d061efbc8d8844b0e551ec"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfIO.h",
+        "path_type": "hardlink",
+        "sha256": "459a15a7b9c501f57d9a1d337af38b55747ab9188ec890a37e2732a44c71a38e",
+        "size_in_bytes": 8524,
+        "sha256_in_prefix": "459a15a7b9c501f57d9a1d337af38b55747ab9188ec890a37e2732a44c71a38e"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfImage.h",
+        "path_type": "hardlink",
+        "sha256": "c39bd2327c7586c77e65cbbf145d2037a7bb71e602d07527050c346a84a591d8",
+        "size_in_bytes": 11909,
+        "sha256_in_prefix": "c39bd2327c7586c77e65cbbf145d2037a7bb71e602d07527050c346a84a591d8"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfImageChannel.h",
+        "path_type": "hardlink",
+        "sha256": "372c8e8a95604bd448a6aeb35e38509504cdd92d147607488f6fed344d9b1a21",
+        "size_in_bytes": 2763,
+        "sha256_in_prefix": "372c8e8a95604bd448a6aeb35e38509504cdd92d147607488f6fed344d9b1a21"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfImageChannelRenaming.h",
+        "path_type": "hardlink",
+        "sha256": "64348a094d59aecd48f099958a8b15aed7e093a5292b5b4fbd68804350af7254",
+        "size_in_bytes": 1475,
+        "sha256_in_prefix": "64348a094d59aecd48f099958a8b15aed7e093a5292b5b4fbd68804350af7254"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfImageDataWindow.h",
+        "path_type": "hardlink",
+        "sha256": "087cb3fe549e7accf806e8a6402dc0dc31e318f2fa5d199dde5be76b76ef0d66",
+        "size_in_bytes": 1115,
+        "sha256_in_prefix": "087cb3fe549e7accf806e8a6402dc0dc31e318f2fa5d199dde5be76b76ef0d66"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfImageIO.h",
+        "path_type": "hardlink",
+        "sha256": "5be445fa07f5e445f40a4f6e2365c5aa87b5e1c9eaf39ca1e00264ad1e8a6e7d",
+        "size_in_bytes": 2607,
+        "sha256_in_prefix": "5be445fa07f5e445f40a4f6e2365c5aa87b5e1c9eaf39ca1e00264ad1e8a6e7d"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfImageLevel.h",
+        "path_type": "hardlink",
+        "sha256": "ac9433a290f7151da81a61eb59a65ca0c87c6edf717e0781d1afb593f5281aba",
+        "size_in_bytes": 2584,
+        "sha256_in_prefix": "ac9433a290f7151da81a61eb59a65ca0c87c6edf717e0781d1afb593f5281aba"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfInputFile.h",
+        "path_type": "hardlink",
+        "sha256": "ca508ab94338268762e8129cd8d01782956d674ee7a3e18131e083f09dcce74b",
+        "size_in_bytes": 10786,
+        "sha256_in_prefix": "ca508ab94338268762e8129cd8d01782956d674ee7a3e18131e083f09dcce74b"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfInputPart.h",
+        "path_type": "hardlink",
+        "sha256": "b2209c157e3a144b8c5544f9156daa35d3503480a4f2ff733c6e3616c9adc601",
+        "size_in_bytes": 1914,
+        "sha256_in_prefix": "b2209c157e3a144b8c5544f9156daa35d3503480a4f2ff733c6e3616c9adc601"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfInt64.h",
+        "path_type": "hardlink",
+        "sha256": "57f83047c8c84ca5054c8c4d0989fd927de513b18fd183845999aed983fa4433",
+        "size_in_bytes": 769,
+        "sha256_in_prefix": "57f83047c8c84ca5054c8c4d0989fd927de513b18fd183845999aed983fa4433"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfIntAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "f11e54d65d71d5a9af5ecaf851dd2d24bf8117e9e1ee1f1cdd49eb3e3c27afec",
+        "size_in_bytes": 696,
+        "sha256_in_prefix": "f11e54d65d71d5a9af5ecaf851dd2d24bf8117e9e1ee1f1cdd49eb3e3c27afec"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfKeyCode.h",
+        "path_type": "hardlink",
+        "sha256": "18c38118915da87c47b13ddfb8bf15adb82bd189a94b8cf630742317326dc5fd",
+        "size_in_bytes": 3689,
+        "sha256_in_prefix": "18c38118915da87c47b13ddfb8bf15adb82bd189a94b8cf630742317326dc5fd"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfKeyCodeAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "2a7a5ad1acbd55cad39a04918795b8fc207c8c1f353921cda2a4e6c61d9aaf12",
+        "size_in_bytes": 823,
+        "sha256_in_prefix": "2a7a5ad1acbd55cad39a04918795b8fc207c8c1f353921cda2a4e6c61d9aaf12"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfLineOrder.h",
+        "path_type": "hardlink",
+        "sha256": "f29dfe20f30146943bda31a74f73932493664c178898af1d8ca3f1d1013f6848",
+        "size_in_bytes": 824,
+        "sha256_in_prefix": "f29dfe20f30146943bda31a74f73932493664c178898af1d8ca3f1d1013f6848"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfLineOrderAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "228f6ef688c89561c4e364caf58b0b24759e1b0117a4819ac6f95815b31c64a3",
+        "size_in_bytes": 839,
+        "sha256_in_prefix": "228f6ef688c89561c4e364caf58b0b24759e1b0117a4819ac6f95815b31c64a3"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfLut.h",
+        "path_type": "hardlink",
+        "sha256": "bc443d556cc9614996fab5212ab70755fe581e60f24748d5849dba9014906259",
+        "size_in_bytes": 3798,
+        "sha256_in_prefix": "bc443d556cc9614996fab5212ab70755fe581e60f24748d5849dba9014906259"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfMatrixAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "98a94f2093cca563fcddcd24173b6fa8c58b3227227832703d1d0e3f4403b4d6",
+        "size_in_bytes": 1541,
+        "sha256_in_prefix": "98a94f2093cca563fcddcd24173b6fa8c58b3227227832703d1d0e3f4403b4d6"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfMisc.h",
+        "path_type": "hardlink",
+        "sha256": "c0479d2abc1a634cabbc3aae253c47b106f9c5714c59ec469a49c8a8667c03d7",
+        "size_in_bytes": 14818,
+        "sha256_in_prefix": "c0479d2abc1a634cabbc3aae253c47b106f9c5714c59ec469a49c8a8667c03d7"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfMultiPartInputFile.h",
+        "path_type": "hardlink",
+        "sha256": "19ea88f4fa091395d0370cdb77852e40a9ba2e2bf1f43dc48b07eed7a4ad458b",
+        "size_in_bytes": 3607,
+        "sha256_in_prefix": "19ea88f4fa091395d0370cdb77852e40a9ba2e2bf1f43dc48b07eed7a4ad458b"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfMultiPartOutputFile.h",
+        "path_type": "hardlink",
+        "sha256": "a510e94c7d2271448e9df3b1118b1648f990b1b1aacf98b98908420dccc7075f",
+        "size_in_bytes": 2735,
+        "sha256_in_prefix": "a510e94c7d2271448e9df3b1118b1648f990b1b1aacf98b98908420dccc7075f"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfMultiView.h",
+        "path_type": "hardlink",
+        "sha256": "917f20336bace29c0fe0a38fdf87988df6b5bdfc61ad986c026e0f2a5973c225",
+        "size_in_bytes": 4551,
+        "sha256_in_prefix": "917f20336bace29c0fe0a38fdf87988df6b5bdfc61ad986c026e0f2a5973c225"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfName.h",
+        "path_type": "hardlink",
+        "sha256": "2666de613d43c17eb42f4967aadb0110cec8302750167c774b7c4ebd5f121132",
+        "size_in_bytes": 2740,
+        "sha256_in_prefix": "2666de613d43c17eb42f4967aadb0110cec8302750167c774b7c4ebd5f121132"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfNamespace.h",
+        "path_type": "hardlink",
+        "sha256": "92510bdc014fe38726cba6f9016483059649383b2dcd54553f93a4173c617bf0",
+        "size_in_bytes": 3021,
+        "sha256_in_prefix": "92510bdc014fe38726cba6f9016483059649383b2dcd54553f93a4173c617bf0"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfOpaqueAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "8695ecdba2fd0ac0e02173b173e9bd26b6328879a6fc6a3f44da230823ff4cda",
+        "size_in_bytes": 2298,
+        "sha256_in_prefix": "8695ecdba2fd0ac0e02173b173e9bd26b6328879a6fc6a3f44da230823ff4cda"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfOutputFile.h",
+        "path_type": "hardlink",
+        "sha256": "b046bae290b594fb42dbba6a66174b9c042e80ef379aba69d97150b92d2764a8",
+        "size_in_bytes": 8471,
+        "sha256_in_prefix": "b046bae290b594fb42dbba6a66174b9c042e80ef379aba69d97150b92d2764a8"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfOutputPart.h",
+        "path_type": "hardlink",
+        "sha256": "240bbe1cc554cd64bd6874181291c09a3969a8584b2fc41794ff4b2a818a8491",
+        "size_in_bytes": 1293,
+        "sha256_in_prefix": "240bbe1cc554cd64bd6874181291c09a3969a8584b2fc41794ff4b2a818a8491"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfPartHelper.h",
+        "path_type": "hardlink",
+        "sha256": "d44b3ecadcbd756e0c526e49976e37ae5a46acd797de9e85f1ae2bdc5666c81c",
+        "size_in_bytes": 7224,
+        "sha256_in_prefix": "d44b3ecadcbd756e0c526e49976e37ae5a46acd797de9e85f1ae2bdc5666c81c"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfPartType.h",
+        "path_type": "hardlink",
+        "sha256": "5a56eab28e4bdbaa62c16858d0ac254e01d2afa903fae12ad42bdeedb05450c9",
+        "size_in_bytes": 778,
+        "sha256_in_prefix": "5a56eab28e4bdbaa62c16858d0ac254e01d2afa903fae12ad42bdeedb05450c9"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfPixelType.h",
+        "path_type": "hardlink",
+        "sha256": "3f71ded7b7475ddf93349a1abaff34e315f48abcf7a5a025bae78f0f599f9bd8",
+        "size_in_bytes": 729,
+        "sha256_in_prefix": "3f71ded7b7475ddf93349a1abaff34e315f48abcf7a5a025bae78f0f599f9bd8"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfPreviewImage.h",
+        "path_type": "hardlink",
+        "sha256": "363f537648468cff61cf94ed9ffbb5efdb93116b36beafa6c0db53395927b7cf",
+        "size_in_bytes": 3395,
+        "sha256_in_prefix": "363f537648468cff61cf94ed9ffbb5efdb93116b36beafa6c0db53395927b7cf"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfPreviewImageAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "2b15c8c4e60f0ecc769c487caec601421ca473895644a12ee0e33a0e0d16f813",
+        "size_in_bytes": 863,
+        "sha256_in_prefix": "2b15c8c4e60f0ecc769c487caec601421ca473895644a12ee0e33a0e0d16f813"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfRational.h",
+        "path_type": "hardlink",
+        "sha256": "7a61cb806b0e11e4117a8e45c465f2fb92a333c76d87ad3fe75664a5dea5c1e8",
+        "size_in_bytes": 1569,
+        "sha256_in_prefix": "7a61cb806b0e11e4117a8e45c465f2fb92a333c76d87ad3fe75664a5dea5c1e8"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfRationalAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "05185d5b05c4720deeb7c4b1779c19f08704c147eae0153b99922e8955798a11",
+        "size_in_bytes": 778,
+        "sha256_in_prefix": "05185d5b05c4720deeb7c4b1779c19f08704c147eae0153b99922e8955798a11"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfRgba.h",
+        "path_type": "hardlink",
+        "sha256": "51d799fff34e749dd2dec0810890956bf7339e130aed90691b552cf85cf9d79f",
+        "size_in_bytes": 1328,
+        "sha256_in_prefix": "51d799fff34e749dd2dec0810890956bf7339e130aed90691b552cf85cf9d79f"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfRgbaFile.h",
+        "path_type": "hardlink",
+        "sha256": "144ecc8592c5373d88b43b0ece22d29701bdf24473bf77030e04f06f42cb4a89",
+        "size_in_bytes": 14969,
+        "sha256_in_prefix": "144ecc8592c5373d88b43b0ece22d29701bdf24473bf77030e04f06f42cb4a89"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfRgbaYca.h",
+        "path_type": "hardlink",
+        "sha256": "9265f610979c0faab3a8a285633896649b6ce8a21481e1337f1442a8fd5a766d",
+        "size_in_bytes": 6727,
+        "sha256_in_prefix": "9265f610979c0faab3a8a285633896649b6ce8a21481e1337f1442a8fd5a766d"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfSampleCountChannel.h",
+        "path_type": "hardlink",
+        "sha256": "d873c356343b6c34c0ad05d5e3e9ac31b21ea3528d3be3ff565cb3df6aab33b3",
+        "size_in_bytes": 10266,
+        "sha256_in_prefix": "d873c356343b6c34c0ad05d5e3e9ac31b21ea3528d3be3ff565cb3df6aab33b3"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfStandardAttributes.h",
+        "path_type": "hardlink",
+        "sha256": "ff9a51c9a513108b631429e54583469e0c38a50320845683a19a3cef1b40775c",
+        "size_in_bytes": 28892,
+        "sha256_in_prefix": "ff9a51c9a513108b631429e54583469e0c38a50320845683a19a3cef1b40775c"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfStdIO.h",
+        "path_type": "hardlink",
+        "sha256": "0bb795988bd64d3ec6f7638081730815b934c3ebb65332a3cfdacb16e6c1201a",
+        "size_in_bytes": 5519,
+        "sha256_in_prefix": "0bb795988bd64d3ec6f7638081730815b934c3ebb65332a3cfdacb16e6c1201a"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfStringAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "e6170d8773bfaa6f34db6b917752f0769618b7621ba80adeb15d16e6b3cb29c1",
+        "size_in_bytes": 746,
+        "sha256_in_prefix": "e6170d8773bfaa6f34db6b917752f0769618b7621ba80adeb15d16e6b3cb29c1"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfStringVectorAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "fbc76e1086949f0d2b39a67d982b4f01496d096b78c6d7bfb0378d5dd87babb3",
+        "size_in_bytes": 938,
+        "sha256_in_prefix": "fbc76e1086949f0d2b39a67d982b4f01496d096b78c6d7bfb0378d5dd87babb3"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfTestFile.h",
+        "path_type": "hardlink",
+        "sha256": "941890a2bc4342c0c6f4d2206af1641d2adafe93ddd2b8f29c799920c4f8a9a6",
+        "size_in_bytes": 1608,
+        "sha256_in_prefix": "941890a2bc4342c0c6f4d2206af1641d2adafe93ddd2b8f29c799920c4f8a9a6"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfThreading.h",
+        "path_type": "hardlink",
+        "sha256": "b9dac77475035572a8b50d36cc06be8d39d2f6cd3a7dd08c8d0c4bf0630cfb63",
+        "size_in_bytes": 2637,
+        "sha256_in_prefix": "b9dac77475035572a8b50d36cc06be8d39d2f6cd3a7dd08c8d0c4bf0630cfb63"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfTileDescription.h",
+        "path_type": "hardlink",
+        "sha256": "419b4c999cc25e28fc9a0035f25b67e97eadaf14312893fce013f96358dfd3d0",
+        "size_in_bytes": 1568,
+        "sha256_in_prefix": "419b4c999cc25e28fc9a0035f25b67e97eadaf14312893fce013f96358dfd3d0"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfTileDescriptionAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "bcc87115fd5cd9affd8c81563e5497361ea8c676ee4de02a702dd3d133609ff9",
+        "size_in_bytes": 884,
+        "sha256_in_prefix": "bcc87115fd5cd9affd8c81563e5497361ea8c676ee4de02a702dd3d133609ff9"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfTiledInputFile.h",
+        "path_type": "hardlink",
+        "sha256": "a1c4d2f3b779d5ceaec9902d7bcc73290cff625224b8fb50a8710deb696bb3d6",
+        "size_in_bytes": 12405,
+        "sha256_in_prefix": "a1c4d2f3b779d5ceaec9902d7bcc73290cff625224b8fb50a8710deb696bb3d6"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfTiledInputPart.h",
+        "path_type": "hardlink",
+        "sha256": "85b784b6eef558ad7373b24c888b4e9d93661d290350fb63f86e346f53faf984",
+        "size_in_bytes": 2733,
+        "sha256_in_prefix": "85b784b6eef558ad7373b24c888b4e9d93661d290350fb63f86e346f53faf984"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfTiledOutputFile.h",
+        "path_type": "hardlink",
+        "sha256": "f8f5999dcb8e7081d5785e2a1276f0ae9456aaa7d5a3f81602c078e11142fa22",
+        "size_in_bytes": 16985,
+        "sha256_in_prefix": "f8f5999dcb8e7081d5785e2a1276f0ae9456aaa7d5a3f81602c078e11142fa22"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfTiledOutputPart.h",
+        "path_type": "hardlink",
+        "sha256": "59e6b454cbcd1e83a9acc315adb4d34ab49b1b8df1f8bc512604a1b026ae2b14",
+        "size_in_bytes": 2729,
+        "sha256_in_prefix": "59e6b454cbcd1e83a9acc315adb4d34ab49b1b8df1f8bc512604a1b026ae2b14"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfTiledRgbaFile.h",
+        "path_type": "hardlink",
+        "sha256": "a1145eaed436a3c95f96c5d0f5ad0561bc1960b094e823e49ecfed18109918a6",
+        "size_in_bytes": 17228,
+        "sha256_in_prefix": "a1145eaed436a3c95f96c5d0f5ad0561bc1960b094e823e49ecfed18109918a6"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfTimeCode.h",
+        "path_type": "hardlink",
+        "sha256": "e01eeaae5a99b18ef9a29004f589bd660cb22ff4434833236b3ab7777f6a32f2",
+        "size_in_bytes": 6054,
+        "sha256_in_prefix": "e01eeaae5a99b18ef9a29004f589bd660cb22ff4434833236b3ab7777f6a32f2"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfTimeCodeAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "be7ff25c23cdb7f32b6b0be29b13e93452589d5a25dfe46c78ea1582cbc1ec01",
+        "size_in_bytes": 830,
+        "sha256_in_prefix": "be7ff25c23cdb7f32b6b0be29b13e93452589d5a25dfe46c78ea1582cbc1ec01"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfUtilExport.h",
+        "path_type": "hardlink",
+        "sha256": "d6f4706021e2ce596787bdf0c15fceff0a26b1cff3625cbb708d528f1c3ac7f5",
+        "size_in_bytes": 2157,
+        "sha256_in_prefix": "d6f4706021e2ce596787bdf0c15fceff0a26b1cff3625cbb708d528f1c3ac7f5"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfVecAttribute.h",
+        "path_type": "hardlink",
+        "sha256": "5e3439b9069a9f07895e887a7f31cffd915d9f8586faa2c917cd03289385f6c6",
+        "size_in_bytes": 1912,
+        "sha256_in_prefix": "5e3439b9069a9f07895e887a7f31cffd915d9f8586faa2c917cd03289385f6c6"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfVersion.h",
+        "path_type": "hardlink",
+        "sha256": "c8222c346f714407e63791eddee48b76e69fa9b767ebf96f96f7758a7869383b",
+        "size_in_bytes": 2995,
+        "sha256_in_prefix": "c8222c346f714407e63791eddee48b76e69fa9b767ebf96f96f7758a7869383b"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfWav.h",
+        "path_type": "hardlink",
+        "sha256": "de43721b9ecc75325e3ea15c2c405776cc6734c95bce2f1ef103ab9561f54faf",
+        "size_in_bytes": 1140,
+        "sha256_in_prefix": "de43721b9ecc75325e3ea15c2c405776cc6734c95bce2f1ef103ab9561f54faf"
+      },
+      {
+        "_path": "Library/include/OpenEXR/ImfXdr.h",
+        "path_type": "hardlink",
+        "sha256": "e5305600925ad11011bdb9b0eb65f9c6f65cbc7676058c45c3f64c83b5ae8d95",
+        "size_in_bytes": 15244,
+        "sha256_in_prefix": "e5305600925ad11011bdb9b0eb65f9c6f65cbc7676058c45c3f64c83b5ae8d95"
+      },
+      {
+        "_path": "Library/include/OpenEXR/OpenEXRConfig.h",
+        "path_type": "hardlink",
+        "sha256": "9c775e91cdc3d34fdf49f7b28eb3c5336201fd72c3f81fafccef6c45fc880666",
+        "size_in_bytes": 7150,
+        "sha256_in_prefix": "9c775e91cdc3d34fdf49f7b28eb3c5336201fd72c3f81fafccef6c45fc880666"
+      },
+      {
+        "_path": "Library/include/OpenEXR/openexr.h",
+        "path_type": "hardlink",
+        "sha256": "91cd41fc6aaee4e34e9b96bace107820e43d22eeb11c85670cc65e038a873dcf",
+        "size_in_bytes": 556,
+        "sha256_in_prefix": "91cd41fc6aaee4e34e9b96bace107820e43d22eeb11c85670cc65e038a873dcf"
+      },
+      {
+        "_path": "Library/include/OpenEXR/openexr_attr.h",
+        "path_type": "hardlink",
+        "sha256": "0941d52600ef8373a25514dc18f3a4c8fe45eb6f5f96ac76ac15b526a4496ac8",
+        "size_in_bytes": 17819,
+        "sha256_in_prefix": "0941d52600ef8373a25514dc18f3a4c8fe45eb6f5f96ac76ac15b526a4496ac8"
+      },
+      {
+        "_path": "Library/include/OpenEXR/openexr_base.h",
+        "path_type": "hardlink",
+        "sha256": "5a7f843fea5c7699850cdd7c0a35176a76b47cef99c58cea7b9405de09ea60d7",
+        "size_in_bytes": 7442,
+        "sha256_in_prefix": "5a7f843fea5c7699850cdd7c0a35176a76b47cef99c58cea7b9405de09ea60d7"
+      },
+      {
+        "_path": "Library/include/OpenEXR/openexr_chunkio.h",
+        "path_type": "hardlink",
+        "sha256": "092768e246279b59d6e3008c184e377123c0e8b908dcdfce252463052b9a5c41",
+        "size_in_bytes": 5789,
+        "sha256_in_prefix": "092768e246279b59d6e3008c184e377123c0e8b908dcdfce252463052b9a5c41"
+      },
+      {
+        "_path": "Library/include/OpenEXR/openexr_coding.h",
+        "path_type": "hardlink",
+        "sha256": "ab3d8a0b0b9831c728f5a094c74ecb5168a0af6c6f6e29fea4e925ab073cc047",
+        "size_in_bytes": 4421,
+        "sha256_in_prefix": "ab3d8a0b0b9831c728f5a094c74ecb5168a0af6c6f6e29fea4e925ab073cc047"
+      },
+      {
+        "_path": "Library/include/OpenEXR/openexr_color_metadata.h",
+        "path_type": "hardlink",
+        "sha256": "8dc9abe1cc692d0d463895e814403ac163f4b5edaa260534ebe7f16accf27e25",
+        "size_in_bytes": 9643,
+        "sha256_in_prefix": "8dc9abe1cc692d0d463895e814403ac163f4b5edaa260534ebe7f16accf27e25"
+      },
+      {
+        "_path": "Library/include/OpenEXR/openexr_compression.h",
+        "path_type": "hardlink",
+        "sha256": "a99f375f19c66da2be9d2fe26d9f1237244bfb4202c96af2857e7e0525b3ae63",
+        "size_in_bytes": 4577,
+        "sha256_in_prefix": "a99f375f19c66da2be9d2fe26d9f1237244bfb4202c96af2857e7e0525b3ae63"
+      },
+      {
+        "_path": "Library/include/OpenEXR/openexr_config.h",
+        "path_type": "hardlink",
+        "sha256": "522c070924cd32b08be7370fe5d476a735a249546e63d32c81bfd695e3d5ddb6",
+        "size_in_bytes": 1196,
+        "sha256_in_prefix": "522c070924cd32b08be7370fe5d476a735a249546e63d32c81bfd695e3d5ddb6"
+      },
+      {
+        "_path": "Library/include/OpenEXR/openexr_context.h",
+        "path_type": "hardlink",
+        "sha256": "04f4f2cd865b69ca2e941a74e8507db3f0785375b15a290806f68b8605cef974",
+        "size_in_bytes": 22565,
+        "sha256_in_prefix": "04f4f2cd865b69ca2e941a74e8507db3f0785375b15a290806f68b8605cef974"
+      },
+      {
+        "_path": "Library/include/OpenEXR/openexr_debug.h",
+        "path_type": "hardlink",
+        "sha256": "b887e027b84267871b27c0ff5c8a54b9068f891e70be5bb9175568e39b569641",
+        "size_in_bytes": 480,
+        "sha256_in_prefix": "b887e027b84267871b27c0ff5c8a54b9068f891e70be5bb9175568e39b569641"
+      },
+      {
+        "_path": "Library/include/OpenEXR/openexr_decode.h",
+        "path_type": "hardlink",
+        "sha256": "c01d6529a7b509b71ca68633888103f6816fd5376bd806c39f8121f0397f0904",
+        "size_in_bytes": 13346,
+        "sha256_in_prefix": "c01d6529a7b509b71ca68633888103f6816fd5376bd806c39f8121f0397f0904"
+      },
+      {
+        "_path": "Library/include/OpenEXR/openexr_encode.h",
+        "path_type": "hardlink",
+        "sha256": "f67e6cc08cd10d9d0a09ab3ba4b451b212593bd83e0a0c9416069193657967f7",
+        "size_in_bytes": 12803,
+        "sha256_in_prefix": "f67e6cc08cd10d9d0a09ab3ba4b451b212593bd83e0a0c9416069193657967f7"
+      },
+      {
+        "_path": "Library/include/OpenEXR/openexr_errors.h",
+        "path_type": "hardlink",
+        "sha256": "1d8b514e0c47209a56563b1dd72d59b6d2827643c1f0181892c180d1612f1880",
+        "size_in_bytes": 2376,
+        "sha256_in_prefix": "1d8b514e0c47209a56563b1dd72d59b6d2827643c1f0181892c180d1612f1880"
+      },
+      {
+        "_path": "Library/include/OpenEXR/openexr_part.h",
+        "path_type": "hardlink",
+        "sha256": "6301e79f8fedcb2c85f0e41c8fe5806e4283de3b2285861b522176b09f6f7f2e",
+        "size_in_bytes": 31212,
+        "sha256_in_prefix": "6301e79f8fedcb2c85f0e41c8fe5806e4283de3b2285861b522176b09f6f7f2e"
+      },
+      {
+        "_path": "Library/include/OpenEXR/openexr_std_attr.h",
+        "path_type": "hardlink",
+        "sha256": "56585b3f0e015c8a326e6d098d21e5b1a338f7bf557098fbba7b8ca7ea337fcf",
+        "size_in_bytes": 879,
+        "sha256_in_prefix": "56585b3f0e015c8a326e6d098d21e5b1a338f7bf557098fbba7b8ca7ea337fcf"
+      },
+      {
+        "_path": "Library/include/OpenEXR/openexr_version.h",
+        "path_type": "hardlink",
+        "sha256": "d9b75e2848d94e14304a3f605af77c337351549c492b9a975e36c0e82d076dd1",
+        "size_in_bytes": 425,
+        "sha256_in_prefix": "d9b75e2848d94e14304a3f605af77c337351549c492b9a975e36c0e82d076dd1"
+      },
+      {
+        "_path": "Library/lib/Iex.lib",
+        "path_type": "hardlink",
+        "sha256": "d4327b4f9686a67484e8cb7ba271d233648e4b58306073651d04f5d651a96a91",
+        "size_in_bytes": 689928,
+        "sha256_in_prefix": "d4327b4f9686a67484e8cb7ba271d233648e4b58306073651d04f5d651a96a91"
+      },
+      {
+        "_path": "Library/lib/IlmThread.lib",
+        "path_type": "hardlink",
+        "sha256": "a782af599f236418c34e16dd25cd7ee48af8f7d10dc48976551a6310ad8eb9de",
+        "size_in_bytes": 12080,
+        "sha256_in_prefix": "a782af599f236418c34e16dd25cd7ee48af8f7d10dc48976551a6310ad8eb9de"
+      },
+      {
+        "_path": "Library/lib/OpenEXR.lib",
+        "path_type": "hardlink",
+        "sha256": "2f279c0a48e8ef007b932f8afeeb51373c63c80b2ce2a2946972b779c484608e",
+        "size_in_bytes": 1078492,
+        "sha256_in_prefix": "2f279c0a48e8ef007b932f8afeeb51373c63c80b2ce2a2946972b779c484608e"
+      },
+      {
+        "_path": "Library/lib/OpenEXRCore.lib",
+        "path_type": "hardlink",
+        "sha256": "81aa29bdf0ca30ca47c0fc99105328dc20dd3ddef23f1f3ce671e1a1ae835c53",
+        "size_in_bytes": 45846,
+        "sha256_in_prefix": "81aa29bdf0ca30ca47c0fc99105328dc20dd3ddef23f1f3ce671e1a1ae835c53"
+      },
+      {
+        "_path": "Library/lib/OpenEXRUtil.lib",
+        "path_type": "hardlink",
+        "sha256": "3b730c3db558bfaab2f857893f6cab8d5eb186a20215560178225a7aea32d75e",
+        "size_in_bytes": 124358,
+        "sha256_in_prefix": "3b730c3db558bfaab2f857893f6cab8d5eb186a20215560178225a7aea32d75e"
+      },
+      {
+        "_path": "Library/lib/cmake/OpenEXR/OpenEXRConfig.cmake",
+        "path_type": "hardlink",
+        "sha256": "ed5d9490f6a93ced8ae5660231829b9e5e883ac055d3b7704f7fd7a1ef938956",
+        "size_in_bytes": 3216,
+        "sha256_in_prefix": "ed5d9490f6a93ced8ae5660231829b9e5e883ac055d3b7704f7fd7a1ef938956"
+      },
+      {
+        "_path": "Library/lib/cmake/OpenEXR/OpenEXRConfigVersion.cmake",
+        "path_type": "hardlink",
+        "sha256": "5bfb2669a101641bd1d2a5d78435c5f44f4af5768336662c324087be4049781a",
+        "size_in_bytes": 2827,
+        "sha256_in_prefix": "5bfb2669a101641bd1d2a5d78435c5f44f4af5768336662c324087be4049781a"
+      },
+      {
+        "_path": "Library/lib/cmake/OpenEXR/OpenEXRTargets-release.cmake",
+        "path_type": "hardlink",
+        "sha256": "5fcc22ea1990442e90e447daca2a63af20bbee7f9c5340044bb583d23937d898",
+        "size_in_bytes": 3212,
+        "sha256_in_prefix": "5fcc22ea1990442e90e447daca2a63af20bbee7f9c5340044bb583d23937d898"
+      },
+      {
+        "_path": "Library/lib/cmake/OpenEXR/OpenEXRTargets.cmake",
+        "path_type": "hardlink",
+        "sha256": "c96d9ca5e222af2df3133d04258460a48c7f9c978d7fbd0d21cdc11854fc554b",
+        "size_in_bytes": 6942,
+        "sha256_in_prefix": "c96d9ca5e222af2df3133d04258460a48c7f9c978d7fbd0d21cdc11854fc554b"
+      },
+      {
+        "_path": "Library/lib/pkgconfig/OpenEXR.pc",
+        "prefix_placeholder": "D:/bld/bld/rattler-build_openexr_1796263674/h_env",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "sha256": "f3ea1eb5c08ebeb239b89511895e071a376b7bcc28adca8a4f4379da1897b7b5",
+        "size_in_bytes": 656,
+        "sha256_in_prefix": "438de6921ca42accb3d167db00c53e164d743e5a2daad88dd96e337930ff17bf"
+      },
+      {
+        "_path": "Library/share/doc/OpenEXR/examples/deepExamples.cpp",
+        "path_type": "hardlink",
+        "sha256": "00a7310c570c81b8faaffead53414f64833615c7d22482604a731e77352c96e5",
+        "size_in_bytes": 7498,
+        "sha256_in_prefix": "00a7310c570c81b8faaffead53414f64833615c7d22482604a731e77352c96e5"
+      },
+      {
+        "_path": "Library/share/doc/OpenEXR/examples/deepExamples.h",
+        "path_type": "hardlink",
+        "sha256": "987b6a8a0f6edbb8daf87b81412360a7f5c1a1464a675cd17b92345bcb4e0597",
+        "size_in_bytes": 124,
+        "sha256_in_prefix": "987b6a8a0f6edbb8daf87b81412360a7f5c1a1464a675cd17b92345bcb4e0597"
+      },
+      {
+        "_path": "Library/share/doc/OpenEXR/examples/deepTiledExamples.cpp",
+        "path_type": "hardlink",
+        "sha256": "a52af75bbf1603e73d2fe83c0a7c47d832cf3ff86c0a315567280be3b5dcebc9",
+        "size_in_bytes": 8328,
+        "sha256_in_prefix": "a52af75bbf1603e73d2fe83c0a7c47d832cf3ff86c0a315567280be3b5dcebc9"
+      },
+      {
+        "_path": "Library/share/doc/OpenEXR/examples/deepTiledExamples.h",
+        "path_type": "hardlink",
+        "sha256": "30ced3fbb1f209410aaf2cacac248db19117bf0fa9d2d0c074949822fbb672d0",
+        "size_in_bytes": 129,
+        "sha256_in_prefix": "30ced3fbb1f209410aaf2cacac248db19117bf0fa9d2d0c074949822fbb672d0"
+      },
+      {
+        "_path": "Library/share/doc/OpenEXR/examples/drawImage.cpp",
+        "path_type": "hardlink",
+        "sha256": "86046c63ad0bfe38e989208bef13837437ce8a2932afb0bd122e5b9f80b8b78e",
+        "size_in_bytes": 10254,
+        "sha256_in_prefix": "86046c63ad0bfe38e989208bef13837437ce8a2932afb0bd122e5b9f80b8b78e"
+      },
+      {
+        "_path": "Library/share/doc/OpenEXR/examples/drawImage.h",
+        "path_type": "hardlink",
+        "sha256": "7b13e6d19082fcfd17e11fca230bf1f65a53b705d4f427e1ff69947c6c138f88",
+        "size_in_bytes": 1679,
+        "sha256_in_prefix": "7b13e6d19082fcfd17e11fca230bf1f65a53b705d4f427e1ff69947c6c138f88"
+      },
+      {
+        "_path": "Library/share/doc/OpenEXR/examples/generalInterfaceExamples.cpp",
+        "path_type": "hardlink",
+        "sha256": "909320079ab4441bf590ad6515404f4974286a33452885b728ae9b00adabcccd",
+        "size_in_bytes": 8267,
+        "sha256_in_prefix": "909320079ab4441bf590ad6515404f4974286a33452885b728ae9b00adabcccd"
+      },
+      {
+        "_path": "Library/share/doc/OpenEXR/examples/generalInterfaceExamples.h",
+        "path_type": "hardlink",
+        "sha256": "9ad31755241c3525e441e4f7e4601c9c7ba89938532353d44990a40a466b8400",
+        "size_in_bytes": 136,
+        "sha256_in_prefix": "9ad31755241c3525e441e4f7e4601c9c7ba89938532353d44990a40a466b8400"
+      },
+      {
+        "_path": "Library/share/doc/OpenEXR/examples/generalInterfaceTiledExamples.cpp",
+        "path_type": "hardlink",
+        "sha256": "0b75747954498c3758018eeec63700de9ad04f2c3d488cd418cea4ac5e57bab3",
+        "size_in_bytes": 3391,
+        "sha256_in_prefix": "0b75747954498c3758018eeec63700de9ad04f2c3d488cd418cea4ac5e57bab3"
+      },
+      {
+        "_path": "Library/share/doc/OpenEXR/examples/generalInterfaceTiledExamples.h",
+        "path_type": "hardlink",
+        "sha256": "60c31221f96e65aa347bf565539116a1a0b6cd63e26e6a9420b339d0e0e95b80",
+        "size_in_bytes": 135,
+        "sha256_in_prefix": "60c31221f96e65aa347bf565539116a1a0b6cd63e26e6a9420b339d0e0e95b80"
+      },
+      {
+        "_path": "Library/share/doc/OpenEXR/examples/lowLevelIoExamples.cpp",
+        "path_type": "hardlink",
+        "sha256": "df112b1f287ff98e775d984bff0e5a8a68649c3f973986edaa582cf4cd51e145",
+        "size_in_bytes": 5730,
+        "sha256_in_prefix": "df112b1f287ff98e775d984bff0e5a8a68649c3f973986edaa582cf4cd51e145"
+      },
+      {
+        "_path": "Library/share/doc/OpenEXR/examples/lowLevelIoExamples.h",
+        "path_type": "hardlink",
+        "sha256": "7e4a1a7dc9ab33b781cc1db42734a52c3fa66e913dcb2906552dcaa359897fb5",
+        "size_in_bytes": 124,
+        "sha256_in_prefix": "7e4a1a7dc9ab33b781cc1db42734a52c3fa66e913dcb2906552dcaa359897fb5"
+      },
+      {
+        "_path": "Library/share/doc/OpenEXR/examples/main.cpp",
+        "path_type": "hardlink",
+        "sha256": "6361c4b0787e335da653e45ec4c17eea4381f98e96cae28e91fde4850a7b8267",
+        "size_in_bytes": 1140,
+        "sha256_in_prefix": "6361c4b0787e335da653e45ec4c17eea4381f98e96cae28e91fde4850a7b8267"
+      },
+      {
+        "_path": "Library/share/doc/OpenEXR/examples/multipartExamples.cpp",
+        "path_type": "hardlink",
+        "sha256": "53fb0d99b4e8bacfba76beab7558218dd1e815ba188d4b7b6982a70a79f7a043",
+        "size_in_bytes": 17506,
+        "sha256_in_prefix": "53fb0d99b4e8bacfba76beab7558218dd1e815ba188d4b7b6982a70a79f7a043"
+      },
+      {
+        "_path": "Library/share/doc/OpenEXR/examples/multipartExamples.h",
+        "path_type": "hardlink",
+        "sha256": "359d860eb38d16183b7e6d2b3a459f1bd607cc21b5a074b689686667c4467a25",
+        "size_in_bytes": 129,
+        "sha256_in_prefix": "359d860eb38d16183b7e6d2b3a459f1bd607cc21b5a074b689686667c4467a25"
+      },
+      {
+        "_path": "Library/share/doc/OpenEXR/examples/namespaceAlias.h",
+        "path_type": "hardlink",
+        "sha256": "2dfb4272dfee0e36e62905cd9bfa04dcd26a1ab1f7a4d4c28241c23fd8caaa1b",
+        "size_in_bytes": 253,
+        "sha256_in_prefix": "2dfb4272dfee0e36e62905cd9bfa04dcd26a1ab1f7a4d4c28241c23fd8caaa1b"
+      },
+      {
+        "_path": "Library/share/doc/OpenEXR/examples/previewImageExamples.cpp",
+        "path_type": "hardlink",
+        "sha256": "a573c44f9a7dfb97eee912f37b7cb6bf94d2cd1de1a7e341fef4c48c0b671e2b",
+        "size_in_bytes": 5293,
+        "sha256_in_prefix": "a573c44f9a7dfb97eee912f37b7cb6bf94d2cd1de1a7e341fef4c48c0b671e2b"
+      },
+      {
+        "_path": "Library/share/doc/OpenEXR/examples/previewImageExamples.h",
+        "path_type": "hardlink",
+        "sha256": "0e0fdaa15981d4c6ac701a3fb060a9d4aa2df84991ef270d017492f0bc435896",
+        "size_in_bytes": 132,
+        "sha256_in_prefix": "0e0fdaa15981d4c6ac701a3fb060a9d4aa2df84991ef270d017492f0bc435896"
+      },
+      {
+        "_path": "Library/share/doc/OpenEXR/examples/rgbaInterfaceExamples.cpp",
+        "path_type": "hardlink",
+        "sha256": "78e5e18a47e032b19f0a6d2d4dd7a8f7091b3d99baaa46c450815aa77c1dff1c",
+        "size_in_bytes": 5892,
+        "sha256_in_prefix": "78e5e18a47e032b19f0a6d2d4dd7a8f7091b3d99baaa46c450815aa77c1dff1c"
+      },
+      {
+        "_path": "Library/share/doc/OpenEXR/examples/rgbaInterfaceExamples.h",
+        "path_type": "hardlink",
+        "sha256": "6e4df6c5abcdfb88e34fc10996a28648cb63b252dfa5a20100e8d287cc6b7e94",
+        "size_in_bytes": 133,
+        "sha256_in_prefix": "6e4df6c5abcdfb88e34fc10996a28648cb63b252dfa5a20100e8d287cc6b7e94"
+      },
+      {
+        "_path": "Library/share/doc/OpenEXR/examples/rgbaInterfaceTiledExamples.cpp",
+        "path_type": "hardlink",
+        "sha256": "311b81f758530da13fc62e87e2c9f0a14ccff7a8e0ec1f60382d5014e0270141",
+        "size_in_bytes": 9601,
+        "sha256_in_prefix": "311b81f758530da13fc62e87e2c9f0a14ccff7a8e0ec1f60382d5014e0270141"
+      },
+      {
+        "_path": "Library/share/doc/OpenEXR/examples/rgbaInterfaceTiledExamples.h",
+        "path_type": "hardlink",
+        "sha256": "a5023ff3ac11dedffe7e9209aa1a0135dbc1e796e551ec2111c9e331269f001b",
+        "size_in_bytes": 138,
+        "sha256_in_prefix": "a5023ff3ac11dedffe7e9209aa1a0135dbc1e796e551ec2111c9e331269f001b"
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\openexr-3.5.5-h455ad1b_2",
+    "type": 1
+  }
+}

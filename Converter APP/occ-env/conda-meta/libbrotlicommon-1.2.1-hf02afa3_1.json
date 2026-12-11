@@ -1,0 +1,104 @@
+{
+  "name": "libbrotlicommon",
+  "version": "1.2.1",
+  "build": "hf02afa3_1",
+  "build_number": 1,
+  "channel": "https://conda.anaconda.org/conda-forge/win-64",
+  "subdir": "win-64",
+  "fn": "libbrotlicommon-1.2.1-hf02afa3_1.conda",
+  "md5": "d861cd49b1929c3ece1392d3001406f6",
+  "url": "https://conda.anaconda.org/conda-forge/win-64/libbrotlicommon-1.2.1-hf02afa3_1.conda",
+  "sha256": "ed187235399123ab072168af25ecf8be23f6d1e513a007c35b8bd2942d12eb8d",
+  "depends": [
+    "ucrt >=10.0.20348.0",
+    "vc >=14.3,<15",
+    "vc14_runtime >=14.44.35208"
+  ],
+  "constrains": [],
+  "track_features": "",
+  "features": "",
+  "license": "MIT",
+  "license_family": "MIT",
+  "timestamp": 1794870631919,
+  "size": 82173,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\libbrotlicommon-1.2.1-hf02afa3_1.conda",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\libbrotlicommon-1.2.1-hf02afa3_1",
+  "files": [
+    "Library/bin/brotlicommon.dll",
+    "Library/lib/brotlicommon.lib",
+    "Library/lib/pkgconfig/libbrotlicommon.pc",
+    "Library/share/man/man1/brotli.1",
+    "Library/share/man/man3/constants.h.3",
+    "Library/share/man/man3/decode.h.3",
+    "Library/share/man/man3/encode.h.3",
+    "Library/share/man/man3/types.h.3"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "Library/bin/brotlicommon.dll",
+        "path_type": "hardlink",
+        "sha256": "dc510de3b17b69cba2493e52f56312ae9e25fc72b5f5d1c742396cec4e92ae77",
+        "size_in_bytes": 137728,
+        "sha256_in_prefix": "dc510de3b17b69cba2493e52f56312ae9e25fc72b5f5d1c742396cec4e92ae77"
+      },
+      {
+        "_path": "Library/lib/brotlicommon.lib",
+        "path_type": "hardlink",
+        "sha256": "4c2706b9c707524299e2d483e6bbe3f59a4821f731d22dee35bd33f71fcfae5d",
+        "size_in_bytes": 4410,
+        "sha256_in_prefix": "4c2706b9c707524299e2d483e6bbe3f59a4821f731d22dee35bd33f71fcfae5d"
+      },
+      {
+        "_path": "Library/lib/pkgconfig/libbrotlicommon.pc",
+        "prefix_placeholder": "D:/bld/brotli-split_1794870460196/_h_env",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "sha256": "91943f30cc9c4ac717f519c538a9acf76a5357378f2f6b04b718ff0ac456a4b7",
+        "size_in_bytes": 358,
+        "sha256_in_prefix": "d570d923a87288e0a3ddcc794bf59d6fe9fb1bd6348edfe06c597f62f0a7e984"
+      },
+      {
+        "_path": "Library/share/man/man1/brotli.1",
+        "path_type": "hardlink",
+        "sha256": "5592e0207f942e1b7be075bacd948ad20b76792845626a21592f5b9742c7af93",
+        "size_in_bytes": 5130,
+        "sha256_in_prefix": "5592e0207f942e1b7be075bacd948ad20b76792845626a21592f5b9742c7af93"
+      },
+      {
+        "_path": "Library/share/man/man3/constants.h.3",
+        "path_type": "hardlink",
+        "sha256": "2ac99f4d97a57a170877fed3ff93251612850f43598ba4eaf234e246787c978d",
+        "size_in_bytes": 1767,
+        "sha256_in_prefix": "2ac99f4d97a57a170877fed3ff93251612850f43598ba4eaf234e246787c978d"
+      },
+      {
+        "_path": "Library/share/man/man3/decode.h.3",
+        "path_type": "hardlink",
+        "sha256": "be0a93be98e80f00d075bf43dc6a0bb84cb4028ce0082211e958d1ef18112d8f",
+        "size_in_bytes": 17452,
+        "sha256_in_prefix": "be0a93be98e80f00d075bf43dc6a0bb84cb4028ce0082211e958d1ef18112d8f"
+      },
+      {
+        "_path": "Library/share/man/man3/encode.h.3",
+        "path_type": "hardlink",
+        "sha256": "893ebea4d0d29ff3f2b83004c6bcb4d3610ced41f7cb04f72c1710ff339f5a90",
+        "size_in_bytes": 24310,
+        "sha256_in_prefix": "893ebea4d0d29ff3f2b83004c6bcb4d3610ced41f7cb04f72c1710ff339f5a90"
+      },
+      {
+        "_path": "Library/share/man/man3/types.h.3",
+        "path_type": "hardlink",
+        "sha256": "c9afc281d042e84df6ba5ef4ac4a39f7e1ad8cae4d98adc702055b99c38b2267",
+        "size_in_bytes": 3081,
+        "sha256_in_prefix": "c9afc281d042e84df6ba5ef4ac4a39f7e1ad8cae4d98adc702055b99c38b2267"
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\libbrotlicommon-1.2.1-hf02afa3_1",
+    "type": 1
+  }
+}

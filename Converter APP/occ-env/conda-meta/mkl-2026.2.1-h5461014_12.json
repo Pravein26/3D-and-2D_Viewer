@@ -1,0 +1,304 @@
+{
+  "name": "mkl",
+  "version": "2026.2.1",
+  "build": "h5461014_12",
+  "build_number": 12,
+  "channel": "https://conda.anaconda.org/conda-forge/win-64",
+  "subdir": "win-64",
+  "fn": "mkl-2026.2.1-h5461014_12.conda",
+  "md5": "6efafa883cef3ce2f58872eb301a77db",
+  "url": "https://conda.anaconda.org/conda-forge/win-64/mkl-2026.2.1-h5461014_12.conda",
+  "sha256": "a6823789357589448fe0c2103cb4a433bbad7de78392a2d7b65caafdeedd3e92",
+  "depends": [
+    "llvm-openmp >=23.1.6",
+    "tbb >=2023.2.0",
+    "ucrt >=10.0.20348.0",
+    "vc >=14.3,<15",
+    "vc14_runtime >=14.44.35211"
+  ],
+  "constrains": [],
+  "track_features": "",
+  "features": "",
+  "license": "LicenseRef-IntelSimplifiedSoftwareOct2022",
+  "license_family": "Proprietary",
+  "timestamp": 1795595618426,
+  "size": 117880285,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\mkl-2026.2.1-h5461014_12.conda",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\mkl-2026.2.1-h5461014_12",
+  "files": [
+    "Library/bin/libimalloc.dll",
+    "Library/bin/mkl_avx10.3.dll",
+    "Library/bin/mkl_avx2.3.dll",
+    "Library/bin/mkl_avx512.3.dll",
+    "Library/bin/mkl_blacs_ilp64.2.dll",
+    "Library/bin/mkl_blacs_intelmpi_ilp64.2.dll",
+    "Library/bin/mkl_blacs_intelmpi_lp64.2.dll",
+    "Library/bin/mkl_blacs_lp64.2.dll",
+    "Library/bin/mkl_blacs_msmpi_ilp64.2.dll",
+    "Library/bin/mkl_blacs_msmpi_lp64.2.dll",
+    "Library/bin/mkl_cdft_core.2.dll",
+    "Library/bin/mkl_core.3.dll",
+    "Library/bin/mkl_def.3.dll",
+    "Library/bin/mkl_intel_thread.3.dll",
+    "Library/bin/mkl_mc3.3.dll",
+    "Library/bin/mkl_rt.3.dll",
+    "Library/bin/mkl_scalapack_ilp64.2.dll",
+    "Library/bin/mkl_scalapack_lp64.2.dll",
+    "Library/bin/mkl_sequential.3.dll",
+    "Library/bin/mkl_tbb_thread.3.dll",
+    "Library/bin/mkl_vml_avx10.3.dll",
+    "Library/bin/mkl_vml_avx2.3.dll",
+    "Library/bin/mkl_vml_avx512.3.dll",
+    "Library/bin/mkl_vml_cmpt.3.dll",
+    "Library/bin/mkl_vml_def.3.dll",
+    "Library/bin/mkl_vml_mc3.3.dll",
+    "share/doc/mkl/licensing/third-party-programs-IntelMPI.txt",
+    "share/doc/mkl/licensing/third-party-programs-benchmarks.txt",
+    "share/doc/mkl/licensing/third-party-programs-level-zero.txt",
+    "share/doc/mkl/licensing/third-party-programs-oneMath.txt",
+    "share/doc/mkl/licensing/third-party-programs-oneTBB.txt",
+    "share/doc/mkl/licensing/third-party-programs-openmp.txt",
+    "share/doc/mkl/licensing/third-party-programs.txt"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "Library/bin/libimalloc.dll",
+        "path_type": "hardlink",
+        "sha256": "03e8bede1bca77333211c04788d8e86d80ddb188a02f8ed603452d227d03f451",
+        "size_in_bytes": 20400,
+        "sha256_in_prefix": "03e8bede1bca77333211c04788d8e86d80ddb188a02f8ed603452d227d03f451"
+      },
+      {
+        "_path": "Library/bin/mkl_avx10.3.dll",
+        "path_type": "hardlink",
+        "sha256": "7b0e8c33c49aabeebccccb5b904a0abc387b389c727103c1db93bdd4c363303e",
+        "size_in_bytes": 66462128,
+        "sha256_in_prefix": "7b0e8c33c49aabeebccccb5b904a0abc387b389c727103c1db93bdd4c363303e"
+      },
+      {
+        "_path": "Library/bin/mkl_avx2.3.dll",
+        "path_type": "hardlink",
+        "sha256": "5bf5c233703aa047ad2f84e38b501b22746f12ba81214151230a14f778602ab0",
+        "size_in_bytes": 49621936,
+        "sha256_in_prefix": "5bf5c233703aa047ad2f84e38b501b22746f12ba81214151230a14f778602ab0"
+      },
+      {
+        "_path": "Library/bin/mkl_avx512.3.dll",
+        "path_type": "hardlink",
+        "sha256": "930bc064d48403e97b94349042371dfa28b8af4941260e603e251860f028c6e6",
+        "size_in_bytes": 76167600,
+        "sha256_in_prefix": "930bc064d48403e97b94349042371dfa28b8af4941260e603e251860f028c6e6"
+      },
+      {
+        "_path": "Library/bin/mkl_blacs_ilp64.2.dll",
+        "path_type": "hardlink",
+        "sha256": "c7deda0f52025dc4e337036496dcf2ffc7ad30b8d95f62d88367d97168d897b6",
+        "size_in_bytes": 743856,
+        "sha256_in_prefix": "c7deda0f52025dc4e337036496dcf2ffc7ad30b8d95f62d88367d97168d897b6"
+      },
+      {
+        "_path": "Library/bin/mkl_blacs_intelmpi_ilp64.2.dll",
+        "path_type": "hardlink",
+        "sha256": "52cefdacb090b9f50297b170d9aa78cbfa5c34786498f279450d89f603419d60",
+        "size_in_bytes": 146864,
+        "sha256_in_prefix": "52cefdacb090b9f50297b170d9aa78cbfa5c34786498f279450d89f603419d60"
+      },
+      {
+        "_path": "Library/bin/mkl_blacs_intelmpi_lp64.2.dll",
+        "path_type": "hardlink",
+        "sha256": "fc0613cebae302bdb8cc0f535b03b0cd1225e5f2e538a71089a3bf2a3eff15bf",
+        "size_in_bytes": 146864,
+        "sha256_in_prefix": "fc0613cebae302bdb8cc0f535b03b0cd1225e5f2e538a71089a3bf2a3eff15bf"
+      },
+      {
+        "_path": "Library/bin/mkl_blacs_lp64.2.dll",
+        "path_type": "hardlink",
+        "sha256": "b9e80489b776023039b9da016ed002e18966ac57a590db802da7864eed602e13",
+        "size_in_bytes": 400816,
+        "sha256_in_prefix": "b9e80489b776023039b9da016ed002e18966ac57a590db802da7864eed602e13"
+      },
+      {
+        "_path": "Library/bin/mkl_blacs_msmpi_ilp64.2.dll",
+        "path_type": "hardlink",
+        "sha256": "efa439489e580e58a00a289f0ec0c15f85e9e9645410df1cf3f9fadf8a698cc8",
+        "size_in_bytes": 146864,
+        "sha256_in_prefix": "efa439489e580e58a00a289f0ec0c15f85e9e9645410df1cf3f9fadf8a698cc8"
+      },
+      {
+        "_path": "Library/bin/mkl_blacs_msmpi_lp64.2.dll",
+        "path_type": "hardlink",
+        "sha256": "765035e09a62ddacbdb4d2b68b3f693d7b25d6602b3e2b6e332ebbe2d916a819",
+        "size_in_bytes": 146864,
+        "sha256_in_prefix": "765035e09a62ddacbdb4d2b68b3f693d7b25d6602b3e2b6e332ebbe2d916a819"
+      },
+      {
+        "_path": "Library/bin/mkl_cdft_core.2.dll",
+        "path_type": "hardlink",
+        "sha256": "b78b5641fc2e1261792b10b38c397a67b3862f5589bfc6cdbe92da72511e658e",
+        "size_in_bytes": 495536,
+        "sha256_in_prefix": "b78b5641fc2e1261792b10b38c397a67b3862f5589bfc6cdbe92da72511e658e"
+      },
+      {
+        "_path": "Library/bin/mkl_core.3.dll",
+        "path_type": "hardlink",
+        "sha256": "fbab8c2e67626a1efdbeff613058d347e35c071bdda09015848a0c8c39693a8b",
+        "size_in_bytes": 72625072,
+        "sha256_in_prefix": "fbab8c2e67626a1efdbeff613058d347e35c071bdda09015848a0c8c39693a8b"
+      },
+      {
+        "_path": "Library/bin/mkl_def.3.dll",
+        "path_type": "hardlink",
+        "sha256": "9434bcb829031d31ebb098ea0ae9500b8a3be347a220bbe41056d04620c54b9f",
+        "size_in_bytes": 40286128,
+        "sha256_in_prefix": "9434bcb829031d31ebb098ea0ae9500b8a3be347a220bbe41056d04620c54b9f"
+      },
+      {
+        "_path": "Library/bin/mkl_intel_thread.3.dll",
+        "path_type": "hardlink",
+        "sha256": "529bdc2a66b1756f67d1dd868121b01a0c82bb40c014d51d7c27cf17d61475af",
+        "size_in_bytes": 40840112,
+        "sha256_in_prefix": "529bdc2a66b1756f67d1dd868121b01a0c82bb40c014d51d7c27cf17d61475af"
+      },
+      {
+        "_path": "Library/bin/mkl_mc3.3.dll",
+        "path_type": "hardlink",
+        "sha256": "d0e42fc1aef98507d3e16c9d85aadce3e3249eaaee321d307ae2f1e3374325c1",
+        "size_in_bytes": 50270640,
+        "sha256_in_prefix": "d0e42fc1aef98507d3e16c9d85aadce3e3249eaaee321d307ae2f1e3374325c1"
+      },
+      {
+        "_path": "Library/bin/mkl_rt.3.dll",
+        "path_type": "hardlink",
+        "sha256": "4d2dfbd55effdb6483de7deb7a2efcfaab9c9b934ae91cef97324afe9bf26489",
+        "size_in_bytes": 27913136,
+        "sha256_in_prefix": "4d2dfbd55effdb6483de7deb7a2efcfaab9c9b934ae91cef97324afe9bf26489"
+      },
+      {
+        "_path": "Library/bin/mkl_scalapack_ilp64.2.dll",
+        "path_type": "hardlink",
+        "sha256": "cd73a346e15d9225f3b5530cd7a48cd74e21303c065b4af7d5acd312e0bf27b3",
+        "size_in_bytes": 8063920,
+        "sha256_in_prefix": "cd73a346e15d9225f3b5530cd7a48cd74e21303c065b4af7d5acd312e0bf27b3"
+      },
+      {
+        "_path": "Library/bin/mkl_scalapack_lp64.2.dll",
+        "path_type": "hardlink",
+        "sha256": "32a667d269df2d2e93f333f5cbb77e989bfac016f58b5dacb671317724c57f32",
+        "size_in_bytes": 7852976,
+        "sha256_in_prefix": "32a667d269df2d2e93f333f5cbb77e989bfac016f58b5dacb671317724c57f32"
+      },
+      {
+        "_path": "Library/bin/mkl_sequential.3.dll",
+        "path_type": "hardlink",
+        "sha256": "f8f47483d6ea2b982b9e913a44272ddbc73c1b956c391f3883c2fe48c345f956",
+        "size_in_bytes": 25004976,
+        "sha256_in_prefix": "f8f47483d6ea2b982b9e913a44272ddbc73c1b956c391f3883c2fe48c345f956"
+      },
+      {
+        "_path": "Library/bin/mkl_tbb_thread.3.dll",
+        "path_type": "hardlink",
+        "sha256": "7ceec3391f05ab9227f3bcab9d728cd694860853fd008ecf141dd4b6dd97360d",
+        "size_in_bytes": 30906288,
+        "sha256_in_prefix": "7ceec3391f05ab9227f3bcab9d728cd694860853fd008ecf141dd4b6dd97360d"
+      },
+      {
+        "_path": "Library/bin/mkl_vml_avx10.3.dll",
+        "path_type": "hardlink",
+        "sha256": "f2c1a19d866f36593c85c846a25fa82f37fc5a1bb8adfd4840651b792154a372",
+        "size_in_bytes": 15930800,
+        "sha256_in_prefix": "f2c1a19d866f36593c85c846a25fa82f37fc5a1bb8adfd4840651b792154a372"
+      },
+      {
+        "_path": "Library/bin/mkl_vml_avx2.3.dll",
+        "path_type": "hardlink",
+        "sha256": "d5a2bdfcb22eb20d07b7afac6593c520ef064238ee7aba81878796b24af93f0b",
+        "size_in_bytes": 15252912,
+        "sha256_in_prefix": "d5a2bdfcb22eb20d07b7afac6593c520ef064238ee7aba81878796b24af93f0b"
+      },
+      {
+        "_path": "Library/bin/mkl_vml_avx512.3.dll",
+        "path_type": "hardlink",
+        "sha256": "0e15b48a0c6a2d904631e1746a6833ce3876e7830ca23acb3b9ba13fcd8420b9",
+        "size_in_bytes": 15950256,
+        "sha256_in_prefix": "0e15b48a0c6a2d904631e1746a6833ce3876e7830ca23acb3b9ba13fcd8420b9"
+      },
+      {
+        "_path": "Library/bin/mkl_vml_cmpt.3.dll",
+        "path_type": "hardlink",
+        "sha256": "5d19dcb272c58e7d6bf32a87c26a8261272010e4c82f7c55e16b81c46cd60709",
+        "size_in_bytes": 8152496,
+        "sha256_in_prefix": "5d19dcb272c58e7d6bf32a87c26a8261272010e4c82f7c55e16b81c46cd60709"
+      },
+      {
+        "_path": "Library/bin/mkl_vml_def.3.dll",
+        "path_type": "hardlink",
+        "sha256": "c0889d8146a67275c4db56059dcc1ed32a9364764b85cb6d4b29281e430be591",
+        "size_in_bytes": 9350576,
+        "sha256_in_prefix": "c0889d8146a67275c4db56059dcc1ed32a9364764b85cb6d4b29281e430be591"
+      },
+      {
+        "_path": "Library/bin/mkl_vml_mc3.3.dll",
+        "path_type": "hardlink",
+        "sha256": "bfd7d82bf48a20c8c9888673745ce69842fe79743ee9a4c2eebd54637bbafa37",
+        "size_in_bytes": 13026736,
+        "sha256_in_prefix": "bfd7d82bf48a20c8c9888673745ce69842fe79743ee9a4c2eebd54637bbafa37"
+      },
+      {
+        "_path": "share/doc/mkl/licensing/third-party-programs-IntelMPI.txt",
+        "path_type": "hardlink",
+        "sha256": "82fa46762c37662a52ab9df58781813c1dc6c268ae2b6f9cf2d83183e706aa09",
+        "size_in_bytes": 77510,
+        "sha256_in_prefix": "82fa46762c37662a52ab9df58781813c1dc6c268ae2b6f9cf2d83183e706aa09"
+      },
+      {
+        "_path": "share/doc/mkl/licensing/third-party-programs-benchmarks.txt",
+        "path_type": "hardlink",
+        "sha256": "1f1224af12a7d3e51150ce6f762e32472076a31f6e44db41d3b651a7fa20f2f5",
+        "size_in_bytes": 5234,
+        "sha256_in_prefix": "1f1224af12a7d3e51150ce6f762e32472076a31f6e44db41d3b651a7fa20f2f5"
+      },
+      {
+        "_path": "share/doc/mkl/licensing/third-party-programs-level-zero.txt",
+        "path_type": "hardlink",
+        "sha256": "cfe7d2ba4b4cd53271c7f91937e906256c0f14ea62ba33ffb556664b8d39aa59",
+        "size_in_bytes": 1124,
+        "sha256_in_prefix": "cfe7d2ba4b4cd53271c7f91937e906256c0f14ea62ba33ffb556664b8d39aa59"
+      },
+      {
+        "_path": "share/doc/mkl/licensing/third-party-programs-oneMath.txt",
+        "path_type": "hardlink",
+        "sha256": "2ba4e9858c253331691370f4e8e3899ca6a5baa20907f189f5970635870b860d",
+        "size_in_bytes": 6777,
+        "sha256_in_prefix": "2ba4e9858c253331691370f4e8e3899ca6a5baa20907f189f5970635870b860d"
+      },
+      {
+        "_path": "share/doc/mkl/licensing/third-party-programs-oneTBB.txt",
+        "path_type": "hardlink",
+        "sha256": "d507da4fffae647ebc1bbb7e12cc5cca8087d36b0d78cc75caa96cae37688cb1",
+        "size_in_bytes": 19504,
+        "sha256_in_prefix": "d507da4fffae647ebc1bbb7e12cc5cca8087d36b0d78cc75caa96cae37688cb1"
+      },
+      {
+        "_path": "share/doc/mkl/licensing/third-party-programs-openmp.txt",
+        "path_type": "hardlink",
+        "sha256": "8fdfbbdfed13bca3641da35182e7ee1bb92a99f302ce8b0deb981ac1f18adee2",
+        "size_in_bytes": 31028,
+        "sha256_in_prefix": "8fdfbbdfed13bca3641da35182e7ee1bb92a99f302ce8b0deb981ac1f18adee2"
+      },
+      {
+        "_path": "share/doc/mkl/licensing/third-party-programs.txt",
+        "path_type": "hardlink",
+        "sha256": "e7dad56601956b5f1fd3317420ad399136a6bfc1c3b9cb6d54eb358a6e1afea2",
+        "size_in_bytes": 63842,
+        "sha256_in_prefix": "e7dad56601956b5f1fd3317420ad399136a6bfc1c3b9cb6d54eb358a6e1afea2"
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\mkl-2026.2.1-h5461014_12",
+    "type": 1
+  }
+}

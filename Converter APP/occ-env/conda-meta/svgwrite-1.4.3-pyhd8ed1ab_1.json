@@ -1,0 +1,551 @@
+{
+  "name": "svgwrite",
+  "version": "1.4.3",
+  "build": "pyhd8ed1ab_1",
+  "build_number": 1,
+  "channel": "https://conda.anaconda.org/conda-forge/noarch",
+  "subdir": "noarch",
+  "fn": "svgwrite-1.4.3-pyhd8ed1ab_1.conda",
+  "md5": "9a13b437c86284d668ba1ad03647f6c7",
+  "url": "https://conda.anaconda.org/conda-forge/noarch/svgwrite-1.4.3-pyhd8ed1ab_1.conda",
+  "sha256": "0571b8426cd6fab05cd0639d4a5203e0f01ba8da75b48ed7b7b1103445e6a3b2",
+  "depends": [
+    "pyparsing >=2.0.1",
+    "python >=3.9"
+  ],
+  "constrains": [],
+  "track_features": "",
+  "features": "",
+  "noarch": "python",
+  "license": "MIT",
+  "license_family": "MIT",
+  "package_type": "noarch_python",
+  "timestamp": 1734380310892,
+  "size": 55407,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\svgwrite-1.4.3-pyhd8ed1ab_1.conda",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\svgwrite-1.4.3-pyhd8ed1ab_1",
+  "files": [
+    "Lib/site-packages/svgwrite-1.4.3.dist-info/INSTALLER",
+    "Lib/site-packages/svgwrite-1.4.3.dist-info/LICENSE.TXT",
+    "Lib/site-packages/svgwrite-1.4.3.dist-info/METADATA",
+    "Lib/site-packages/svgwrite-1.4.3.dist-info/RECORD",
+    "Lib/site-packages/svgwrite-1.4.3.dist-info/REQUESTED",
+    "Lib/site-packages/svgwrite-1.4.3.dist-info/WHEEL",
+    "Lib/site-packages/svgwrite-1.4.3.dist-info/direct_url.json",
+    "Lib/site-packages/svgwrite-1.4.3.dist-info/top_level.txt",
+    "Lib/site-packages/svgwrite/__init__.py",
+    "Lib/site-packages/svgwrite/animate.py",
+    "Lib/site-packages/svgwrite/base.py",
+    "Lib/site-packages/svgwrite/container.py",
+    "Lib/site-packages/svgwrite/data/__init__.py",
+    "Lib/site-packages/svgwrite/data/colors.py",
+    "Lib/site-packages/svgwrite/data/full11.py",
+    "Lib/site-packages/svgwrite/data/pattern.py",
+    "Lib/site-packages/svgwrite/data/svgparser.py",
+    "Lib/site-packages/svgwrite/data/tiny12.py",
+    "Lib/site-packages/svgwrite/data/typechecker.py",
+    "Lib/site-packages/svgwrite/data/types.py",
+    "Lib/site-packages/svgwrite/drawing.py",
+    "Lib/site-packages/svgwrite/elementfactory.py",
+    "Lib/site-packages/svgwrite/etree.py",
+    "Lib/site-packages/svgwrite/extensions/__init__.py",
+    "Lib/site-packages/svgwrite/extensions/inkscape.py",
+    "Lib/site-packages/svgwrite/extensions/shapes.py",
+    "Lib/site-packages/svgwrite/filters.py",
+    "Lib/site-packages/svgwrite/gradients.py",
+    "Lib/site-packages/svgwrite/image.py",
+    "Lib/site-packages/svgwrite/masking.py",
+    "Lib/site-packages/svgwrite/mixins.py",
+    "Lib/site-packages/svgwrite/params.py",
+    "Lib/site-packages/svgwrite/path.py",
+    "Lib/site-packages/svgwrite/pattern.py",
+    "Lib/site-packages/svgwrite/shapes.py",
+    "Lib/site-packages/svgwrite/solidcolor.py",
+    "Lib/site-packages/svgwrite/text.py",
+    "Lib/site-packages/svgwrite/utils.py",
+    "Lib/site-packages/svgwrite/validator2.py",
+    "Lib/site-packages/svgwrite/version.py",
+    "Lib/site-packages/svgwrite/__pycache__/__init__.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/__pycache__/animate.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/__pycache__/base.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/__pycache__/container.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/data/__pycache__/__init__.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/data/__pycache__/colors.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/data/__pycache__/full11.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/data/__pycache__/pattern.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/data/__pycache__/svgparser.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/data/__pycache__/tiny12.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/data/__pycache__/typechecker.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/data/__pycache__/types.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/__pycache__/drawing.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/__pycache__/elementfactory.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/__pycache__/etree.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/extensions/__pycache__/__init__.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/extensions/__pycache__/inkscape.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/extensions/__pycache__/shapes.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/__pycache__/filters.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/__pycache__/gradients.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/__pycache__/image.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/__pycache__/masking.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/__pycache__/mixins.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/__pycache__/params.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/__pycache__/path.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/__pycache__/pattern.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/__pycache__/shapes.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/__pycache__/solidcolor.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/__pycache__/text.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/__pycache__/utils.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/__pycache__/validator2.cpython-311.pyc",
+    "Lib/site-packages/svgwrite/__pycache__/version.cpython-311.pyc"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "site-packages/svgwrite-1.4.3.dist-info/INSTALLER",
+        "path_type": "hardlink",
+        "sha256": "d0edee15f91b406f3f99726e44eb990be6e34fd0345b52b910c568e0eef6a2a8",
+        "size_in_bytes": 5,
+        "sha256_in_prefix": "d0edee15f91b406f3f99726e44eb990be6e34fd0345b52b910c568e0eef6a2a8"
+      },
+      {
+        "_path": "site-packages/svgwrite-1.4.3.dist-info/LICENSE.TXT",
+        "path_type": "hardlink",
+        "sha256": "1813a7553de927e8865345b1051c36d741b70d0e9fcab2572df673a18f936629",
+        "size_in_bytes": 2282,
+        "sha256_in_prefix": "1813a7553de927e8865345b1051c36d741b70d0e9fcab2572df673a18f936629"
+      },
+      {
+        "_path": "site-packages/svgwrite-1.4.3.dist-info/METADATA",
+        "path_type": "hardlink",
+        "sha256": "38c7ae411a6bb8afd2611838545e3813bf76a6e23883d5c91061e4d304f7a272",
+        "size_in_bytes": 8841,
+        "sha256_in_prefix": "38c7ae411a6bb8afd2611838545e3813bf76a6e23883d5c91061e4d304f7a272"
+      },
+      {
+        "_path": "site-packages/svgwrite-1.4.3.dist-info/RECORD",
+        "path_type": "hardlink",
+        "sha256": "39ab323609bd51087d25e38c5364529df36af3057ae2f4317a170303424d49f0",
+        "size_in_bytes": 4795,
+        "sha256_in_prefix": "39ab323609bd51087d25e38c5364529df36af3057ae2f4317a170303424d49f0"
+      },
+      {
+        "_path": "site-packages/svgwrite-1.4.3.dist-info/REQUESTED",
+        "path_type": "hardlink",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_in_bytes": 0,
+        "sha256_in_prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "_path": "site-packages/svgwrite-1.4.3.dist-info/WHEEL",
+        "path_type": "hardlink",
+        "sha256": "3d9504c5d7fbd548bfb28ebb417a724ae1ed0a2dfe277c2f1783912ba93f4bc5",
+        "size_in_bytes": 91,
+        "sha256_in_prefix": "3d9504c5d7fbd548bfb28ebb417a724ae1ed0a2dfe277c2f1783912ba93f4bc5"
+      },
+      {
+        "_path": "site-packages/svgwrite-1.4.3.dist-info/direct_url.json",
+        "path_type": "hardlink",
+        "sha256": "24b0dc417a69c3fa72409b376f7836f2977b45b51f223dba60312a5dd693bfb4",
+        "size_in_bytes": 104,
+        "sha256_in_prefix": "24b0dc417a69c3fa72409b376f7836f2977b45b51f223dba60312a5dd693bfb4"
+      },
+      {
+        "_path": "site-packages/svgwrite-1.4.3.dist-info/top_level.txt",
+        "path_type": "hardlink",
+        "sha256": "cf3d51d17af07d35d29f6ba902d89b4bb8f38a14b054d45cca7b0512faea8492",
+        "size_in_bytes": 43,
+        "sha256_in_prefix": "cf3d51d17af07d35d29f6ba902d89b4bb8f38a14b054d45cca7b0512faea8492"
+      },
+      {
+        "_path": "site-packages/svgwrite/__init__.py",
+        "path_type": "hardlink",
+        "sha256": "155a7bcec71dca8072c844c8527cfa609f0c6051b456ac4a0dae011e56eefd02",
+        "size_in_bytes": 2506,
+        "sha256_in_prefix": "155a7bcec71dca8072c844c8527cfa609f0c6051b456ac4a0dae011e56eefd02"
+      },
+      {
+        "_path": "site-packages/svgwrite/animate.py",
+        "path_type": "hardlink",
+        "sha256": "4bd19ecdcf7239ac006783d9d4b81c447e0365fb560d46f42ba4badcf13ab2a4",
+        "size_in_bytes": 6663,
+        "sha256_in_prefix": "4bd19ecdcf7239ac006783d9d4b81c447e0365fb560d46f42ba4badcf13ab2a4"
+      },
+      {
+        "_path": "site-packages/svgwrite/base.py",
+        "path_type": "hardlink",
+        "sha256": "c360d81bf71b8a06623988cd325288dd992854163b0ce5f41d4edf96a0df8b45",
+        "size_in_bytes": 8624,
+        "sha256_in_prefix": "c360d81bf71b8a06623988cd325288dd992854163b0ce5f41d4edf96a0df8b45"
+      },
+      {
+        "_path": "site-packages/svgwrite/container.py",
+        "path_type": "hardlink",
+        "sha256": "a959f3fa559181a40445d2ac39ab6c054241e85a3f753fc13b4ba3deaca9edc3",
+        "size_in_bytes": 10741,
+        "sha256_in_prefix": "a959f3fa559181a40445d2ac39ab6c054241e85a3f753fc13b4ba3deaca9edc3"
+      },
+      {
+        "_path": "site-packages/svgwrite/data/__init__.py",
+        "path_type": "hardlink",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_in_bytes": 0,
+        "sha256_in_prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "_path": "site-packages/svgwrite/data/colors.py",
+        "path_type": "hardlink",
+        "sha256": "63c58061bf7f940681263b64e50166fd1228552860012c39efd875d2026eac5a",
+        "size_in_bytes": 2845,
+        "sha256_in_prefix": "63c58061bf7f940681263b64e50166fd1228552860012c39efd875d2026eac5a"
+      },
+      {
+        "_path": "site-packages/svgwrite/data/full11.py",
+        "path_type": "hardlink",
+        "sha256": "454bbd062cfd1728cde9655f7be932110489c8259c5f93cbe7f166c91806df60",
+        "size_in_bytes": 76415,
+        "sha256_in_prefix": "454bbd062cfd1728cde9655f7be932110489c8259c5f93cbe7f166c91806df60"
+      },
+      {
+        "_path": "site-packages/svgwrite/data/pattern.py",
+        "path_type": "hardlink",
+        "sha256": "379999ed7d58296fd3d4d8d1b6c619826df12323a04d8243149ff6c5fba3d0ad",
+        "size_in_bytes": 1064,
+        "sha256_in_prefix": "379999ed7d58296fd3d4d8d1b6c619826df12323a04d8243149ff6c5fba3d0ad"
+      },
+      {
+        "_path": "site-packages/svgwrite/data/svgparser.py",
+        "path_type": "hardlink",
+        "sha256": "7cbe79901ddf209e1e63b8a2b36a2d014bca33ac6e094094a704e4fffde18fb6",
+        "size_in_bytes": 5036,
+        "sha256_in_prefix": "7cbe79901ddf209e1e63b8a2b36a2d014bca33ac6e094094a704e4fffde18fb6"
+      },
+      {
+        "_path": "site-packages/svgwrite/data/tiny12.py",
+        "path_type": "hardlink",
+        "sha256": "1c86d4288185f9275a6cd4bc18a14fb32d049499f8a3cb2612cd6a471edb575e",
+        "size_in_bytes": 58868,
+        "sha256_in_prefix": "1c86d4288185f9275a6cd4bc18a14fb32d049499f8a3cb2612cd6a471edb575e"
+      },
+      {
+        "_path": "site-packages/svgwrite/data/typechecker.py",
+        "path_type": "hardlink",
+        "sha256": "bd67071a9faaab0a6a9de611940400649ab5a4135f98741cbbb087415c34c8ec",
+        "size_in_bytes": 11944,
+        "sha256_in_prefix": "bd67071a9faaab0a6a9de611940400649ab5a4135f98741cbbb087415c34c8ec"
+      },
+      {
+        "_path": "site-packages/svgwrite/data/types.py",
+        "path_type": "hardlink",
+        "sha256": "efc1135ba7ec36a9130e9d15e721e0346cf7c6b1dbcffa0a65bf6204620bec56",
+        "size_in_bytes": 2807,
+        "sha256_in_prefix": "efc1135ba7ec36a9130e9d15e721e0346cf7c6b1dbcffa0a65bf6204620bec56"
+      },
+      {
+        "_path": "site-packages/svgwrite/drawing.py",
+        "path_type": "hardlink",
+        "sha256": "3e8aea3b3f77c6bd46062ff6cd02aa3e29cd184af773e4ac56ac7e292211e73a",
+        "size_in_bytes": 5291,
+        "sha256_in_prefix": "3e8aea3b3f77c6bd46062ff6cd02aa3e29cd184af773e4ac56ac7e292211e73a"
+      },
+      {
+        "_path": "site-packages/svgwrite/elementfactory.py",
+        "path_type": "hardlink",
+        "sha256": "a27a81a7118d5ba6e2faeca32bff456c6429969765a6b11cc43af6599b54c3f6",
+        "size_in_bytes": 2297,
+        "sha256_in_prefix": "a27a81a7118d5ba6e2faeca32bff456c6429969765a6b11cc43af6599b54c3f6"
+      },
+      {
+        "_path": "site-packages/svgwrite/etree.py",
+        "path_type": "hardlink",
+        "sha256": "09b5b1a14ca784b7359af0d4879dbc243543d7aa5767e60c4fc568871eaef6db",
+        "size_in_bytes": 1361,
+        "sha256_in_prefix": "09b5b1a14ca784b7359af0d4879dbc243543d7aa5767e60c4fc568871eaef6db"
+      },
+      {
+        "_path": "site-packages/svgwrite/extensions/__init__.py",
+        "path_type": "hardlink",
+        "sha256": "5a1ee6a292dfbf962233f5b85d03c26bc59f0632dc8a90907688d8299d94be00",
+        "size_in_bytes": 93,
+        "sha256_in_prefix": "5a1ee6a292dfbf962233f5b85d03c26bc59f0632dc8a90907688d8299d94be00"
+      },
+      {
+        "_path": "site-packages/svgwrite/extensions/inkscape.py",
+        "path_type": "hardlink",
+        "sha256": "388b528cb3216c61b124d8d942abc27686bdd2df1f7efbd40fb6d59f902ca42c",
+        "size_in_bytes": 3073,
+        "sha256_in_prefix": "388b528cb3216c61b124d8d942abc27686bdd2df1f7efbd40fb6d59f902ca42c"
+      },
+      {
+        "_path": "site-packages/svgwrite/extensions/shapes.py",
+        "path_type": "hardlink",
+        "sha256": "fc85cebda4a3d3911d02c4b88914f52468dd3cebcbee820c15d6eb8097d66e32",
+        "size_in_bytes": 3728,
+        "sha256_in_prefix": "fc85cebda4a3d3911d02c4b88914f52468dd3cebcbee820c15d6eb8097d66e32"
+      },
+      {
+        "_path": "site-packages/svgwrite/filters.py",
+        "path_type": "hardlink",
+        "sha256": "d070625a2381c08381fd55d286fb0a642b3d212e32d7c73e20da0d9506015261",
+        "size_in_bytes": 8002,
+        "sha256_in_prefix": "d070625a2381c08381fd55d286fb0a642b3d212e32d7c73e20da0d9506015261"
+      },
+      {
+        "_path": "site-packages/svgwrite/gradients.py",
+        "path_type": "hardlink",
+        "sha256": "3a97632c3ae5b70b0d33bcb694475549dd47467beb5ce3bbb0a515f8960fad1c",
+        "size_in_bytes": 4702,
+        "sha256_in_prefix": "3a97632c3ae5b70b0d33bcb694475549dd47467beb5ce3bbb0a515f8960fad1c"
+      },
+      {
+        "_path": "site-packages/svgwrite/image.py",
+        "path_type": "hardlink",
+        "sha256": "823a1e9dfa52d9ad4dab1cc4dd0590c9b97a57b36ede0fa6e97956854a8c3d6a",
+        "size_in_bytes": 2493,
+        "sha256_in_prefix": "823a1e9dfa52d9ad4dab1cc4dd0590c9b97a57b36ede0fa6e97956854a8c3d6a"
+      },
+      {
+        "_path": "site-packages/svgwrite/masking.py",
+        "path_type": "hardlink",
+        "sha256": "b95e9df4be830d9d5716546c37a93d4d2f0dec8b577241e5b6aa74fcb0d8e32b",
+        "size_in_bytes": 1856,
+        "sha256_in_prefix": "b95e9df4be830d9d5716546c37a93d4d2f0dec8b577241e5b6aa74fcb0d8e32b"
+      },
+      {
+        "_path": "site-packages/svgwrite/mixins.py",
+        "path_type": "hardlink",
+        "sha256": "3ea56e285a53f727f1d048157b40c3f48740f2a2aa08f233c19818332f12049f",
+        "size_in_bytes": 10749,
+        "sha256_in_prefix": "3ea56e285a53f727f1d048157b40c3f48740f2a2aa08f233c19818332f12049f"
+      },
+      {
+        "_path": "site-packages/svgwrite/params.py",
+        "path_type": "hardlink",
+        "sha256": "67fa088ca1d6229b28c7924e7cfec9d3fc6d2ec66a2895f45d6c07866c84d004",
+        "size_in_bytes": 1903,
+        "sha256_in_prefix": "67fa088ca1d6229b28c7924e7cfec9d3fc6d2ec66a2895f45d6c07866c84d004"
+      },
+      {
+        "_path": "site-packages/svgwrite/path.py",
+        "path_type": "hardlink",
+        "sha256": "82bf1834270b6dccf100c49fed5ebfdf2ad00176bc73dead53cb705a9242a4ab",
+        "size_in_bytes": 2848,
+        "sha256_in_prefix": "82bf1834270b6dccf100c49fed5ebfdf2ad00176bc73dead53cb705a9242a4ab"
+      },
+      {
+        "_path": "site-packages/svgwrite/pattern.py",
+        "path_type": "hardlink",
+        "sha256": "145fca4933d07e57cb8456e334c70b2e636f7cc2e4fa345c2c6906ddcaefbacd",
+        "size_in_bytes": 1973,
+        "sha256_in_prefix": "145fca4933d07e57cb8456e334c70b2e636f7cc2e4fa345c2c6906ddcaefbacd"
+      },
+      {
+        "_path": "site-packages/svgwrite/shapes.py",
+        "path_type": "hardlink",
+        "sha256": "26222f867dafeecd1b8096dd3c1d69154436cfa20588e6f0880c24d40cecaf0d",
+        "size_in_bytes": 5310,
+        "sha256_in_prefix": "26222f867dafeecd1b8096dd3c1d69154436cfa20588e6f0880c24d40cecaf0d"
+      },
+      {
+        "_path": "site-packages/svgwrite/solidcolor.py",
+        "path_type": "hardlink",
+        "sha256": "c2313fd74f46aa4d71dc8e9d8e8f1b4ab986d9298a438b04eb791795d91660de",
+        "size_in_bytes": 1734,
+        "sha256_in_prefix": "c2313fd74f46aa4d71dc8e9d8e8f1b4ab986d9298a438b04eb791795d91660de"
+      },
+      {
+        "_path": "site-packages/svgwrite/text.py",
+        "path_type": "hardlink",
+        "sha256": "5175946c108a51496a5f4e8294ac651d80dbd97e4a21af2fa541eda7be2afa66",
+        "size_in_bytes": 8138,
+        "sha256_in_prefix": "5175946c108a51496a5f4e8294ac651d80dbd97e4a21af2fa541eda7be2afa66"
+      },
+      {
+        "_path": "site-packages/svgwrite/utils.py",
+        "path_type": "hardlink",
+        "sha256": "fa75a103556940f76b9bc512f60f88411c047670c1947fc1033acb635be97299",
+        "size_in_bytes": 7421,
+        "sha256_in_prefix": "fa75a103556940f76b9bc512f60f88411c047670c1947fc1033acb635be97299"
+      },
+      {
+        "_path": "site-packages/svgwrite/validator2.py",
+        "path_type": "hardlink",
+        "sha256": "bd8e3d581aed794b4a45b804f1154985ac05f0ee3d268d017d382653e562e455",
+        "size_in_bytes": 6205,
+        "sha256_in_prefix": "bd8e3d581aed794b4a45b804f1154985ac05f0ee3d268d017d382653e562e455"
+      },
+      {
+        "_path": "site-packages/svgwrite/version.py",
+        "path_type": "hardlink",
+        "sha256": "07177462da7c8508cd136a36c5ae93f737cbd1e05d9d00c0502a6b1b3d6396fb",
+        "size_in_bytes": 1119,
+        "sha256_in_prefix": "07177462da7c8508cd136a36c5ae93f737cbd1e05d9d00c0502a6b1b3d6396fb"
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/__pycache__/__init__.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 3651
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/__pycache__/animate.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 8316
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/__pycache__/base.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 12809
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/__pycache__/container.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 14860
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/data/__pycache__/__init__.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 152
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/data/__pycache__/colors.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 1834
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/data/__pycache__/full11.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 63736
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/data/__pycache__/pattern.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 890
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/data/__pycache__/svgparser.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 7246
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/data/__pycache__/tiny12.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 43424
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/data/__pycache__/typechecker.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 18053
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/data/__pycache__/types.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 4243
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/__pycache__/drawing.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 6482
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/__pycache__/elementfactory.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 3663
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/__pycache__/etree.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 1543
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/extensions/__pycache__/__init__.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 215
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/extensions/__pycache__/inkscape.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 2955
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/extensions/__pycache__/shapes.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 5006
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/__pycache__/filters.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 15592
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/__pycache__/gradients.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 7015
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/__pycache__/image.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 3259
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/__pycache__/masking.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 2475
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/__pycache__/mixins.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 13995
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/__pycache__/params.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 2958
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/__pycache__/path.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 4471
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/__pycache__/pattern.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 2765
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/__pycache__/shapes.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 8070
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/__pycache__/solidcolor.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 2410
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/__pycache__/text.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 11684
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/__pycache__/utils.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 10916
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/__pycache__/validator2.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 8913
+      },
+      {
+        "_path": "Lib/site-packages/svgwrite/__pycache__/version.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 212
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\svgwrite-1.4.3-pyhd8ed1ab_1",
+    "type": 1
+  }
+}

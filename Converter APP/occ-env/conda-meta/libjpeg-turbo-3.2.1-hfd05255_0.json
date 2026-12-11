@@ -1,0 +1,315 @@
+{
+  "name": "libjpeg-turbo",
+  "version": "3.2.1",
+  "build": "hfd05255_0",
+  "build_number": 0,
+  "channel": "https://conda.anaconda.org/conda-forge/win-64",
+  "subdir": "win-64",
+  "fn": "libjpeg-turbo-3.2.1-hfd05255_0.conda",
+  "md5": "e2b8d430d6cde5e940c0d02c257273e0",
+  "url": "https://conda.anaconda.org/conda-forge/win-64/libjpeg-turbo-3.2.1-hfd05255_0.conda",
+  "sha256": "195be7b2ff1eeff02b31cf366437a38d84560c2f6c4facd56b2969024f50957f",
+  "depends": [
+    "ucrt >=10.0.20348.0",
+    "vc >=14.3,<15",
+    "vc14_runtime >=14.44.35208"
+  ],
+  "constrains": [
+    "jpeg <0.0.0a"
+  ],
+  "track_features": "",
+  "features": "",
+  "license": "IJG AND BSD-3-Clause AND Zlib",
+  "timestamp": 1793156991591,
+  "size": 990502,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\libjpeg-turbo-3.2.1-hfd05255_0",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\libjpeg-turbo-3.2.1-hfd05255_0",
+  "files": [
+    "Library/bin/cjpeg.exe",
+    "Library/bin/djpeg.exe",
+    "Library/bin/jpeg8.dll",
+    "Library/bin/jpegtran.exe",
+    "Library/bin/rdjpgcom.exe",
+    "Library/bin/tjbench.exe",
+    "Library/bin/turbojpeg.dll",
+    "Library/bin/wrjpgcom.exe",
+    "Library/include/jconfig.h",
+    "Library/include/jerror.h",
+    "Library/include/jmorecfg.h",
+    "Library/include/jpeglib.h",
+    "Library/include/turbojpeg.h",
+    "Library/lib/cmake/libjpeg-turbo/libjpeg-turboConfig.cmake",
+    "Library/lib/cmake/libjpeg-turbo/libjpeg-turboConfigVersion.cmake",
+    "Library/lib/cmake/libjpeg-turbo/libjpeg-turboTargets-release.cmake",
+    "Library/lib/cmake/libjpeg-turbo/libjpeg-turboTargets.cmake",
+    "Library/lib/jpeg-static.lib",
+    "Library/lib/jpeg.lib",
+    "Library/lib/pkgconfig/libjpeg.pc",
+    "Library/lib/pkgconfig/libturbojpeg.pc",
+    "Library/lib/turbojpeg-static.lib",
+    "Library/lib/turbojpeg.lib",
+    "Library/share/doc/libjpeg-turbo/LICENSE.md",
+    "Library/share/doc/libjpeg-turbo/README.ijg",
+    "Library/share/doc/libjpeg-turbo/README.md",
+    "Library/share/doc/libjpeg-turbo/example.c",
+    "Library/share/doc/libjpeg-turbo/libjpeg.txt",
+    "Library/share/doc/libjpeg-turbo/structure.txt",
+    "Library/share/doc/libjpeg-turbo/tjcomp.c",
+    "Library/share/doc/libjpeg-turbo/tjdecomp.c",
+    "Library/share/doc/libjpeg-turbo/tjtran.c",
+    "Library/share/doc/libjpeg-turbo/usage.txt",
+    "Library/share/doc/libjpeg-turbo/wizard.txt"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "Library/bin/cjpeg.exe",
+        "path_type": "hardlink",
+        "sha256": "dd62320f9bf86219bca1a53269c1bc41e1d73312b8f64e3694076311b6bda82e",
+        "size_in_bytes": 194048,
+        "sha256_in_prefix": "dd62320f9bf86219bca1a53269c1bc41e1d73312b8f64e3694076311b6bda82e"
+      },
+      {
+        "_path": "Library/bin/djpeg.exe",
+        "path_type": "hardlink",
+        "sha256": "86bbf447c576453586dc20dc688139a0b80f51e901f4bca8895f6a56510e2059",
+        "size_in_bytes": 151552,
+        "sha256_in_prefix": "86bbf447c576453586dc20dc688139a0b80f51e901f4bca8895f6a56510e2059"
+      },
+      {
+        "_path": "Library/bin/jpeg8.dll",
+        "path_type": "hardlink",
+        "sha256": "0a5c1178b599856420b9afe3d9eb53e43ba83031123f3b72700d925023a752d5",
+        "size_in_bytes": 695808,
+        "sha256_in_prefix": "0a5c1178b599856420b9afe3d9eb53e43ba83031123f3b72700d925023a752d5"
+      },
+      {
+        "_path": "Library/bin/jpegtran.exe",
+        "path_type": "hardlink",
+        "sha256": "607abc32f8e3f63e577f042504714879e7f220a843e1763bb3c9521399764fe6",
+        "size_in_bytes": 51712,
+        "sha256_in_prefix": "607abc32f8e3f63e577f042504714879e7f220a843e1763bb3c9521399764fe6"
+      },
+      {
+        "_path": "Library/bin/rdjpgcom.exe",
+        "path_type": "hardlink",
+        "sha256": "cb5e9b325903cde398d3bd6ae47724c8a39a9ca51a42f11dffa8a3369b9163eb",
+        "size_in_bytes": 193536,
+        "sha256_in_prefix": "cb5e9b325903cde398d3bd6ae47724c8a39a9ca51a42f11dffa8a3369b9163eb"
+      },
+      {
+        "_path": "Library/bin/tjbench.exe",
+        "path_type": "hardlink",
+        "sha256": "d323a1ecdd2bc593d4f80de4b8cb5db28803d1c70e6df08c10857ae751db9e2e",
+        "size_in_bytes": 240128,
+        "sha256_in_prefix": "d323a1ecdd2bc593d4f80de4b8cb5db28803d1c70e6df08c10857ae751db9e2e"
+      },
+      {
+        "_path": "Library/bin/turbojpeg.dll",
+        "path_type": "hardlink",
+        "sha256": "05e192eba3d8dd9be0db5b262718dd166454adad64d1de2f282c13671b2f600f",
+        "size_in_bytes": 1169408,
+        "sha256_in_prefix": "05e192eba3d8dd9be0db5b262718dd166454adad64d1de2f282c13671b2f600f"
+      },
+      {
+        "_path": "Library/bin/wrjpgcom.exe",
+        "path_type": "hardlink",
+        "sha256": "6c15e840730c8139501be03a1caca56228a4c5f00a1d10e7b2916e2af98b3bfd",
+        "size_in_bytes": 158720,
+        "sha256_in_prefix": "6c15e840730c8139501be03a1caca56228a4c5f00a1d10e7b2916e2af98b3bfd"
+      },
+      {
+        "_path": "Library/include/jconfig.h",
+        "path_type": "hardlink",
+        "sha256": "af2f4d94017eb242494b33fc2f49281279011125967b0e9cb6734a7cbcd26981",
+        "size_in_bytes": 2125,
+        "sha256_in_prefix": "af2f4d94017eb242494b33fc2f49281279011125967b0e9cb6734a7cbcd26981"
+      },
+      {
+        "_path": "Library/include/jerror.h",
+        "path_type": "hardlink",
+        "sha256": "b4e8697b3d2e06071f23a3f32c50f62f782cdee03f7b82e4595eed5e33d67288",
+        "size_in_bytes": 16163,
+        "sha256_in_prefix": "b4e8697b3d2e06071f23a3f32c50f62f782cdee03f7b82e4595eed5e33d67288"
+      },
+      {
+        "_path": "Library/include/jmorecfg.h",
+        "path_type": "hardlink",
+        "sha256": "b86b4abf452d39b737cb45503591e04e9ca38c5fd0e90d429387d0464005a28b",
+        "size_in_bytes": 14622,
+        "sha256_in_prefix": "b86b4abf452d39b737cb45503591e04e9ca38c5fd0e90d429387d0464005a28b"
+      },
+      {
+        "_path": "Library/include/jpeglib.h",
+        "path_type": "hardlink",
+        "sha256": "dc3e8220f34b7e9f9e48620f5cb8dc070834feb3214bb12bbad78478ebb29e60",
+        "size_in_bytes": 55794,
+        "sha256_in_prefix": "dc3e8220f34b7e9f9e48620f5cb8dc070834feb3214bb12bbad78478ebb29e60"
+      },
+      {
+        "_path": "Library/include/turbojpeg.h",
+        "path_type": "hardlink",
+        "sha256": "ee8e591463a70bdd35ec66edf5fee562adfa9c95a3d537571fb954086940226d",
+        "size_in_bytes": 123532,
+        "sha256_in_prefix": "ee8e591463a70bdd35ec66edf5fee562adfa9c95a3d537571fb954086940226d"
+      },
+      {
+        "_path": "Library/lib/cmake/libjpeg-turbo/libjpeg-turboConfig.cmake",
+        "path_type": "hardlink",
+        "sha256": "aa77ed01ca335ce978a4bd8d3df9f458057f10096394968daf07c6100868898b",
+        "size_in_bytes": 1484,
+        "sha256_in_prefix": "aa77ed01ca335ce978a4bd8d3df9f458057f10096394968daf07c6100868898b"
+      },
+      {
+        "_path": "Library/lib/cmake/libjpeg-turbo/libjpeg-turboConfigVersion.cmake",
+        "path_type": "hardlink",
+        "sha256": "0c244b92eeb3347c583b5d1a678eddb36c704024d585d50d39bd93d4398a48e0",
+        "size_in_bytes": 1904,
+        "sha256_in_prefix": "0c244b92eeb3347c583b5d1a678eddb36c704024d585d50d39bd93d4398a48e0"
+      },
+      {
+        "_path": "Library/lib/cmake/libjpeg-turbo/libjpeg-turboTargets-release.cmake",
+        "path_type": "hardlink",
+        "sha256": "ccec3de5addb31a94ff1e9fd55f23d3b873a6de5fa92646931e6d31785b9aee8",
+        "size_in_bytes": 2644,
+        "sha256_in_prefix": "ccec3de5addb31a94ff1e9fd55f23d3b873a6de5fa92646931e6d31785b9aee8"
+      },
+      {
+        "_path": "Library/lib/cmake/libjpeg-turbo/libjpeg-turboTargets.cmake",
+        "path_type": "hardlink",
+        "sha256": "758e8f6eecf6581175ce8d2a932d87eb74e13a2c383f54c2c9fee78c2c55e644",
+        "size_in_bytes": 5058,
+        "sha256_in_prefix": "758e8f6eecf6581175ce8d2a932d87eb74e13a2c383f54c2c9fee78c2c55e644"
+      },
+      {
+        "_path": "Library/lib/jpeg-static.lib",
+        "path_type": "hardlink",
+        "sha256": "6abcf0728c1feb8d8a4cfd81e508c751d2d2797056c703d73ec5ac0a01051424",
+        "size_in_bytes": 1716012,
+        "sha256_in_prefix": "6abcf0728c1feb8d8a4cfd81e508c751d2d2797056c703d73ec5ac0a01051424"
+      },
+      {
+        "_path": "Library/lib/jpeg.lib",
+        "path_type": "hardlink",
+        "sha256": "e21fb21fd77ad1cda18dce723761851e1474cce5cb12ece3e076887a11801f52",
+        "size_in_bytes": 31204,
+        "sha256_in_prefix": "e21fb21fd77ad1cda18dce723761851e1474cce5cb12ece3e076887a11801f52"
+      },
+      {
+        "_path": "Library/lib/pkgconfig/libjpeg.pc",
+        "prefix_placeholder": "D:/bld/libjpeg-turbo_1793156794234/_h_env",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "sha256": "7cc35cf562c425fa642371cd468ee504f026c22a1862c26ee230fbd05621c0fd",
+        "size_in_bytes": 411,
+        "sha256_in_prefix": "bf5e7e971f311072cd8e684b77289954c7f0271c60995d478c80e45b85a269aa"
+      },
+      {
+        "_path": "Library/lib/pkgconfig/libturbojpeg.pc",
+        "prefix_placeholder": "D:/bld/libjpeg-turbo_1793156794234/_h_env",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "sha256": "eead67fcf66ab97f4d071118d89d12947417438e17f1a944970be56f68915d2f",
+        "size_in_bytes": 425,
+        "sha256_in_prefix": "9de43f3523ef6e05307cae5ae42a8439e17b4825ec78d28927db97e52fe7f923"
+      },
+      {
+        "_path": "Library/lib/turbojpeg-static.lib",
+        "path_type": "hardlink",
+        "sha256": "1c205c27f5422bcee9957add1844b7107e498dd4b04e907c36b369d8504e65a8",
+        "size_in_bytes": 2566288,
+        "sha256_in_prefix": "1c205c27f5422bcee9957add1844b7107e498dd4b04e907c36b369d8504e65a8"
+      },
+      {
+        "_path": "Library/lib/turbojpeg.lib",
+        "path_type": "hardlink",
+        "sha256": "632a03b202b5c992b1df7540c4e31a31a0a0d97fa092a620ca738a5d36620501",
+        "size_in_bytes": 17644,
+        "sha256_in_prefix": "632a03b202b5c992b1df7540c4e31a31a0a0d97fa092a620ca738a5d36620501"
+      },
+      {
+        "_path": "Library/share/doc/libjpeg-turbo/LICENSE.md",
+        "path_type": "hardlink",
+        "sha256": "ba6bceebcba0fdd35488477c2cca8c4632ce82c74dbfbc87d886ce6fc4433579",
+        "size_in_bytes": 6077,
+        "sha256_in_prefix": "ba6bceebcba0fdd35488477c2cca8c4632ce82c74dbfbc87d886ce6fc4433579"
+      },
+      {
+        "_path": "Library/share/doc/libjpeg-turbo/README.ijg",
+        "path_type": "hardlink",
+        "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6",
+        "size_in_bytes": 12799,
+        "sha256_in_prefix": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6"
+      },
+      {
+        "_path": "Library/share/doc/libjpeg-turbo/README.md",
+        "path_type": "hardlink",
+        "sha256": "bd71f6ebae1c151e4b5fe7072dc2cedcf33671fa40d91ad5f9058ecdc0b01721",
+        "size_in_bytes": 17831,
+        "sha256_in_prefix": "bd71f6ebae1c151e4b5fe7072dc2cedcf33671fa40d91ad5f9058ecdc0b01721"
+      },
+      {
+        "_path": "Library/share/doc/libjpeg-turbo/example.c",
+        "path_type": "hardlink",
+        "sha256": "1c0aeda4768fb884fc3f052deff778e2a86d13b17803b629e374007460bec328",
+        "size_in_bytes": 24191,
+        "sha256_in_prefix": "1c0aeda4768fb884fc3f052deff778e2a86d13b17803b629e374007460bec328"
+      },
+      {
+        "_path": "Library/share/doc/libjpeg-turbo/libjpeg.txt",
+        "path_type": "hardlink",
+        "sha256": "a23488dfb4ff36f2f98fa2fee7ff0b86989ed29a9a83308bc86109a3515bd3e7",
+        "size_in_bytes": 178417,
+        "sha256_in_prefix": "a23488dfb4ff36f2f98fa2fee7ff0b86989ed29a9a83308bc86109a3515bd3e7"
+      },
+      {
+        "_path": "Library/share/doc/libjpeg-turbo/structure.txt",
+        "path_type": "hardlink",
+        "sha256": "ef5f75523e96d352d9153a627b07bc35f24d4de951bdad694d1a527b7bb95a12",
+        "size_in_bytes": 53403,
+        "sha256_in_prefix": "ef5f75523e96d352d9153a627b07bc35f24d4de951bdad694d1a527b7bb95a12"
+      },
+      {
+        "_path": "Library/share/doc/libjpeg-turbo/tjcomp.c",
+        "path_type": "hardlink",
+        "sha256": "f4d0adfda1a606d96746d2aa9c91ff84b7173cd3dc2271039d6f651c168bac29",
+        "size_in_bytes": 13898,
+        "sha256_in_prefix": "f4d0adfda1a606d96746d2aa9c91ff84b7173cd3dc2271039d6f651c168bac29"
+      },
+      {
+        "_path": "Library/share/doc/libjpeg-turbo/tjdecomp.c",
+        "path_type": "hardlink",
+        "sha256": "c4759a88a8de9ce2a0b0c72f37e5c3bdb821ad9dc671077b8ea480d7750a7650",
+        "size_in_bytes": 14460,
+        "sha256_in_prefix": "c4759a88a8de9ce2a0b0c72f37e5c3bdb821ad9dc671077b8ea480d7750a7650"
+      },
+      {
+        "_path": "Library/share/doc/libjpeg-turbo/tjtran.c",
+        "path_type": "hardlink",
+        "sha256": "b6b4c3708ec684912fc4ba70cf3a8610b2a14d9716d6f94efbcccf91aaa586c0",
+        "size_in_bytes": 15098,
+        "sha256_in_prefix": "b6b4c3708ec684912fc4ba70cf3a8610b2a14d9716d6f94efbcccf91aaa586c0"
+      },
+      {
+        "_path": "Library/share/doc/libjpeg-turbo/usage.txt",
+        "path_type": "hardlink",
+        "sha256": "fea2350c8120eeb532593375ca01f893e5eac04383069b484c73b4d3f44f6cff",
+        "size_in_bytes": 50754,
+        "sha256_in_prefix": "fea2350c8120eeb532593375ca01f893e5eac04383069b484c73b4d3f44f6cff"
+      },
+      {
+        "_path": "Library/share/doc/libjpeg-turbo/wizard.txt",
+        "path_type": "hardlink",
+        "sha256": "3728907472df90ce30b1da41d11e9f23a66d051037c743be74cafd0e36ff176a",
+        "size_in_bytes": 11255,
+        "sha256_in_prefix": "3728907472df90ce30b1da41d11e9f23a66d051037c743be74cafd0e36ff176a"
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\libjpeg-turbo-3.2.1-hfd05255_0",
+    "type": 1
+  }
+}

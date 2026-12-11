@@ -1,0 +1,568 @@
+{
+  "name": "rapidjson",
+  "version": "1.1.0.post20250205",
+  "build": "he7359fe_1",
+  "build_number": 1,
+  "channel": "https://conda.anaconda.org/conda-forge/win-64",
+  "subdir": "win-64",
+  "fn": "rapidjson-1.1.0.post20250205-he7359fe_1.conda",
+  "md5": "777fa02091df3d2a2d9f79bea9387a5c",
+  "url": "https://conda.anaconda.org/conda-forge/win-64/rapidjson-1.1.0.post20250205-he7359fe_1.conda",
+  "sha256": "defea12dda42e6022977dea892887db44b4ba5220d6b2aeaf91dec5742573ae6",
+  "depends": [
+    "vc >=14.3,<15",
+    "vc14_runtime >=14.44.35208",
+    "ucrt >=10.0.20348.0"
+  ],
+  "constrains": [],
+  "track_features": "",
+  "features": "",
+  "license": "MIT",
+  "license_family": "MIT",
+  "timestamp": 1795512020143,
+  "size": 153971,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\rapidjson-1.1.0.post20250205-he7359fe_1.conda",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\rapidjson-1.1.0.post20250205-he7359fe_1",
+  "files": [
+    "Library/cmake/RapidJSON-targets.cmake",
+    "Library/cmake/RapidJSONConfig.cmake",
+    "Library/cmake/RapidJSONConfigVersion.cmake",
+    "Library/include/rapidjson/allocators.h",
+    "Library/include/rapidjson/cursorstreamwrapper.h",
+    "Library/include/rapidjson/document.h",
+    "Library/include/rapidjson/encodedstream.h",
+    "Library/include/rapidjson/encodings.h",
+    "Library/include/rapidjson/error/en.h",
+    "Library/include/rapidjson/error/error.h",
+    "Library/include/rapidjson/filereadstream.h",
+    "Library/include/rapidjson/filewritestream.h",
+    "Library/include/rapidjson/fwd.h",
+    "Library/include/rapidjson/internal/biginteger.h",
+    "Library/include/rapidjson/internal/clzll.h",
+    "Library/include/rapidjson/internal/diyfp.h",
+    "Library/include/rapidjson/internal/dtoa.h",
+    "Library/include/rapidjson/internal/ieee754.h",
+    "Library/include/rapidjson/internal/itoa.h",
+    "Library/include/rapidjson/internal/meta.h",
+    "Library/include/rapidjson/internal/pow10.h",
+    "Library/include/rapidjson/internal/regex.h",
+    "Library/include/rapidjson/internal/stack.h",
+    "Library/include/rapidjson/internal/strfunc.h",
+    "Library/include/rapidjson/internal/strtod.h",
+    "Library/include/rapidjson/internal/swap.h",
+    "Library/include/rapidjson/istreamwrapper.h",
+    "Library/include/rapidjson/memorybuffer.h",
+    "Library/include/rapidjson/memorystream.h",
+    "Library/include/rapidjson/msinttypes/inttypes.h",
+    "Library/include/rapidjson/msinttypes/stdint.h",
+    "Library/include/rapidjson/ostreamwrapper.h",
+    "Library/include/rapidjson/pointer.h",
+    "Library/include/rapidjson/prettywriter.h",
+    "Library/include/rapidjson/rapidjson.h",
+    "Library/include/rapidjson/reader.h",
+    "Library/include/rapidjson/schema.h",
+    "Library/include/rapidjson/stream.h",
+    "Library/include/rapidjson/stringbuffer.h",
+    "Library/include/rapidjson/uri.h",
+    "Library/include/rapidjson/writer.h",
+    "Library/lib/cmake/RapidJSON/RapidJSONConfig.cmake",
+    "Library/share/doc/RapidJSON/examples/CMakeLists.txt",
+    "Library/share/doc/RapidJSON/examples/archiver/archiver.cpp",
+    "Library/share/doc/RapidJSON/examples/archiver/archiver.h",
+    "Library/share/doc/RapidJSON/examples/archiver/archivertest.cpp",
+    "Library/share/doc/RapidJSON/examples/capitalize/capitalize.cpp",
+    "Library/share/doc/RapidJSON/examples/condense/condense.cpp",
+    "Library/share/doc/RapidJSON/examples/filterkey/filterkey.cpp",
+    "Library/share/doc/RapidJSON/examples/filterkeydom/filterkeydom.cpp",
+    "Library/share/doc/RapidJSON/examples/jsonx/jsonx.cpp",
+    "Library/share/doc/RapidJSON/examples/lookaheadparser/lookaheadparser.cpp",
+    "Library/share/doc/RapidJSON/examples/messagereader/messagereader.cpp",
+    "Library/share/doc/RapidJSON/examples/parsebyparts/parsebyparts.cpp",
+    "Library/share/doc/RapidJSON/examples/pretty/pretty.cpp",
+    "Library/share/doc/RapidJSON/examples/prettyauto/prettyauto.cpp",
+    "Library/share/doc/RapidJSON/examples/schemavalidator/schemavalidator.cpp",
+    "Library/share/doc/RapidJSON/examples/serialize/serialize.cpp",
+    "Library/share/doc/RapidJSON/examples/simpledom/simpledom.cpp",
+    "Library/share/doc/RapidJSON/examples/simplepullreader/simplepullreader.cpp",
+    "Library/share/doc/RapidJSON/examples/simplereader/simplereader.cpp",
+    "Library/share/doc/RapidJSON/examples/simplewriter/simplewriter.cpp",
+    "Library/share/doc/RapidJSON/examples/sortkeys/sortkeys.cpp",
+    "Library/share/doc/RapidJSON/examples/traverseaspointer.cpp",
+    "Library/share/doc/RapidJSON/examples/tutorial/tutorial.cpp",
+    "Library/share/doc/RapidJSON/readme.md"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "Library/cmake/RapidJSON-targets.cmake",
+        "prefix_placeholder": "D:/bld/bld/rattler-build_rapidjson_1795512020/h_env",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "sha256": "9bd3db5ffd910fcee6c59d0a92054b034d6324076b8289ae922629ecc8cad204",
+        "size_in_bytes": 3951,
+        "sha256_in_prefix": "ecc71dd882e6412e6c0e186971f988fa523ece8b5781520fc616f7d41a0f2577"
+      },
+      {
+        "_path": "Library/cmake/RapidJSONConfig.cmake",
+        "path_type": "hardlink",
+        "sha256": "1a2509c0bee90220100181bf3c8380ffd756a3752f1410fb79420feef8e4f746",
+        "size_in_bytes": 846,
+        "sha256_in_prefix": "1a2509c0bee90220100181bf3c8380ffd756a3752f1410fb79420feef8e4f746"
+      },
+      {
+        "_path": "Library/cmake/RapidJSONConfigVersion.cmake",
+        "path_type": "hardlink",
+        "sha256": "07de51b8662c5a7ec7e3a5302f7a059b767d31d44f5f0987ce1dd248bbb7cebe",
+        "size_in_bytes": 464,
+        "sha256_in_prefix": "07de51b8662c5a7ec7e3a5302f7a059b767d31d44f5f0987ce1dd248bbb7cebe"
+      },
+      {
+        "_path": "Library/include/rapidjson/allocators.h",
+        "path_type": "hardlink",
+        "sha256": "ee030597b2a6bff53f1a6b7d449e093aa5db8bed510f38ea2d943f63dbeb5aca",
+        "size_in_bytes": 22604,
+        "sha256_in_prefix": "ee030597b2a6bff53f1a6b7d449e093aa5db8bed510f38ea2d943f63dbeb5aca"
+      },
+      {
+        "_path": "Library/include/rapidjson/cursorstreamwrapper.h",
+        "path_type": "hardlink",
+        "sha256": "9e619d9a57c2fdf51e89e422668d6fe3065cf227a66261ac2519f1870398fe39",
+        "size_in_bytes": 2260,
+        "sha256_in_prefix": "9e619d9a57c2fdf51e89e422668d6fe3065cf227a66261ac2519f1870398fe39"
+      },
+      {
+        "_path": "Library/include/rapidjson/document.h",
+        "path_type": "hardlink",
+        "sha256": "a91f6362f11813709bf7a9810ec4886c75b7e3415c732052f79a8e656606dc52",
+        "size_in_bytes": 133832,
+        "sha256_in_prefix": "a91f6362f11813709bf7a9810ec4886c75b7e3415c732052f79a8e656606dc52"
+      },
+      {
+        "_path": "Library/include/rapidjson/encodedstream.h",
+        "path_type": "hardlink",
+        "sha256": "394710616961270b0e4033c03a22b2e5b411958dc07eb4495ba36131648e3558",
+        "size_in_bytes": 10660,
+        "sha256_in_prefix": "394710616961270b0e4033c03a22b2e5b411958dc07eb4495ba36131648e3558"
+      },
+      {
+        "_path": "Library/include/rapidjson/encodings.h",
+        "path_type": "hardlink",
+        "sha256": "e14aaf9b77325443cb9a0ad6c234b52a88df55bf7e353d79bb87cc362b149531",
+        "size_in_bytes": 29297,
+        "sha256_in_prefix": "e14aaf9b77325443cb9a0ad6c234b52a88df55bf7e353d79bb87cc362b149531"
+      },
+      {
+        "_path": "Library/include/rapidjson/error/en.h",
+        "path_type": "hardlink",
+        "sha256": "3cc7a00f9252b1183f3a108a9c7ceed59e408cd7b5a04f4c202a66a84a0fb578",
+        "size_in_bytes": 13025,
+        "sha256_in_prefix": "3cc7a00f9252b1183f3a108a9c7ceed59e408cd7b5a04f4c202a66a84a0fb578"
+      },
+      {
+        "_path": "Library/include/rapidjson/error/error.h",
+        "path_type": "hardlink",
+        "sha256": "648743428973469227f6b419f80a979809c33bb8d66c409c8f3775f4f7381121",
+        "size_in_bytes": 13353,
+        "sha256_in_prefix": "648743428973469227f6b419f80a979809c33bb8d66c409c8f3775f4f7381121"
+      },
+      {
+        "_path": "Library/include/rapidjson/filereadstream.h",
+        "path_type": "hardlink",
+        "sha256": "d3d2aa0540471f4e58987f2184067e7cdf229363648ebf81af43c7e659bf2a40",
+        "size_in_bytes": 2980,
+        "sha256_in_prefix": "d3d2aa0540471f4e58987f2184067e7cdf229363648ebf81af43c7e659bf2a40"
+      },
+      {
+        "_path": "Library/include/rapidjson/filewritestream.h",
+        "path_type": "hardlink",
+        "sha256": "b16d4cbb8618e1b2bf58d91632f4a31a1fb2e4938b4cded365d723487792f0a5",
+        "size_in_bytes": 3125,
+        "sha256_in_prefix": "b16d4cbb8618e1b2bf58d91632f4a31a1fb2e4938b4cded365d723487792f0a5"
+      },
+      {
+        "_path": "Library/include/rapidjson/fwd.h",
+        "path_type": "hardlink",
+        "sha256": "107d783b3fa7a9c2470b734f56ca15e620f6106fd47dc8f4efdd441f75395284",
+        "size_in_bytes": 4013,
+        "sha256_in_prefix": "107d783b3fa7a9c2470b734f56ca15e620f6106fd47dc8f4efdd441f75395284"
+      },
+      {
+        "_path": "Library/include/rapidjson/internal/biginteger.h",
+        "path_type": "hardlink",
+        "sha256": "f6fe43899a4ab84a94415ea08cfb6d3d72a9d86ab3158dcdfd8e78e57f8f0c20",
+        "size_in_bytes": 9292,
+        "sha256_in_prefix": "f6fe43899a4ab84a94415ea08cfb6d3d72a9d86ab3158dcdfd8e78e57f8f0c20"
+      },
+      {
+        "_path": "Library/include/rapidjson/internal/clzll.h",
+        "path_type": "hardlink",
+        "sha256": "4ca3e63eaae4c67b049e8a6cbb532182e1d9c9023b7d992c556fcab0c2f4c045",
+        "size_in_bytes": 2045,
+        "sha256_in_prefix": "4ca3e63eaae4c67b049e8a6cbb532182e1d9c9023b7d992c556fcab0c2f4c045"
+      },
+      {
+        "_path": "Library/include/rapidjson/internal/diyfp.h",
+        "path_type": "hardlink",
+        "sha256": "b1c63c28dec8f82f7fdc2a39193d7a09a4c30343c3f008f060adc70e710e0a32",
+        "size_in_bytes": 11580,
+        "sha256_in_prefix": "b1c63c28dec8f82f7fdc2a39193d7a09a4c30343c3f008f060adc70e710e0a32"
+      },
+      {
+        "_path": "Library/include/rapidjson/internal/dtoa.h",
+        "path_type": "hardlink",
+        "sha256": "73bdbedab68a0647156c918a7c879b7b0f13b88e2de2145c05fd7c65c8970cc5",
+        "size_in_bytes": 8473,
+        "sha256_in_prefix": "73bdbedab68a0647156c918a7c879b7b0f13b88e2de2145c05fd7c65c8970cc5"
+      },
+      {
+        "_path": "Library/include/rapidjson/internal/ieee754.h",
+        "path_type": "hardlink",
+        "sha256": "00757a3dc2aad5b90d915f9c49b378026dc612d49a7f057106d72b1ebd1a0105",
+        "size_in_bytes": 2973,
+        "sha256_in_prefix": "00757a3dc2aad5b90d915f9c49b378026dc612d49a7f057106d72b1ebd1a0105"
+      },
+      {
+        "_path": "Library/include/rapidjson/internal/itoa.h",
+        "path_type": "hardlink",
+        "sha256": "a0f965f33b11ce112b7bf2fbdeaf5338fca174e33f9f47608ccdd6d8559f3871",
+        "size_in_bytes": 10110,
+        "sha256_in_prefix": "a0f965f33b11ce112b7bf2fbdeaf5338fca174e33f9f47608ccdd6d8559f3871"
+      },
+      {
+        "_path": "Library/include/rapidjson/internal/meta.h",
+        "path_type": "hardlink",
+        "sha256": "5fcbfd72da1732926e4d0be2a1d79dce892f98d7b66879f818c57583a82505d3",
+        "size_in_bytes": 6620,
+        "sha256_in_prefix": "5fcbfd72da1732926e4d0be2a1d79dce892f98d7b66879f818c57583a82505d3"
+      },
+      {
+        "_path": "Library/include/rapidjson/internal/pow10.h",
+        "path_type": "hardlink",
+        "sha256": "74cd5ef251a854565a36abe49521be4d8ed17a76e3d27231fd119fb9374a9364",
+        "size_in_bytes": 3574,
+        "sha256_in_prefix": "74cd5ef251a854565a36abe49521be4d8ed17a76e3d27231fd119fb9374a9364"
+      },
+      {
+        "_path": "Library/include/rapidjson/internal/regex.h",
+        "path_type": "hardlink",
+        "sha256": "160f64375368b70e6611d704413432a1a3d6b582f6fbba6f01ddd07bbda94372",
+        "size_in_bytes": 26120,
+        "sha256_in_prefix": "160f64375368b70e6611d704413432a1a3d6b582f6fbba6f01ddd07bbda94372"
+      },
+      {
+        "_path": "Library/include/rapidjson/internal/stack.h",
+        "path_type": "hardlink",
+        "sha256": "1bc01f4623d7b4ed6e890220fa9753375c0f0fb87c8a84f41cd7eecf38a38cd2",
+        "size_in_bytes": 7163,
+        "sha256_in_prefix": "1bc01f4623d7b4ed6e890220fa9753375c0f0fb87c8a84f41cd7eecf38a38cd2"
+      },
+      {
+        "_path": "Library/include/rapidjson/internal/strfunc.h",
+        "path_type": "hardlink",
+        "sha256": "75805e1a7420e8055b28cf759d49082608993f13bf589fa514ba7dd27d304b8b",
+        "size_in_bytes": 2726,
+        "sha256_in_prefix": "75805e1a7420e8055b28cf759d49082608993f13bf589fa514ba7dd27d304b8b"
+      },
+      {
+        "_path": "Library/include/rapidjson/internal/strtod.h",
+        "path_type": "hardlink",
+        "sha256": "bb4045b6484549988ceabd307eabf4e4dd5b7740c876a81c21bed9fb83de8c2d",
+        "size_in_bytes": 9046,
+        "sha256_in_prefix": "bb4045b6484549988ceabd307eabf4e4dd5b7740c876a81c21bed9fb83de8c2d"
+      },
+      {
+        "_path": "Library/include/rapidjson/internal/swap.h",
+        "path_type": "hardlink",
+        "sha256": "72acfabebd33f44869e7724603e57744da33337998b32443b66eaba58d2bbbfd",
+        "size_in_bytes": 1398,
+        "sha256_in_prefix": "72acfabebd33f44869e7724603e57744da33337998b32443b66eaba58d2bbbfd"
+      },
+      {
+        "_path": "Library/include/rapidjson/istreamwrapper.h",
+        "path_type": "hardlink",
+        "sha256": "662d18f16a26caec242c214c75b92394462f1e7dc10b786a61e1bf2f7e33e827",
+        "size_in_bytes": 4061,
+        "sha256_in_prefix": "662d18f16a26caec242c214c75b92394462f1e7dc10b786a61e1bf2f7e33e827"
+      },
+      {
+        "_path": "Library/include/rapidjson/memorybuffer.h",
+        "path_type": "hardlink",
+        "sha256": "6890c9bde0a0edf28406b3f5757333a578ef83e97f3ca488c3c0762eea1501af",
+        "size_in_bytes": 2539,
+        "sha256_in_prefix": "6890c9bde0a0edf28406b3f5757333a578ef83e97f3ca488c3c0762eea1501af"
+      },
+      {
+        "_path": "Library/include/rapidjson/memorystream.h",
+        "path_type": "hardlink",
+        "sha256": "a7bf789978c6d7dda7bb93c0c9555b7d53b3177cbf34c3998c7e18068a3723f5",
+        "size_in_bytes": 2646,
+        "sha256_in_prefix": "a7bf789978c6d7dda7bb93c0c9555b7d53b3177cbf34c3998c7e18068a3723f5"
+      },
+      {
+        "_path": "Library/include/rapidjson/msinttypes/inttypes.h",
+        "path_type": "hardlink",
+        "sha256": "78ee41fd99bcbe59ca93f6a870a83c0a90f4b179af571f6e684f2600491bbae7",
+        "size_in_bytes": 8372,
+        "sha256_in_prefix": "78ee41fd99bcbe59ca93f6a870a83c0a90f4b179af571f6e684f2600491bbae7"
+      },
+      {
+        "_path": "Library/include/rapidjson/msinttypes/stdint.h",
+        "path_type": "hardlink",
+        "sha256": "bf2d1bc4885bc1e0720ec9af8f399477c7e105ae1e70e2863c31a8123cae1c17",
+        "size_in_bytes": 9386,
+        "sha256_in_prefix": "bf2d1bc4885bc1e0720ec9af8f399477c7e105ae1e70e2863c31a8123cae1c17"
+      },
+      {
+        "_path": "Library/include/rapidjson/ostreamwrapper.h",
+        "path_type": "hardlink",
+        "sha256": "645eb8da79e36fcf0beb315a8ea336c6bd1a4db2003318b1ca68f17a167b27e6",
+        "size_in_bytes": 2310,
+        "sha256_in_prefix": "645eb8da79e36fcf0beb315a8ea336c6bd1a4db2003318b1ca68f17a167b27e6"
+      },
+      {
+        "_path": "Library/include/rapidjson/pointer.h",
+        "path_type": "hardlink",
+        "sha256": "927a2809fc88c4a0910294430e252cb72d8fdb015bd063e793d4a22ec31eaff0",
+        "size_in_bytes": 63770,
+        "sha256_in_prefix": "927a2809fc88c4a0910294430e252cb72d8fdb015bd063e793d4a22ec31eaff0"
+      },
+      {
+        "_path": "Library/include/rapidjson/prettywriter.h",
+        "path_type": "hardlink",
+        "sha256": "75adaed0efd180955a44cd5322fb20f5f1b15b5ed40998fe88c50fc2ecd2c64f",
+        "size_in_bytes": 10518,
+        "sha256_in_prefix": "75adaed0efd180955a44cd5322fb20f5f1b15b5ed40998fe88c50fc2ecd2c64f"
+      },
+      {
+        "_path": "Library/include/rapidjson/rapidjson.h",
+        "path_type": "hardlink",
+        "sha256": "c2ba9c671f6aae7737831ec17d9bc791f11ddae3cb9188c9f3bbae2f072c714c",
+        "size_in_bytes": 25607,
+        "sha256_in_prefix": "c2ba9c671f6aae7737831ec17d9bc791f11ddae3cb9188c9f3bbae2f072c714c"
+      },
+      {
+        "_path": "Library/include/rapidjson/reader.h",
+        "path_type": "hardlink",
+        "sha256": "43cd0f9afc832c7011518f4d779022e6c3609df7918e854006252b3b24b30f87",
+        "size_in_bytes": 94366,
+        "sha256_in_prefix": "43cd0f9afc832c7011518f4d779022e6c3609df7918e854006252b3b24b30f87"
+      },
+      {
+        "_path": "Library/include/rapidjson/schema.h",
+        "path_type": "hardlink",
+        "sha256": "9092172876e50b714a9051e296409db4aefde8b482a2dadc1b610d94ef2cbf72",
+        "size_in_bytes": 147074,
+        "sha256_in_prefix": "9092172876e50b714a9051e296409db4aefde8b482a2dadc1b610d94ef2cbf72"
+      },
+      {
+        "_path": "Library/include/rapidjson/stream.h",
+        "path_type": "hardlink",
+        "sha256": "a3708a941a130a5679d2302368169852e5c4ca5f54758ea0e94caf61615c8ae0",
+        "size_in_bytes": 6732,
+        "sha256_in_prefix": "a3708a941a130a5679d2302368169852e5c4ca5f54758ea0e94caf61615c8ae0"
+      },
+      {
+        "_path": "Library/include/rapidjson/stringbuffer.h",
+        "path_type": "hardlink",
+        "sha256": "4788a86bc76a2880bdefa1765b366bda2303b62c1b8de1aabb4940fe37722b88",
+        "size_in_bytes": 3972,
+        "sha256_in_prefix": "4788a86bc76a2880bdefa1765b366bda2303b62c1b8de1aabb4940fe37722b88"
+      },
+      {
+        "_path": "Library/include/rapidjson/uri.h",
+        "path_type": "hardlink",
+        "sha256": "53d200ad6eae23399fab31687c50511b3a14cd32c0a36900151f34ea0bf4cde9",
+        "size_in_bytes": 19752,
+        "sha256_in_prefix": "53d200ad6eae23399fab31687c50511b3a14cd32c0a36900151f34ea0bf4cde9"
+      },
+      {
+        "_path": "Library/include/rapidjson/writer.h",
+        "path_type": "hardlink",
+        "sha256": "0bac1e1cb55726baeca7e3c3cc35108b66e870e8e9881d5d51ba801a65af9e45",
+        "size_in_bytes": 27462,
+        "sha256_in_prefix": "0bac1e1cb55726baeca7e3c3cc35108b66e870e8e9881d5d51ba801a65af9e45"
+      },
+      {
+        "_path": "Library/lib/cmake/RapidJSON/RapidJSONConfig.cmake",
+        "path_type": "hardlink",
+        "sha256": "92f73c9e50eb135281b3694bd2927923c915bb59fcd908640dd85843cd6664c1",
+        "size_in_bytes": 740,
+        "sha256_in_prefix": "92f73c9e50eb135281b3694bd2927923c915bb59fcd908640dd85843cd6664c1"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/CMakeLists.txt",
+        "path_type": "hardlink",
+        "sha256": "534577e2cdbc2ad251eb6f8772ffdb5ae0d8e3d2cf491bde5554ccca0955f056",
+        "size_in_bytes": 982,
+        "sha256_in_prefix": "534577e2cdbc2ad251eb6f8772ffdb5ae0d8e3d2cf491bde5554ccca0955f056"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/archiver/archiver.cpp",
+        "path_type": "hardlink",
+        "sha256": "fb95344e7742b2e7dab7e54d4be27eacef9b64d70ca41f4708d7b871d38d3451",
+        "size_in_bytes": 7130,
+        "sha256_in_prefix": "fb95344e7742b2e7dab7e54d4be27eacef9b64d70ca41f4708d7b871d38d3451"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/archiver/archiver.h",
+        "path_type": "hardlink",
+        "sha256": "6ad3dbb7fc6b9190312d1f9d347da6c57bdfd4e1d92912edcff35780b4a1311c",
+        "size_in_bytes": 3567,
+        "sha256_in_prefix": "6ad3dbb7fc6b9190312d1f9d347da6c57bdfd4e1d92912edcff35780b4a1311c"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/archiver/archivertest.cpp",
+        "path_type": "hardlink",
+        "sha256": "bf855754fe39c84ff29a55f4317ef028d5a8815b06ee6b509b7a4221375bfba4",
+        "size_in_bytes": 6862,
+        "sha256_in_prefix": "bf855754fe39c84ff29a55f4317ef028d5a8815b06ee6b509b7a4221375bfba4"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/capitalize/capitalize.cpp",
+        "path_type": "hardlink",
+        "sha256": "c48565ad9fafa7009f95c1f2d16f2fb843a0d97a2f99ee818440b277d334cec6",
+        "size_in_bytes": 2577,
+        "sha256_in_prefix": "c48565ad9fafa7009f95c1f2d16f2fb843a0d97a2f99ee818440b277d334cec6"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/condense/condense.cpp",
+        "path_type": "hardlink",
+        "sha256": "59ae627f2191a6c3414c2d25df7fb47f2073b2c9d21c8f275805fbb19b5e6046",
+        "size_in_bytes": 1015,
+        "sha256_in_prefix": "59ae627f2191a6c3414c2d25df7fb47f2073b2c9d21c8f275805fbb19b5e6046"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/filterkey/filterkey.cpp",
+        "path_type": "hardlink",
+        "sha256": "7007880210c653d36be5ad8fe0b2fae61c9b188154d21e2a24566b8b3ed0d98f",
+        "size_in_bytes": 4979,
+        "sha256_in_prefix": "7007880210c653d36be5ad8fe0b2fae61c9b188154d21e2a24566b8b3ed0d98f"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/filterkeydom/filterkeydom.cpp",
+        "path_type": "hardlink",
+        "sha256": "da77547b255d0dcefa1070d6529d9c47ff29fff9b260318e43942e040740f315",
+        "size_in_bytes": 5946,
+        "sha256_in_prefix": "da77547b255d0dcefa1070d6529d9c47ff29fff9b260318e43942e040740f315"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/jsonx/jsonx.cpp",
+        "path_type": "hardlink",
+        "sha256": "0e809ed1595da5f0eca6c8b21033d2d208a12a484e4137494b98ea67fe696feb",
+        "size_in_bytes": 6022,
+        "sha256_in_prefix": "0e809ed1595da5f0eca6c8b21033d2d208a12a484e4137494b98ea67fe696feb"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/lookaheadparser/lookaheadparser.cpp",
+        "path_type": "hardlink",
+        "sha256": "e39cd9dd715c7b81ddfd4564371fdec8dfcd54996f17bb5fbaf23c83fd1d4358",
+        "size_in_bytes": 9461,
+        "sha256_in_prefix": "e39cd9dd715c7b81ddfd4564371fdec8dfcd54996f17bb5fbaf23c83fd1d4358"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/messagereader/messagereader.cpp",
+        "path_type": "hardlink",
+        "sha256": "2318a88e29553f8b804a96771c6e206a5163ea0f2051d4cb31a44e9fd791ad7c",
+        "size_in_bytes": 2814,
+        "sha256_in_prefix": "2318a88e29553f8b804a96771c6e206a5163ea0f2051d4cb31a44e9fd791ad7c"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/parsebyparts/parsebyparts.cpp",
+        "path_type": "hardlink",
+        "sha256": "f80550de9db804f3ea859c53cbd297ba71ca36ecdecde0427d076d292466806f",
+        "size_in_bytes": 5150,
+        "sha256_in_prefix": "f80550de9db804f3ea859c53cbd297ba71ca36ecdecde0427d076d292466806f"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/pretty/pretty.cpp",
+        "path_type": "hardlink",
+        "sha256": "c8cd2f1bbf8a553405abf99eae28b1f7303417798d99c7538dbca324878e7055",
+        "size_in_bytes": 1019,
+        "sha256_in_prefix": "c8cd2f1bbf8a553405abf99eae28b1f7303417798d99c7538dbca324878e7055"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/prettyauto/prettyauto.cpp",
+        "path_type": "hardlink",
+        "sha256": "a0d1b93f5324a46dfffaeaa8a8bee4d79d3d06025b5f6507a3d2b9c7a5933584",
+        "size_in_bytes": 2245,
+        "sha256_in_prefix": "a0d1b93f5324a46dfffaeaa8a8bee4d79d3d06025b5f6507a3d2b9c7a5933584"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/schemavalidator/schemavalidator.cpp",
+        "path_type": "hardlink",
+        "sha256": "9e55113a715a5ff0ecb1501aa71487f8e45120c3ce21adf7a875092782667bbd",
+        "size_in_bytes": 8706,
+        "sha256_in_prefix": "9e55113a715a5ff0ecb1501aa71487f8e45120c3ce21adf7a875092782667bbd"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/serialize/serialize.cpp",
+        "path_type": "hardlink",
+        "sha256": "094ba98cba621e84c170abae95acd46b15c548b736c3556608148ed80be8350d",
+        "size_in_bytes": 4590,
+        "sha256_in_prefix": "094ba98cba621e84c170abae95acd46b15c548b736c3556608148ed80be8350d"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/simpledom/simpledom.cpp",
+        "path_type": "hardlink",
+        "sha256": "a30da6f11be4dfe5dda90e9d545014996b5e1d2cca5623b7c7da383a89fa891c",
+        "size_in_bytes": 685,
+        "sha256_in_prefix": "a30da6f11be4dfe5dda90e9d545014996b5e1d2cca5623b7c7da383a89fa891c"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/simplepullreader/simplepullreader.cpp",
+        "path_type": "hardlink",
+        "sha256": "ed13a120e1f7661dbd3cb5470e0293360e746212ff5a65df1ba4cb00aece655d",
+        "size_in_bytes": 2259,
+        "sha256_in_prefix": "ed13a120e1f7661dbd3cb5470e0293360e746212ff5a65df1ba4cb00aece655d"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/simplereader/simplereader.cpp",
+        "path_type": "hardlink",
+        "sha256": "723f64435dc6260ca8fb3dd8cef0edc8e19de3a681f519eb86e6ec5f8ce9384d",
+        "size_in_bytes": 1868,
+        "sha256_in_prefix": "723f64435dc6260ca8fb3dd8cef0edc8e19de3a681f519eb86e6ec5f8ce9384d"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/simplewriter/simplewriter.cpp",
+        "path_type": "hardlink",
+        "sha256": "097ff1c98545a7b59aca45562f748e5b272a8e738f59bf8765932305b87a8f9b",
+        "size_in_bytes": 1031,
+        "sha256_in_prefix": "097ff1c98545a7b59aca45562f748e5b272a8e738f59bf8765932305b87a8f9b"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/sortkeys/sortkeys.cpp",
+        "path_type": "hardlink",
+        "sha256": "2f936b2fdb6855c9c72be0389b77c81b78e49976e15a7c13a53652a91483408f",
+        "size_in_bytes": 1610,
+        "sha256_in_prefix": "2f936b2fdb6855c9c72be0389b77c81b78e49976e15a7c13a53652a91483408f"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/traverseaspointer.cpp",
+        "path_type": "hardlink",
+        "sha256": "d2e60533b8acbaec8a1101757c00cdef41067e02d8224a851b831a15dd261f70",
+        "size_in_bytes": 943,
+        "sha256_in_prefix": "d2e60533b8acbaec8a1101757c00cdef41067e02d8224a851b831a15dd261f70"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/examples/tutorial/tutorial.cpp",
+        "path_type": "hardlink",
+        "sha256": "93fbb87305badb62e3ab903a5c82b7a4c01d953d15ad0ba54a77ddf03a5a0eb4",
+        "size_in_bytes": 6263,
+        "sha256_in_prefix": "93fbb87305badb62e3ab903a5c82b7a4c01d953d15ad0ba54a77ddf03a5a0eb4"
+      },
+      {
+        "_path": "Library/share/doc/RapidJSON/readme.md",
+        "path_type": "hardlink",
+        "sha256": "3887f41cbc48f20f1351130e41fde79d83df7e29148dc79f3fac663ed5a8e2a6",
+        "size_in_bytes": 11146,
+        "sha256_in_prefix": "3887f41cbc48f20f1351130e41fde79d83df7e29148dc79f3fac663ed5a8e2a6"
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\rapidjson-1.1.0.post20250205-he7359fe_1",
+    "type": 1
+  }
+}

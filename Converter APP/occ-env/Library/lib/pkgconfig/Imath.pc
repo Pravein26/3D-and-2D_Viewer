@@ -1,0 +1,17 @@
+##
+## SPDX-License-Identifier: BSD-3-Clause
+## Copyright Contributors to the OpenEXR Project.
+##
+
+prefix=D:/PROJECTS - PROF/Converter APP/occ-env/Library
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+libsuffix=
+Name: Imath
+Description: Imath library: vector/matrix and math operations, plus the half type.
+Version: 3.2.3
+Requires:
+Conflicts:
+Libs: -L${libdir} -lImath${libsuffix}
+Cflags: -I${includedir} -I${includedir}/Imath

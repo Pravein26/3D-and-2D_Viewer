@@ -1,0 +1,330 @@
+{
+  "name": "jasper",
+  "version": "4.2.9",
+  "build": "h1339676_2",
+  "build_number": 2,
+  "channel": "https://conda.anaconda.org/conda-forge/win-64",
+  "subdir": "win-64",
+  "fn": "jasper-4.2.9-h1339676_2.conda",
+  "md5": "c2244fd6ef55eb8d10d5c47547a42cb4",
+  "url": "https://conda.anaconda.org/conda-forge/win-64/jasper-4.2.9-h1339676_2.conda",
+  "sha256": "f22e46c48963ffeeba896cfe0da39c79af42a9d0fcc54539448e38f175e77b63",
+  "depends": [
+    "libjpeg-turbo",
+    "freeglut >=3.2.2,<4.0a0",
+    "vc >=14.3,<15",
+    "vc14_runtime >=14.44.35208",
+    "ucrt >=10.0.20348.0",
+    "libjpeg-turbo >=3.2.0,<4.0a0"
+  ],
+  "constrains": [],
+  "track_features": "",
+  "features": "",
+  "license": "JasPer-2.0",
+  "timestamp": 1788279853208,
+  "size": 468745,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\jasper-4.2.9-h1339676_2.conda",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\jasper-4.2.9-h1339676_2",
+  "files": [
+    "Library/bin/imgcmp.exe",
+    "Library/bin/imginfo.exe",
+    "Library/bin/jasper.dll",
+    "Library/bin/jasper.exe",
+    "Library/bin/jiv.exe",
+    "Library/include/jasper/jas_cm.h",
+    "Library/include/jasper/jas_compiler.h",
+    "Library/include/jasper/jas_config.h",
+    "Library/include/jasper/jas_debug.h",
+    "Library/include/jasper/jas_dll.h",
+    "Library/include/jasper/jas_export_cmake.h",
+    "Library/include/jasper/jas_fix.h",
+    "Library/include/jasper/jas_getopt.h",
+    "Library/include/jasper/jas_icc.h",
+    "Library/include/jasper/jas_image.h",
+    "Library/include/jasper/jas_init.h",
+    "Library/include/jasper/jas_log.h",
+    "Library/include/jasper/jas_malloc.h",
+    "Library/include/jasper/jas_math.h",
+    "Library/include/jasper/jas_seq.h",
+    "Library/include/jasper/jas_stream.h",
+    "Library/include/jasper/jas_string.h",
+    "Library/include/jasper/jas_thread.h",
+    "Library/include/jasper/jas_tmr.h",
+    "Library/include/jasper/jas_tvp.h",
+    "Library/include/jasper/jas_types.h",
+    "Library/include/jasper/jas_version.h",
+    "Library/include/jasper/jasper.h",
+    "Library/lib/jasper.lib",
+    "Library/lib/pkgconfig/jasper.pc",
+    "Library/share/doc/JasPer/README.md",
+    "Library/share/doc/JasPer/jpeg2000.pdf",
+    "Library/share/man/man1/imgcmp.1",
+    "Library/share/man/man1/imginfo.1",
+    "Library/share/man/man1/jasper.1",
+    "Library/share/man/man1/jiv.1"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "Library/bin/imgcmp.exe",
+        "path_type": "hardlink",
+        "sha256": "efc54568235963087c75c25f3d651b53ad9695b2467b843669fff7cfd6fe6b0f",
+        "size_in_bytes": 22528,
+        "sha256_in_prefix": "efc54568235963087c75c25f3d651b53ad9695b2467b843669fff7cfd6fe6b0f"
+      },
+      {
+        "_path": "Library/bin/imginfo.exe",
+        "path_type": "hardlink",
+        "sha256": "0c9b66b4dade90e2bf78f6704b0f2d70f2f021005cd0d3c447d33aa5207ba280",
+        "size_in_bytes": 16896,
+        "sha256_in_prefix": "0c9b66b4dade90e2bf78f6704b0f2d70f2f021005cd0d3c447d33aa5207ba280"
+      },
+      {
+        "_path": "Library/bin/jasper.dll",
+        "path_type": "hardlink",
+        "sha256": "3918f416c6d9866fe31de8355ffd76e5e9bdb4b147c7b0eb233e702b207fce55",
+        "size_in_bytes": 311808,
+        "sha256_in_prefix": "3918f416c6d9866fe31de8355ffd76e5e9bdb4b147c7b0eb233e702b207fce55"
+      },
+      {
+        "_path": "Library/bin/jasper.exe",
+        "path_type": "hardlink",
+        "sha256": "cd4371fd86e634b10184dd22e66087c3e1b9d77c5e73b84cb362030940c11844",
+        "size_in_bytes": 20480,
+        "sha256_in_prefix": "cd4371fd86e634b10184dd22e66087c3e1b9d77c5e73b84cb362030940c11844"
+      },
+      {
+        "_path": "Library/bin/jiv.exe",
+        "path_type": "hardlink",
+        "sha256": "1b9596a55f9affb93ce2aa19e6ff8a3f76fded4e905ba00d6235ba82cd6e2367",
+        "size_in_bytes": 25088,
+        "sha256_in_prefix": "1b9596a55f9affb93ce2aa19e6ff8a3f76fded4e905ba00d6235ba82cd6e2367"
+      },
+      {
+        "_path": "Library/include/jasper/jas_cm.h",
+        "path_type": "hardlink",
+        "sha256": "d87dd5d36b3191cd2070911390c191787d09500654c3103de0a342f7d0c2fdf8",
+        "size_in_bytes": 11987,
+        "sha256_in_prefix": "d87dd5d36b3191cd2070911390c191787d09500654c3103de0a342f7d0c2fdf8"
+      },
+      {
+        "_path": "Library/include/jasper/jas_compiler.h",
+        "path_type": "hardlink",
+        "sha256": "27a5a43453e9a33b39e8ac006a94bfb2b55abdf1846ff1f0a46587f5947b753a",
+        "size_in_bytes": 4858,
+        "sha256_in_prefix": "27a5a43453e9a33b39e8ac006a94bfb2b55abdf1846ff1f0a46587f5947b753a"
+      },
+      {
+        "_path": "Library/include/jasper/jas_config.h",
+        "path_type": "hardlink",
+        "sha256": "f525161ec040d5ea205981719bd42c78bbbfe0ea67e205f9c189fb642089fcf1",
+        "size_in_bytes": 2941,
+        "sha256_in_prefix": "f525161ec040d5ea205981719bd42c78bbbfe0ea67e205f9c189fb642089fcf1"
+      },
+      {
+        "_path": "Library/include/jasper/jas_debug.h",
+        "path_type": "hardlink",
+        "sha256": "c7fa47aebd47265bf533d29282291e9581ebf1154b0e2f4ae5f0c9357f0776d0",
+        "size_in_bytes": 5671,
+        "sha256_in_prefix": "c7fa47aebd47265bf533d29282291e9581ebf1154b0e2f4ae5f0c9357f0776d0"
+      },
+      {
+        "_path": "Library/include/jasper/jas_dll.h",
+        "path_type": "hardlink",
+        "sha256": "7990fbf127b2839f1c235ec69452744c9ab898b1322f3b5b37d80e2236c5da86",
+        "size_in_bytes": 3345,
+        "sha256_in_prefix": "7990fbf127b2839f1c235ec69452744c9ab898b1322f3b5b37d80e2236c5da86"
+      },
+      {
+        "_path": "Library/include/jasper/jas_export_cmake.h",
+        "path_type": "hardlink",
+        "sha256": "6d4806093de85fdf44d9d2cb5c6395fd402c3870f08a1e6e3bbea53ae0fcfa64",
+        "size_in_bytes": 1041,
+        "sha256_in_prefix": "6d4806093de85fdf44d9d2cb5c6395fd402c3870f08a1e6e3bbea53ae0fcfa64"
+      },
+      {
+        "_path": "Library/include/jasper/jas_fix.h",
+        "path_type": "hardlink",
+        "sha256": "d26c39ba2ff7a8f91dd2494253068e8b82838743d307113b4e5de5d93af3033a",
+        "size_in_bytes": 14306,
+        "sha256_in_prefix": "d26c39ba2ff7a8f91dd2494253068e8b82838743d307113b4e5de5d93af3033a"
+      },
+      {
+        "_path": "Library/include/jasper/jas_getopt.h",
+        "path_type": "hardlink",
+        "sha256": "1950fa84b048b3759d39af28abe4348c2cb23bc0fef043dc666efd4bc100bd7a",
+        "size_in_bytes": 5090,
+        "sha256_in_prefix": "1950fa84b048b3759d39af28abe4348c2cb23bc0fef043dc666efd4bc100bd7a"
+      },
+      {
+        "_path": "Library/include/jasper/jas_icc.h",
+        "path_type": "hardlink",
+        "sha256": "37f25623e54e91348d80d16b18d764fe74f5bbb16801c34ce0a1fc842f121b6c",
+        "size_in_bytes": 16847,
+        "sha256_in_prefix": "37f25623e54e91348d80d16b18d764fe74f5bbb16801c34ce0a1fc842f121b6c"
+      },
+      {
+        "_path": "Library/include/jasper/jas_image.h",
+        "path_type": "hardlink",
+        "sha256": "8f0e2f8fe25cca03e2c75025008748bc9bbf953ccb6a67b482323ccb0856a82c",
+        "size_in_bytes": 23744,
+        "sha256_in_prefix": "8f0e2f8fe25cca03e2c75025008748bc9bbf953ccb6a67b482323ccb0856a82c"
+      },
+      {
+        "_path": "Library/include/jasper/jas_init.h",
+        "path_type": "hardlink",
+        "sha256": "ca0efb0914102079373934ac342c652fa39e140e355625a3f26382ede85d0c72",
+        "size_in_bytes": 12735,
+        "sha256_in_prefix": "ca0efb0914102079373934ac342c652fa39e140e355625a3f26382ede85d0c72"
+      },
+      {
+        "_path": "Library/include/jasper/jas_log.h",
+        "path_type": "hardlink",
+        "sha256": "914f6a8a7404df6a6bbf2da5956fd211c99cc897ffef19f69f5c149c6b2cf899",
+        "size_in_bytes": 5501,
+        "sha256_in_prefix": "914f6a8a7404df6a6bbf2da5956fd211c99cc897ffef19f69f5c149c6b2cf899"
+      },
+      {
+        "_path": "Library/include/jasper/jas_malloc.h",
+        "path_type": "hardlink",
+        "sha256": "95ae9e2c2811f33f2a441eb811154670084432c5bc29fbd15237497e36aef416",
+        "size_in_bytes": 10471,
+        "sha256_in_prefix": "95ae9e2c2811f33f2a441eb811154670084432c5bc29fbd15237497e36aef416"
+      },
+      {
+        "_path": "Library/include/jasper/jas_math.h",
+        "path_type": "hardlink",
+        "sha256": "0d4bb6082fbda7e5f28f69c073877b86b650eb7c0d7996868d5d62f1a453cc4f",
+        "size_in_bytes": 20182,
+        "sha256_in_prefix": "0d4bb6082fbda7e5f28f69c073877b86b650eb7c0d7996868d5d62f1a453cc4f"
+      },
+      {
+        "_path": "Library/include/jasper/jas_seq.h",
+        "path_type": "hardlink",
+        "sha256": "61a380bcde40a9853b6403941baf08c6cee3fbf51db0b5c4f6f50a2894a10221",
+        "size_in_bytes": 15757,
+        "sha256_in_prefix": "61a380bcde40a9853b6403941baf08c6cee3fbf51db0b5c4f6f50a2894a10221"
+      },
+      {
+        "_path": "Library/include/jasper/jas_stream.h",
+        "path_type": "hardlink",
+        "sha256": "1b181d348484c0bb17bf0e7e434c4e6b4650c82a1dd42f754b07485db654248d",
+        "size_in_bytes": 31478,
+        "sha256_in_prefix": "1b181d348484c0bb17bf0e7e434c4e6b4650c82a1dd42f754b07485db654248d"
+      },
+      {
+        "_path": "Library/include/jasper/jas_string.h",
+        "path_type": "hardlink",
+        "sha256": "3260da1ecb83b200339a571a38117bf6b3d6ffb7456708b753a6d606dba1d4fc",
+        "size_in_bytes": 5005,
+        "sha256_in_prefix": "3260da1ecb83b200339a571a38117bf6b3d6ffb7456708b753a6d606dba1d4fc"
+      },
+      {
+        "_path": "Library/include/jasper/jas_thread.h",
+        "path_type": "hardlink",
+        "sha256": "47030cf53c90d29b70beabba953effc14615093335b09cd0882704dc9eb93282",
+        "size_in_bytes": 20126,
+        "sha256_in_prefix": "47030cf53c90d29b70beabba953effc14615093335b09cd0882704dc9eb93282"
+      },
+      {
+        "_path": "Library/include/jasper/jas_tmr.h",
+        "path_type": "hardlink",
+        "sha256": "8aa2257ed4dc22ad89c0dc6dc983065767d42dca164face3ad16c04c2d608ff0",
+        "size_in_bytes": 3995,
+        "sha256_in_prefix": "8aa2257ed4dc22ad89c0dc6dc983065767d42dca164face3ad16c04c2d608ff0"
+      },
+      {
+        "_path": "Library/include/jasper/jas_tvp.h",
+        "path_type": "hardlink",
+        "sha256": "c89225b89f034b23c3c59c2aa99a9474ccd574e1540f370d4954209a84214244",
+        "size_in_bytes": 5739,
+        "sha256_in_prefix": "c89225b89f034b23c3c59c2aa99a9474ccd574e1540f370d4954209a84214244"
+      },
+      {
+        "_path": "Library/include/jasper/jas_types.h",
+        "path_type": "hardlink",
+        "sha256": "72361fa9a15d408175444d6905e2a1d0a3bcb3fcd5e9fb8eb8699b48a71768d7",
+        "size_in_bytes": 6640,
+        "sha256_in_prefix": "72361fa9a15d408175444d6905e2a1d0a3bcb3fcd5e9fb8eb8699b48a71768d7"
+      },
+      {
+        "_path": "Library/include/jasper/jas_version.h",
+        "path_type": "hardlink",
+        "sha256": "d11a6a49305a1ed4120d540fbebb9f34938ada2fd10a8e2dcd749cf1da1b01ea",
+        "size_in_bytes": 4660,
+        "sha256_in_prefix": "d11a6a49305a1ed4120d540fbebb9f34938ada2fd10a8e2dcd749cf1da1b01ea"
+      },
+      {
+        "_path": "Library/include/jasper/jasper.h",
+        "path_type": "hardlink",
+        "sha256": "04f1f68e4050e83475a300dc8d8c68e00d299c055c3feb105880942bd2769af6",
+        "size_in_bytes": 3936,
+        "sha256_in_prefix": "04f1f68e4050e83475a300dc8d8c68e00d299c055c3feb105880942bd2769af6"
+      },
+      {
+        "_path": "Library/lib/jasper.lib",
+        "path_type": "hardlink",
+        "sha256": "98aa0908b3e2f0032d52b7ba97057db85a06ba9becf0d632b040b8770e1fea13",
+        "size_in_bytes": 38858,
+        "sha256_in_prefix": "98aa0908b3e2f0032d52b7ba97057db85a06ba9becf0d632b040b8770e1fea13"
+      },
+      {
+        "_path": "Library/lib/pkgconfig/jasper.pc",
+        "prefix_placeholder": "D:/bld/bld/rattler-build_jasper_1788279853/h_env",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "sha256": "041a8f1c72e806a72363bf55e3166be641ca5a4adc5aed166f9ba1bf51e2db53",
+        "size_in_bytes": 395,
+        "sha256_in_prefix": "79a4e7433c78aedc43b6375b966c250c711382053969f06a045648da25c4d813"
+      },
+      {
+        "_path": "Library/share/doc/JasPer/README.md",
+        "path_type": "hardlink",
+        "sha256": "06ff0471af2430f3025a5fffa0b59b53a1c0c33f3f81c68c3f3e28997e70eb2e",
+        "size_in_bytes": 2354,
+        "sha256_in_prefix": "06ff0471af2430f3025a5fffa0b59b53a1c0c33f3f81c68c3f3e28997e70eb2e"
+      },
+      {
+        "_path": "Library/share/doc/JasPer/jpeg2000.pdf",
+        "path_type": "hardlink",
+        "sha256": "3f7731f8a1198b8767e6fb53b822510013814abf7b370ef38fafa5a3b415f9b2",
+        "size_in_bytes": 298678,
+        "sha256_in_prefix": "3f7731f8a1198b8767e6fb53b822510013814abf7b370ef38fafa5a3b415f9b2"
+      },
+      {
+        "_path": "Library/share/man/man1/imgcmp.1",
+        "path_type": "hardlink",
+        "sha256": "2d6b42d343c2e5dc077fd70a8cfa692cd3a005e2fc8923ab1731a4d8db82dbab",
+        "size_in_bytes": 926,
+        "sha256_in_prefix": "2d6b42d343c2e5dc077fd70a8cfa692cd3a005e2fc8923ab1731a4d8db82dbab"
+      },
+      {
+        "_path": "Library/share/man/man1/imginfo.1",
+        "path_type": "hardlink",
+        "sha256": "dc69cc16409a62d480f693affab52ff2e809393ced0891836fc29887f3c1f5fc",
+        "size_in_bytes": 894,
+        "sha256_in_prefix": "dc69cc16409a62d480f693affab52ff2e809393ced0891836fc29887f3c1f5fc"
+      },
+      {
+        "_path": "Library/share/man/man1/jasper.1",
+        "path_type": "hardlink",
+        "sha256": "2aad0da2ced3d8306d22e32ddd8b191230867ca1d96d16062558321a9095d15c",
+        "size_in_bytes": 922,
+        "sha256_in_prefix": "2aad0da2ced3d8306d22e32ddd8b191230867ca1d96d16062558321a9095d15c"
+      },
+      {
+        "_path": "Library/share/man/man1/jiv.1",
+        "path_type": "hardlink",
+        "sha256": "07973d3df7bec81cab3a6ad86479a8fd781a67e7b2b1bed368b414bc879cd017",
+        "size_in_bytes": 961,
+        "sha256_in_prefix": "07973d3df7bec81cab3a6ad86479a8fd781a67e7b2b1bed368b414bc879cd017"
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\jasper-4.2.9-h1339676_2",
+    "type": 1
+  }
+}

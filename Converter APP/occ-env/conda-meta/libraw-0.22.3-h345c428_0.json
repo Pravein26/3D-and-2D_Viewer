@@ -1,0 +1,263 @@
+{
+  "name": "libraw",
+  "version": "0.22.3",
+  "build": "h345c428_0",
+  "build_number": 0,
+  "channel": "https://conda.anaconda.org/conda-forge/win-64",
+  "subdir": "win-64",
+  "fn": "libraw-0.22.3-h345c428_0.conda",
+  "md5": "f8035f76131cd001013b0f9a926e7898",
+  "url": "https://conda.anaconda.org/conda-forge/win-64/libraw-0.22.3-h345c428_0.conda",
+  "sha256": "714fe0773e45283575b3d3ccee67a0d3a3e792950e78da22503a84a3e9fb76aa",
+  "depends": [
+    "vc >=14.3,<15",
+    "vc14_runtime >=14.44.35208",
+    "ucrt >=10.0.20348.0",
+    "lcms2 >=2.19.1,<3.0a0",
+    "libzlib >=1.3.2,<2.0a0",
+    "jasper >=4.2.9,<5.0a0",
+    "libjpeg-turbo >=3.2.0,<4.0a0"
+  ],
+  "constrains": [],
+  "track_features": "",
+  "features": "",
+  "license": "LGPL-2.1-only",
+  "timestamp": 1793041632651,
+  "size": 575769,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\libraw-0.22.3-h345c428_0.conda",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\libraw-0.22.3-h345c428_0",
+  "files": [
+    "Library/bin/4channels.exe",
+    "Library/bin/dcraw_emu.exe",
+    "Library/bin/mem_image_sample.exe",
+    "Library/bin/multirender_test.exe",
+    "Library/bin/postprocessing_benchmark.exe",
+    "Library/bin/raw-identify.exe",
+    "Library/bin/raw.dll",
+    "Library/bin/raw_r.dll",
+    "Library/bin/simple_dcraw.exe",
+    "Library/bin/unprocessed_raw.exe",
+    "Library/include/libraw/libraw.h",
+    "Library/include/libraw/libraw_alloc.h",
+    "Library/include/libraw/libraw_config.h",
+    "Library/include/libraw/libraw_const.h",
+    "Library/include/libraw/libraw_datastream.h",
+    "Library/include/libraw/libraw_internal.h",
+    "Library/include/libraw/libraw_types.h",
+    "Library/include/libraw/libraw_version.h",
+    "Library/lib/cmake/librawConfig.cmake",
+    "Library/lib/cmake/librawConfigVersion.cmake",
+    "Library/lib/cmake/librawTargets-release.cmake",
+    "Library/lib/cmake/librawTargets.cmake",
+    "Library/lib/pkgconfig/libraw.pc",
+    "Library/lib/pkgconfig/libraw_r.pc",
+    "Library/lib/raw.lib",
+    "Library/lib/raw_r.lib",
+    "Library/share/cmake/libraw/FindLibRaw.cmake"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "Library/bin/4channels.exe",
+        "path_type": "hardlink",
+        "sha256": "114580d1c6f0632969c4cb423c4173775c65a6ac8304dbc9cae26784c90d751c",
+        "size_in_bytes": 15360,
+        "sha256_in_prefix": "114580d1c6f0632969c4cb423c4173775c65a6ac8304dbc9cae26784c90d751c"
+      },
+      {
+        "_path": "Library/bin/dcraw_emu.exe",
+        "path_type": "hardlink",
+        "sha256": "515cc56a443c57123447317f2ba59bf52851f63c2f53733085f8895e6a03502c",
+        "size_in_bytes": 26112,
+        "sha256_in_prefix": "515cc56a443c57123447317f2ba59bf52851f63c2f53733085f8895e6a03502c"
+      },
+      {
+        "_path": "Library/bin/mem_image_sample.exe",
+        "path_type": "hardlink",
+        "sha256": "61d3de68d5e69a871f358d4cbde36e106a794ec8521bc5921701010d32e704c7",
+        "size_in_bytes": 15872,
+        "sha256_in_prefix": "61d3de68d5e69a871f358d4cbde36e106a794ec8521bc5921701010d32e704c7"
+      },
+      {
+        "_path": "Library/bin/multirender_test.exe",
+        "path_type": "hardlink",
+        "sha256": "1d143ed5f379158d1c39ee03535d8ae197a0958d27f54ef5e289ae940dd0bc59",
+        "size_in_bytes": 13824,
+        "sha256_in_prefix": "1d143ed5f379158d1c39ee03535d8ae197a0958d27f54ef5e289ae940dd0bc59"
+      },
+      {
+        "_path": "Library/bin/postprocessing_benchmark.exe",
+        "path_type": "hardlink",
+        "sha256": "ea84f3cefd59026f22195719668f456aac7a9c08ce6ce6a9f52749d0f1d07ac0",
+        "size_in_bytes": 15360,
+        "sha256_in_prefix": "ea84f3cefd59026f22195719668f456aac7a9c08ce6ce6a9f52749d0f1d07ac0"
+      },
+      {
+        "_path": "Library/bin/raw-identify.exe",
+        "path_type": "hardlink",
+        "sha256": "a9d590c8573bc129d88e49dc82d8f12be7bddc94853b984c8539a4959f1c5239",
+        "size_in_bytes": 34816,
+        "sha256_in_prefix": "a9d590c8573bc129d88e49dc82d8f12be7bddc94853b984c8539a4959f1c5239"
+      },
+      {
+        "_path": "Library/bin/raw.dll",
+        "path_type": "hardlink",
+        "sha256": "f4f438da15360b9c4adac7e16f4a98d8153813a27743edf46065dfba6cb452df",
+        "size_in_bytes": 1172992,
+        "sha256_in_prefix": "f4f438da15360b9c4adac7e16f4a98d8153813a27743edf46065dfba6cb452df"
+      },
+      {
+        "_path": "Library/bin/raw_r.dll",
+        "path_type": "hardlink",
+        "sha256": "8095d7472a08fb0e28e16f010cbc139f49ea7d6a91c7db5b03bf2e3825e9453d",
+        "size_in_bytes": 1171968,
+        "sha256_in_prefix": "8095d7472a08fb0e28e16f010cbc139f49ea7d6a91c7db5b03bf2e3825e9453d"
+      },
+      {
+        "_path": "Library/bin/simple_dcraw.exe",
+        "path_type": "hardlink",
+        "sha256": "953cf07f7c122ded19a8b4966fb0b38b3cd5e87c706096e08bb8c204d6dc067a",
+        "size_in_bytes": 19456,
+        "sha256_in_prefix": "953cf07f7c122ded19a8b4966fb0b38b3cd5e87c706096e08bb8c204d6dc067a"
+      },
+      {
+        "_path": "Library/bin/unprocessed_raw.exe",
+        "path_type": "hardlink",
+        "sha256": "3ad82e2e8cbaa2d14d371652d059a15b42eb19df1d96777aff778084a29a17f7",
+        "size_in_bytes": 15872,
+        "sha256_in_prefix": "3ad82e2e8cbaa2d14d371652d059a15b42eb19df1d96777aff778084a29a17f7"
+      },
+      {
+        "_path": "Library/include/libraw/libraw.h",
+        "path_type": "hardlink",
+        "sha256": "48b3048304f42266ddb5bb5068f69427c249d574f80d8423387906d44bcae27d",
+        "size_in_bytes": 18773,
+        "sha256_in_prefix": "48b3048304f42266ddb5bb5068f69427c249d574f80d8423387906d44bcae27d"
+      },
+      {
+        "_path": "Library/include/libraw/libraw_alloc.h",
+        "path_type": "hardlink",
+        "sha256": "e070165e315ee222114a2483d55563228cf4298c902e419f73b16cb4a75a9650",
+        "size_in_bytes": 3209,
+        "sha256_in_prefix": "e070165e315ee222114a2483d55563228cf4298c902e419f73b16cb4a75a9650"
+      },
+      {
+        "_path": "Library/include/libraw/libraw_config.h",
+        "path_type": "hardlink",
+        "sha256": "8f1628abe6f2b9614ed9efbea580290c4bf068ad26c776bcb379eb0f1ac01109",
+        "size_in_bytes": 1640,
+        "sha256_in_prefix": "8f1628abe6f2b9614ed9efbea580290c4bf068ad26c776bcb379eb0f1ac01109"
+      },
+      {
+        "_path": "Library/include/libraw/libraw_const.h",
+        "path_type": "hardlink",
+        "sha256": "77f83993ba6fe3ec67baba0f8c9d10d333aa0c1e3463cd1e861c4477aeded8a2",
+        "size_in_bytes": 26371,
+        "sha256_in_prefix": "77f83993ba6fe3ec67baba0f8c9d10d333aa0c1e3463cd1e861c4477aeded8a2"
+      },
+      {
+        "_path": "Library/include/libraw/libraw_datastream.h",
+        "path_type": "hardlink",
+        "sha256": "382a77b9d9f3c595ee4248bbe81f44a0a548c22bf9f2bccfdbc64ce95a3d2dfd",
+        "size_in_bytes": 10943,
+        "sha256_in_prefix": "382a77b9d9f3c595ee4248bbe81f44a0a548c22bf9f2bccfdbc64ce95a3d2dfd"
+      },
+      {
+        "_path": "Library/include/libraw/libraw_internal.h",
+        "path_type": "hardlink",
+        "sha256": "50a814b8f5d8308d57d31aa616f239215042f3d4befea50c9a8af983f4bf9c27",
+        "size_in_bytes": 11143,
+        "sha256_in_prefix": "50a814b8f5d8308d57d31aa616f239215042f3d4befea50c9a8af983f4bf9c27"
+      },
+      {
+        "_path": "Library/include/libraw/libraw_types.h",
+        "path_type": "hardlink",
+        "sha256": "294f6d0c904d017d4b047fd30890e16dbd4a6b7665911b5aa1b99df7bde0aa20",
+        "size_in_bytes": 34253,
+        "sha256_in_prefix": "294f6d0c904d017d4b047fd30890e16dbd4a6b7665911b5aa1b99df7bde0aa20"
+      },
+      {
+        "_path": "Library/include/libraw/libraw_version.h",
+        "path_type": "hardlink",
+        "sha256": "e9b0acb51d512928fa0b9c2c5fe4ba04b7eeb2286ed6dff6ed550748f9be99be",
+        "size_in_bytes": 2467,
+        "sha256_in_prefix": "e9b0acb51d512928fa0b9c2c5fe4ba04b7eeb2286ed6dff6ed550748f9be99be"
+      },
+      {
+        "_path": "Library/lib/cmake/librawConfig.cmake",
+        "path_type": "hardlink",
+        "sha256": "71a67e19ba463b71ee760b6dbb9c810b421b435d75f01764e8c91e72c5125062",
+        "size_in_bytes": 1435,
+        "sha256_in_prefix": "71a67e19ba463b71ee760b6dbb9c810b421b435d75f01764e8c91e72c5125062"
+      },
+      {
+        "_path": "Library/lib/cmake/librawConfigVersion.cmake",
+        "path_type": "hardlink",
+        "sha256": "e3807b15028239e0c990b073b68df4f2397ab9b11948cd3f7491bf9795ff8be9",
+        "size_in_bytes": 1905,
+        "sha256_in_prefix": "e3807b15028239e0c990b073b68df4f2397ab9b11948cd3f7491bf9795ff8be9"
+      },
+      {
+        "_path": "Library/lib/cmake/librawTargets-release.cmake",
+        "path_type": "hardlink",
+        "sha256": "b730d6855a2f3edd240c8f2a6eb42d545ecd37c8f87b0067836c5ca944161eaf",
+        "size_in_bytes": 1389,
+        "sha256_in_prefix": "b730d6855a2f3edd240c8f2a6eb42d545ecd37c8f87b0067836c5ca944161eaf"
+      },
+      {
+        "_path": "Library/lib/cmake/librawTargets.cmake",
+        "prefix_placeholder": "D:/bld/bld/rattler-build_libraw_1793041632/h_env",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "sha256": "664e4ff23ab9501a76bee33e5f51c6b392d3f09aaeb7c52a94d7a6c380a5e57a",
+        "size_in_bytes": 4674,
+        "sha256_in_prefix": "371ca907ea607f7e3e30350c432940a9e4396c3badd85eadc5dd2fcd6b479c4a"
+      },
+      {
+        "_path": "Library/lib/pkgconfig/libraw.pc",
+        "prefix_placeholder": "D:/bld/bld/rattler-build_libraw_1793041632/h_env",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "sha256": "c02c1bb8686e52a7f52807e123d0d79df526188614fa754fb183122bff4f6015",
+        "size_in_bytes": 403,
+        "sha256_in_prefix": "b72b3830e9f13282213e7a40b3ce03e0ee0125daabe3f0087947d865afb33c80"
+      },
+      {
+        "_path": "Library/lib/pkgconfig/libraw_r.pc",
+        "prefix_placeholder": "D:/bld/bld/rattler-build_libraw_1793041632/h_env",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "sha256": "44399562fcda4f98c9bb96a9e75d3b7cee31162271b39164e6965322b2fed79a",
+        "size_in_bytes": 401,
+        "sha256_in_prefix": "f2a0a21451425e8bbe68370635ee7a558a325705f70295aa5d3d8b839ee90c55"
+      },
+      {
+        "_path": "Library/lib/raw.lib",
+        "path_type": "hardlink",
+        "sha256": "14b13659c44026acd7ffb8419c95418fd050054ff10b7c425d0fc42618d12835",
+        "size_in_bytes": 178670,
+        "sha256_in_prefix": "14b13659c44026acd7ffb8419c95418fd050054ff10b7c425d0fc42618d12835"
+      },
+      {
+        "_path": "Library/lib/raw_r.lib",
+        "path_type": "hardlink",
+        "sha256": "5d94f9681a25b8a7c4074cfce752062570340a1cc13179f36628ebd62ed22d71",
+        "size_in_bytes": 179862,
+        "sha256_in_prefix": "5d94f9681a25b8a7c4074cfce752062570340a1cc13179f36628ebd62ed22d71"
+      },
+      {
+        "_path": "Library/share/cmake/libraw/FindLibRaw.cmake",
+        "path_type": "hardlink",
+        "sha256": "445faa6ddb21f823716ea8628699924d461b34749c8ebb308c5166ec1cdf8ee6",
+        "size_in_bytes": 3405,
+        "sha256_in_prefix": "445faa6ddb21f823716ea8628699924d461b34749c8ebb308c5166ec1cdf8ee6"
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\libraw-0.22.3-h345c428_0",
+    "type": 1
+  }
+}

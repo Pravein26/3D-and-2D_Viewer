@@ -1,0 +1,44 @@
+{
+  "name": "libexpat",
+  "version": "2.11.0",
+  "build": "h5461014_0",
+  "build_number": 0,
+  "channel": "https://conda.anaconda.org/conda-forge/win-64",
+  "subdir": "win-64",
+  "fn": "libexpat-2.11.0-h5461014_0.conda",
+  "md5": "43d708327c448e8cf7299a92c7fbe96e",
+  "url": "https://conda.anaconda.org/conda-forge/win-64/libexpat-2.11.0-h5461014_0.conda",
+  "sha256": "3821f2020adeeb3f9f43d25a160f97f062b75406cc66e651af62620eaeccd53b",
+  "depends": [],
+  "constrains": [
+    "expat 2.11.0.*"
+  ],
+  "track_features": "",
+  "features": "",
+  "license": "MIT",
+  "license_family": "MIT",
+  "timestamp": 1795647576641,
+  "size": 76121,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\libexpat-2.11.0-h5461014_0.conda",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\libexpat-2.11.0-h5461014_0",
+  "files": [
+    "Library/bin/libexpat.dll"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "Library/bin/libexpat.dll",
+        "path_type": "hardlink",
+        "sha256": "43ebbe8645501bb20b9bf01e5b6b9fad2c44e85499a81d86a4ab45abc937d019",
+        "size_in_bytes": 292352,
+        "sha256_in_prefix": "43ebbe8645501bb20b9bf01e5b6b9fad2c44e85499a81d86a4ab45abc937d019"
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\libexpat-2.11.0-h5461014_0",
+    "type": 1
+  }
+}

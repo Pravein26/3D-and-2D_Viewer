@@ -1,0 +1,103 @@
+{
+  "name": "freeimage",
+  "version": "3.18.0",
+  "build": "h17567e8_27",
+  "build_number": 27,
+  "channel": "https://conda.anaconda.org/conda-forge/win-64",
+  "subdir": "win-64",
+  "fn": "freeimage-3.18.0-h17567e8_27.conda",
+  "md5": "7c650aa97ceac4f4e77577236a70d7f0",
+  "url": "https://conda.anaconda.org/conda-forge/win-64/freeimage-3.18.0-h17567e8_27.conda",
+  "sha256": "532b2ee17e2ccff72e8f7a7c6e608ab6a4dd2b61626dbbe0dc2987687e5557bc",
+  "depends": [
+    "imath >=3.2.3,<3.2.4.0a0",
+    "jxrlib >=1.1,<1.2.0a0",
+    "libjpeg-turbo >=3.2.0,<4.0a0",
+    "libpng >=1.6.59,<1.7.0a0",
+    "libraw >=0.22.2,<0.23.0a0",
+    "libtiff >=4.7.2,<4.8.0a0",
+    "libwebp-base >=1.6.0,<2.0a0",
+    "libzlib >=1.3.2,<2.0a0",
+    "openexr >=3.5.2,<3.6.0a0",
+    "openjpeg >=2.5.4,<3.0a0",
+    "ucrt >=10.0.20348.0",
+    "vc >=14.3,<15",
+    "vc14_runtime >=14.44.35208"
+  ],
+  "constrains": [],
+  "track_features": "",
+  "features": "",
+  "license": "GPL-2.0-or-later OR GPL-3.0-or-later OR FreeImage",
+  "timestamp": 1791023072887,
+  "size": 470377,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\freeimage-3.18.0-h17567e8_27.conda",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\freeimage-3.18.0-h17567e8_27",
+  "files": [
+    "Library/bin/FreeImage.dll",
+    "Library/bin/freeimageplus.dll",
+    "Library/include/FreeImage.h",
+    "Library/include/FreeImageConfig.h",
+    "Library/include/FreeImagePlus.h",
+    "Library/lib/FreeImage.lib",
+    "Library/lib/freeimageplus.lib"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "Library/bin/FreeImage.dll",
+        "path_type": "hardlink",
+        "sha256": "e3f73d91f38d5f64ca1e77450324145e8eb4bc2de12f3725d7e9353acc489607",
+        "size_in_bytes": 1126400,
+        "sha256_in_prefix": "e3f73d91f38d5f64ca1e77450324145e8eb4bc2de12f3725d7e9353acc489607"
+      },
+      {
+        "_path": "Library/bin/freeimageplus.dll",
+        "path_type": "hardlink",
+        "sha256": "92943f8ed015439f812d67f4ab975223b3d90085d2818b4f982e71569f37f6e2",
+        "size_in_bytes": 51712,
+        "sha256_in_prefix": "92943f8ed015439f812d67f4ab975223b3d90085d2818b4f982e71569f37f6e2"
+      },
+      {
+        "_path": "Library/include/FreeImage.h",
+        "path_type": "hardlink",
+        "sha256": "0ab2a2deeccfa63590a88318fae0b27e9989e81cdf0df2d70f2c8cdfbdad5dfc",
+        "size_in_bytes": 59578,
+        "sha256_in_prefix": "0ab2a2deeccfa63590a88318fae0b27e9989e81cdf0df2d70f2c8cdfbdad5dfc"
+      },
+      {
+        "_path": "Library/include/FreeImageConfig.h",
+        "path_type": "hardlink",
+        "sha256": "46e51cfc8ae27c9e0ea150ff495e3a029115cbd69b5d0cf71689f63c7eb67cc0",
+        "size_in_bytes": 90,
+        "sha256_in_prefix": "46e51cfc8ae27c9e0ea150ff495e3a029115cbd69b5d0cf71689f63c7eb67cc0"
+      },
+      {
+        "_path": "Library/include/FreeImagePlus.h",
+        "path_type": "hardlink",
+        "sha256": "b5ba246f31150e32fdb08fe3b81e6a0816c187018fdddd3a87d534f855882c1b",
+        "size_in_bytes": 59339,
+        "sha256_in_prefix": "b5ba246f31150e32fdb08fe3b81e6a0816c187018fdddd3a87d534f855882c1b"
+      },
+      {
+        "_path": "Library/lib/FreeImage.lib",
+        "path_type": "hardlink",
+        "sha256": "687c24fc3d1bf74800df75ee9f37b5c422c7f3b20fe25df6a2cba942e811aef1",
+        "size_in_bytes": 63198,
+        "sha256_in_prefix": "687c24fc3d1bf74800df75ee9f37b5c422c7f3b20fe25df6a2cba942e811aef1"
+      },
+      {
+        "_path": "Library/lib/freeimageplus.lib",
+        "path_type": "hardlink",
+        "sha256": "481883148cf1d8d37621d4f95cc24f0e39a8761534e0bbba8b2c1507dc2e74ba",
+        "size_in_bytes": 68708,
+        "sha256_in_prefix": "481883148cf1d8d37621d4f95cc24f0e39a8761534e0bbba8b2c1507dc2e74ba"
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\freeimage-3.18.0-h17567e8_27",
+    "type": 1
+  }
+}

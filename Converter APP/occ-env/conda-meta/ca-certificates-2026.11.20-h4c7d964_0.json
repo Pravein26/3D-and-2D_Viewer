@@ -1,0 +1,53 @@
+{
+  "name": "ca-certificates",
+  "version": "2026.11.20",
+  "build": "h4c7d964_0",
+  "build_number": 0,
+  "channel": "https://conda.anaconda.org/conda-forge/noarch",
+  "subdir": "noarch",
+  "fn": "ca-certificates-2026.11.20-h4c7d964_0.conda",
+  "md5": "b2198f236b3c75a75814abbac27f687c",
+  "url": "https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-h4c7d964_0.conda",
+  "sha256": "9e92b9ee484d3042c22db7d6b731f57e821c96f793c05531b37fd714c6041d48",
+  "depends": [
+    "__win"
+  ],
+  "constrains": [],
+  "track_features": "",
+  "features": "",
+  "noarch": "generic",
+  "license": "ISC",
+  "package_type": "noarch_generic",
+  "timestamp": 1795239322848,
+  "size": 123558,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\ca-certificates-2026.11.20-h4c7d964_0.conda",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\ca-certificates-2026.11.20-h4c7d964_0",
+  "files": [
+    "Library/ssl/cacert.pem",
+    "Library/ssl/cert.pem"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "Library/ssl/cacert.pem",
+        "path_type": "hardlink",
+        "sha256": "bb92c6ac31c92f4f553bffd6bf093db02c858c23e111b0b4df9bafa3fdbe00d1",
+        "size_in_bytes": 223646,
+        "sha256_in_prefix": "bb92c6ac31c92f4f553bffd6bf093db02c858c23e111b0b4df9bafa3fdbe00d1"
+      },
+      {
+        "_path": "Library/ssl/cert.pem",
+        "path_type": "hardlink",
+        "sha256": "bb92c6ac31c92f4f553bffd6bf093db02c858c23e111b0b4df9bafa3fdbe00d1",
+        "size_in_bytes": 223646,
+        "sha256_in_prefix": "bb92c6ac31c92f4f553bffd6bf093db02c858c23e111b0b4df9bafa3fdbe00d1"
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\ca-certificates-2026.11.20-h4c7d964_0",
+    "type": 1
+  }
+}

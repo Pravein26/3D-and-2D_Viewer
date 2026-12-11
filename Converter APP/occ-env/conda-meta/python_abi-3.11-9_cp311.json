@@ -1,0 +1,36 @@
+{
+  "name": "python_abi",
+  "version": "3.11",
+  "build": "9_cp311",
+  "build_number": 9,
+  "channel": "https://conda.anaconda.org/conda-forge/noarch",
+  "subdir": "noarch",
+  "fn": "python_abi-3.11-9_cp311.conda",
+  "md5": "18e91a03be08122180f208723e42a52e",
+  "url": "https://conda.anaconda.org/conda-forge/noarch/python_abi-3.11-9_cp311.conda",
+  "sha256": "bcfbad269758f4617035314fe379ee655bc2d9db5282e7a00d61450b7cefa3cf",
+  "depends": [],
+  "constrains": [
+    "python 3.11.* *_cpython"
+  ],
+  "track_features": "",
+  "features": "",
+  "noarch": "generic",
+  "license": "BSD-3-Clause",
+  "license_family": "BSD",
+  "package_type": "noarch_generic",
+  "timestamp": 1788302830198,
+  "size": 6770,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\python_abi-3.11-9_cp311.conda",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\python_abi-3.11-9_cp311",
+  "files": [],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": []
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\python_abi-3.11-9_cp311",
+    "type": 1
+  }
+}

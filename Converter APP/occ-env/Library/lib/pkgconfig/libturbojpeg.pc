@@ -1,0 +1,11 @@
+prefix=D:/PROJECTS - PROF/Converter APP/occ-env/Library
+exec_prefix=D:/PROJECTS - PROF/Converter APP/occ-env/Library
+libdir=D:/PROJECTS - PROF/Converter APP/occ-env/Library/lib
+includedir=D:/PROJECTS - PROF/Converter APP/occ-env/Library/include
+
+Name: libturbojpeg
+Description: A SIMD-accelerated JPEG codec that provides the TurboJPEG API
+Version: 3.2.1
+
+Libs: -L${libdir} -lturbojpeg
+Cflags: -I${includedir}

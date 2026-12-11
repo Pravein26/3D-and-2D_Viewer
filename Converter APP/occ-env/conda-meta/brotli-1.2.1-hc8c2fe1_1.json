@@ -1,0 +1,81 @@
+{
+  "name": "brotli",
+  "version": "1.2.1",
+  "build": "hc8c2fe1_1",
+  "build_number": 1,
+  "channel": "https://conda.anaconda.org/conda-forge/win-64",
+  "subdir": "win-64",
+  "fn": "brotli-1.2.1-hc8c2fe1_1.conda",
+  "md5": "26100cc9193b0557b38ff07a7672cc07",
+  "url": "https://conda.anaconda.org/conda-forge/win-64/brotli-1.2.1-hc8c2fe1_1.conda",
+  "sha256": "1ae9f55800f9f7aa683a83ca697ce9a52f860a937df9654f502648b976ce365d",
+  "depends": [
+    "brotli-bin 1.2.1 hd477307_1",
+    "libbrotlidec 1.2.1 h84f9c24_1",
+    "libbrotlienc 1.2.1 he2a975b_1",
+    "ucrt >=10.0.20348.0",
+    "vc >=14.3,<15",
+    "vc14_runtime >=14.44.35208"
+  ],
+  "constrains": [],
+  "track_features": "",
+  "features": "",
+  "license": "MIT",
+  "license_family": "MIT",
+  "timestamp": 1794870669946,
+  "size": 20732,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\brotli-1.2.1-hc8c2fe1_1.conda",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\brotli-1.2.1-hc8c2fe1_1",
+  "files": [
+    "Library/include/brotli/decode.h",
+    "Library/include/brotli/encode.h",
+    "Library/include/brotli/port.h",
+    "Library/include/brotli/shared_dictionary.h",
+    "Library/include/brotli/types.h"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "Library/include/brotli/decode.h",
+        "path_type": "hardlink",
+        "sha256": "e2f5fdc3ae41e6b7e8986538e421ae79c095541bacf32f2bbfccf8e056405444",
+        "size_in_bytes": 16759,
+        "sha256_in_prefix": "e2f5fdc3ae41e6b7e8986538e421ae79c095541bacf32f2bbfccf8e056405444"
+      },
+      {
+        "_path": "Library/include/brotli/encode.h",
+        "path_type": "hardlink",
+        "sha256": "f1842e38da557efac517a35f1b27d288d464a723ef50316d3d20fe03f6046c06",
+        "size_in_bytes": 20068,
+        "sha256_in_prefix": "f1842e38da557efac517a35f1b27d288d464a723ef50316d3d20fe03f6046c06"
+      },
+      {
+        "_path": "Library/include/brotli/port.h",
+        "path_type": "hardlink",
+        "sha256": "72b484d7a2561f3a9ad35ebd0d4f97f7a2d9863b619782ada5b083a4b6f40df5",
+        "size_in_bytes": 11439,
+        "sha256_in_prefix": "72b484d7a2561f3a9ad35ebd0d4f97f7a2d9863b619782ada5b083a4b6f40df5"
+      },
+      {
+        "_path": "Library/include/brotli/shared_dictionary.h",
+        "path_type": "hardlink",
+        "sha256": "86230f0aaf533044d85d92f84b5aec8b7e4e231d4b64b098604083e7866e8097",
+        "size_in_bytes": 3535,
+        "sha256_in_prefix": "86230f0aaf533044d85d92f84b5aec8b7e4e231d4b64b098604083e7866e8097"
+      },
+      {
+        "_path": "Library/include/brotli/types.h",
+        "path_type": "hardlink",
+        "sha256": "ebbd136dc411cc8167636d6f54b66ad0c234dc18989265c37a28c242eaae2efd",
+        "size_in_bytes": 2651,
+        "sha256_in_prefix": "ebbd136dc411cc8167636d6f54b66ad0c234dc18989265c37a28c242eaae2efd"
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\brotli-1.2.1-hc8c2fe1_1",
+    "type": 1
+  }
+}

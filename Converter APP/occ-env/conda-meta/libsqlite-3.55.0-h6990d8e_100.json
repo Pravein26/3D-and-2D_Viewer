@@ -1,0 +1,77 @@
+{
+  "name": "libsqlite",
+  "version": "3.55.0",
+  "build": "h6990d8e_100",
+  "build_number": 100,
+  "channel": "https://conda.anaconda.org/conda-forge/win-64",
+  "subdir": "win-64",
+  "fn": "libsqlite-3.55.0-h6990d8e_100.conda",
+  "md5": "b3069ab4e21032ce9107313cba4f6197",
+  "url": "https://conda.anaconda.org/conda-forge/win-64/libsqlite-3.55.0-h6990d8e_100.conda",
+  "sha256": "d54bb174f8366766280a1383561afb923c0053e9eb350d47ac72d670597fe66b",
+  "depends": [
+    "ucrt >=10.0.20348.0",
+    "vc >=14.3,<15",
+    "vc14_runtime >=14.44.35211"
+  ],
+  "constrains": [],
+  "track_features": "",
+  "features": "",
+  "license": "blessing",
+  "timestamp": 1796702206400,
+  "size": 1355311,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\libsqlite-3.55.0-h6990d8e_100.conda",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\libsqlite-3.55.0-h6990d8e_100",
+  "files": [
+    "Library/bin/sqlite3.dll",
+    "Library/include/sqlite3.h",
+    "Library/include/sqlite3ext.h",
+    "Library/lib/pkgconfig/sqlite3.pc",
+    "Library/lib/sqlite3.lib"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "Library/bin/sqlite3.dll",
+        "path_type": "hardlink",
+        "sha256": "4592aefe95e0651335a94a0b5e27eeebfcdc084dc721087db105789b7755928d",
+        "size_in_bytes": 3344384,
+        "sha256_in_prefix": "4592aefe95e0651335a94a0b5e27eeebfcdc084dc721087db105789b7755928d"
+      },
+      {
+        "_path": "Library/include/sqlite3.h",
+        "path_type": "hardlink",
+        "sha256": "40f64c4288bb9ec835d5f8926bfcbb610e715af625d4041a4d82beaaa3945ed6",
+        "size_in_bytes": 699967,
+        "sha256_in_prefix": "40f64c4288bb9ec835d5f8926bfcbb610e715af625d4041a4d82beaaa3945ed6"
+      },
+      {
+        "_path": "Library/include/sqlite3ext.h",
+        "path_type": "hardlink",
+        "sha256": "48963abfefb41ac329ef9d706acb5eadba952a99a748285c9ded6b5e0942721b",
+        "size_in_bytes": 39547,
+        "sha256_in_prefix": "48963abfefb41ac329ef9d706acb5eadba952a99a748285c9ded6b5e0942721b"
+      },
+      {
+        "_path": "Library/lib/pkgconfig/sqlite3.pc",
+        "path_type": "hardlink",
+        "sha256": "e0f982920bd9816dffa91cdcdf9493a48eca6c59cdaa2025dbd4f8d1098c2e9d",
+        "size_in_bytes": 270,
+        "sha256_in_prefix": "e0f982920bd9816dffa91cdcdf9493a48eca6c59cdaa2025dbd4f8d1098c2e9d"
+      },
+      {
+        "_path": "Library/lib/sqlite3.lib",
+        "path_type": "hardlink",
+        "sha256": "92c8648da6df36b99c7d9428ad83d64392e3e86361757d76c4109b26752f13da",
+        "size_in_bytes": 85492,
+        "sha256_in_prefix": "92c8648da6df36b99c7d9428ad83d64392e3e86361757d76c4109b26752f13da"
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\libsqlite-3.55.0-h6990d8e_100",
+    "type": 1
+  }
+}

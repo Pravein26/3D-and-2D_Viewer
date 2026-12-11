@@ -1,0 +1,6 @@
+# pythonocc-core must come from conda-forge, not PyPI:
+#   conda create --prefix .\occ-env -c conda-forge python=3.11 pythonocc-core
+#   conda activate .\occ-env
+#   pip install -r requirements.txt
+flask
+ezdxf

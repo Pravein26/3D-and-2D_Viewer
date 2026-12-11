@@ -1,0 +1,109 @@
+{
+  "name": "llvm-openmp",
+  "version": "23.1.7",
+  "build": "ha52be66_0",
+  "build_number": 0,
+  "channel": "https://conda.anaconda.org/conda-forge/win-64",
+  "subdir": "win-64",
+  "fn": "llvm-openmp-23.1.7-ha52be66_0.conda",
+  "md5": "d6647de1c0afa19395ebd5b1bb2170b3",
+  "url": "https://conda.anaconda.org/conda-forge/win-64/llvm-openmp-23.1.7-ha52be66_0.conda",
+  "sha256": "1061b2e62b871b6b4849ec434ebd0f51381a399bf74ee83af57cefd4acd947a5",
+  "depends": [],
+  "constrains": [
+    "intel-openmp <0.0a0",
+    "openmp 23.1.7|23.1.7.*"
+  ],
+  "track_features": "",
+  "features": "",
+  "license": "Apache-2.0 WITH LLVM-exception",
+  "license_family": "APACHE",
+  "timestamp": 1796203239246,
+  "size": 344708,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\llvm-openmp-23.1.7-ha52be66_0.conda",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\llvm-openmp-23.1.7-ha52be66_0",
+  "files": [
+    "Library/bin/libiomp5md.dll",
+    "Library/bin/libomp.dll",
+    "Library/include/omp.h",
+    "Library/include/ompx.h",
+    "Library/lib/clang/18/include/omp.h",
+    "Library/lib/clang/19/include/omp.h",
+    "Library/lib/clang/20/include/omp.h",
+    "Library/lib/libiomp5md.lib",
+    "Library/lib/libomp.lib"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "Library/bin/libiomp5md.dll",
+        "path_type": "hardlink",
+        "sha256": "190a7a558594f3110fb9e00da5cc40ee83049274a4464744caa97d5a38e14624",
+        "size_in_bytes": 164352,
+        "sha256_in_prefix": "190a7a558594f3110fb9e00da5cc40ee83049274a4464744caa97d5a38e14624"
+      },
+      {
+        "_path": "Library/bin/libomp.dll",
+        "path_type": "hardlink",
+        "sha256": "c849aad3c34b6e4be7fcf309378afb3accd7a5e21daf44c43ae875ce231e0317",
+        "size_in_bytes": 674816,
+        "sha256_in_prefix": "c849aad3c34b6e4be7fcf309378afb3accd7a5e21daf44c43ae875ce231e0317"
+      },
+      {
+        "_path": "Library/include/omp.h",
+        "path_type": "hardlink",
+        "sha256": "451324fb4272c0d22cd16d447a05326f6c977c4899ed60f6f3cbe9202bc6bcf4",
+        "size_in_bytes": 28062,
+        "sha256_in_prefix": "451324fb4272c0d22cd16d447a05326f6c977c4899ed60f6f3cbe9202bc6bcf4"
+      },
+      {
+        "_path": "Library/include/ompx.h",
+        "path_type": "hardlink",
+        "sha256": "ce8b1ef7aa46e3bb2e8bdd60246e59a09600f5e63a74537f62b21363938b6425",
+        "size_in_bytes": 7982,
+        "sha256_in_prefix": "ce8b1ef7aa46e3bb2e8bdd60246e59a09600f5e63a74537f62b21363938b6425"
+      },
+      {
+        "_path": "Library/lib/clang/18/include/omp.h",
+        "path_type": "hardlink",
+        "sha256": "451324fb4272c0d22cd16d447a05326f6c977c4899ed60f6f3cbe9202bc6bcf4",
+        "size_in_bytes": 28062,
+        "sha256_in_prefix": "451324fb4272c0d22cd16d447a05326f6c977c4899ed60f6f3cbe9202bc6bcf4"
+      },
+      {
+        "_path": "Library/lib/clang/19/include/omp.h",
+        "path_type": "hardlink",
+        "sha256": "451324fb4272c0d22cd16d447a05326f6c977c4899ed60f6f3cbe9202bc6bcf4",
+        "size_in_bytes": 28062,
+        "sha256_in_prefix": "451324fb4272c0d22cd16d447a05326f6c977c4899ed60f6f3cbe9202bc6bcf4"
+      },
+      {
+        "_path": "Library/lib/clang/20/include/omp.h",
+        "path_type": "hardlink",
+        "sha256": "451324fb4272c0d22cd16d447a05326f6c977c4899ed60f6f3cbe9202bc6bcf4",
+        "size_in_bytes": 28062,
+        "sha256_in_prefix": "451324fb4272c0d22cd16d447a05326f6c977c4899ed60f6f3cbe9202bc6bcf4"
+      },
+      {
+        "_path": "Library/lib/libiomp5md.lib",
+        "path_type": "hardlink",
+        "sha256": "39711f232472efeccd58db07afe0b3060154d57be56968071d6c0e9f8b7b710f",
+        "size_in_bytes": 189964,
+        "sha256_in_prefix": "39711f232472efeccd58db07afe0b3060154d57be56968071d6c0e9f8b7b710f"
+      },
+      {
+        "_path": "Library/lib/libomp.lib",
+        "path_type": "hardlink",
+        "sha256": "39711f232472efeccd58db07afe0b3060154d57be56968071d6c0e9f8b7b710f",
+        "size_in_bytes": 189964,
+        "sha256_in_prefix": "39711f232472efeccd58db07afe0b3060154d57be56968071d6c0e9f8b7b710f"
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\llvm-openmp-23.1.7-ha52be66_0",
+    "type": 1
+  }
+}

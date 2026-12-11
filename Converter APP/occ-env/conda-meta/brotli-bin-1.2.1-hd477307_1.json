@@ -1,0 +1,48 @@
+{
+  "name": "brotli-bin",
+  "version": "1.2.1",
+  "build": "hd477307_1",
+  "build_number": 1,
+  "channel": "https://conda.anaconda.org/conda-forge/win-64",
+  "subdir": "win-64",
+  "fn": "brotli-bin-1.2.1-hd477307_1.conda",
+  "md5": "4205f89b8e659f519c22d921ff37eb19",
+  "url": "https://conda.anaconda.org/conda-forge/win-64/brotli-bin-1.2.1-hd477307_1.conda",
+  "sha256": "af260d7635ca53f2f02172e3f2ba3528f7ed944961a7225b67781580cd907c3e",
+  "depends": [
+    "libbrotlidec 1.2.1 h84f9c24_1",
+    "libbrotlienc 1.2.1 he2a975b_1",
+    "ucrt >=10.0.20348.0",
+    "vc >=14.3,<15",
+    "vc14_runtime >=14.44.35208"
+  ],
+  "constrains": [],
+  "track_features": "",
+  "features": "",
+  "license": "MIT",
+  "license_family": "MIT",
+  "timestamp": 1794870661735,
+  "size": 22964,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\brotli-bin-1.2.1-hd477307_1.conda",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\brotli-bin-1.2.1-hd477307_1",
+  "files": [
+    "Library/bin/brotli.exe"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "Library/bin/brotli.exe",
+        "path_type": "hardlink",
+        "sha256": "765f18038c3a375c4ef0993bb0dbf5538ed2970ce411dd3b084bf4ce56029434",
+        "size_in_bytes": 31232,
+        "sha256_in_prefix": "765f18038c3a375c4ef0993bb0dbf5538ed2970ce411dd3b084bf4ce56029434"
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\brotli-bin-1.2.1-hd477307_1",
+    "type": 1
+  }
+}

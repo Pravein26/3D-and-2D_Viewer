@@ -1,0 +1,268 @@
+{
+  "name": "libwebp-base",
+  "version": "1.6.0",
+  "build": "h4d5522a_1",
+  "build_number": 1,
+  "channel": "https://conda.anaconda.org/conda-forge/win-64",
+  "subdir": "win-64",
+  "fn": "libwebp-base-1.6.0-h4d5522a_1.conda",
+  "md5": "35a9475e4cc999d52921f57c181979fc",
+  "url": "https://conda.anaconda.org/conda-forge/win-64/libwebp-base-1.6.0-h4d5522a_1.conda",
+  "sha256": "4470d98d3178b0d45492eed4808afe421d2e7808352b8d06c2dc29166b75d94d",
+  "depends": [
+    "ucrt >=10.0.20348.0",
+    "vc >=14.3,<15",
+    "vc14_runtime >=14.44.35208"
+  ],
+  "constrains": [
+    "libwebp 1.6.0"
+  ],
+  "track_features": "",
+  "features": "",
+  "license": "BSD-3-Clause",
+  "license_family": "BSD",
+  "timestamp": 1785954716703,
+  "size": 278886,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\libwebp-base-1.6.0-h4d5522a_1",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\libwebp-base-1.6.0-h4d5522a_1",
+  "files": [
+    "Library/WebP/cmake/WebPConfig.cmake",
+    "Library/WebP/cmake/WebPConfigVersion.cmake",
+    "Library/WebP/cmake/WebPTargets-release.cmake",
+    "Library/WebP/cmake/WebPTargets.cmake",
+    "Library/bin/libsharpyuv.dll",
+    "Library/bin/libwebp.dll",
+    "Library/bin/libwebpdecoder.dll",
+    "Library/bin/libwebpdemux.dll",
+    "Library/bin/libwebpmux.dll",
+    "Library/include/webp/decode.h",
+    "Library/include/webp/demux.h",
+    "Library/include/webp/encode.h",
+    "Library/include/webp/mux.h",
+    "Library/include/webp/mux_types.h",
+    "Library/include/webp/sharpyuv/sharpyuv.h",
+    "Library/include/webp/sharpyuv/sharpyuv_csp.h",
+    "Library/include/webp/types.h",
+    "Library/lib/libsharpyuv.lib",
+    "Library/lib/libwebp.lib",
+    "Library/lib/libwebpdecoder.lib",
+    "Library/lib/libwebpdemux.lib",
+    "Library/lib/libwebpmux.lib",
+    "Library/lib/pkgconfig/libsharpyuv.pc",
+    "Library/lib/pkgconfig/libwebp.pc",
+    "Library/lib/pkgconfig/libwebpdecoder.pc",
+    "Library/lib/pkgconfig/libwebpdemux.pc",
+    "Library/lib/pkgconfig/libwebpmux.pc"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "Library/WebP/cmake/WebPConfig.cmake",
+        "path_type": "hardlink",
+        "sha256": "a3518a47523de4ddd63078d028d1b08a24807f59f15f8f18a9fd732056b63e5e",
+        "size_in_bytes": 1415,
+        "sha256_in_prefix": "a3518a47523de4ddd63078d028d1b08a24807f59f15f8f18a9fd732056b63e5e"
+      },
+      {
+        "_path": "Library/WebP/cmake/WebPConfigVersion.cmake",
+        "path_type": "hardlink",
+        "sha256": "2919178663c3e417efa60f49e9d56ed90cba74d448953c267d4a50f042e7bdcf",
+        "size_in_bytes": 1904,
+        "sha256_in_prefix": "2919178663c3e417efa60f49e9d56ed90cba74d448953c267d4a50f042e7bdcf"
+      },
+      {
+        "_path": "Library/WebP/cmake/WebPTargets-release.cmake",
+        "path_type": "hardlink",
+        "sha256": "95bb2606c2d95e7c05d859525d695ad20be263352633da45a832ceab041f8a7b",
+        "size_in_bytes": 3088,
+        "sha256_in_prefix": "95bb2606c2d95e7c05d859525d695ad20be263352633da45a832ceab041f8a7b"
+      },
+      {
+        "_path": "Library/WebP/cmake/WebPTargets.cmake",
+        "prefix_placeholder": "D:/bld/libwebp-base_1785954538128/_h_env",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "sha256": "ebc27b9702ae87664e3c817760ad49517278550d05610e12c698929f7864db40",
+        "size_in_bytes": 5191,
+        "sha256_in_prefix": "3d2ad6c9d3253bda7df61935cfced38a4e4e254091b82051954752732a4d2c94"
+      },
+      {
+        "_path": "Library/bin/libsharpyuv.dll",
+        "path_type": "hardlink",
+        "sha256": "09e089c9ad5da983f04e98ccc8f41de1750b0a351370a4d42b9080c3e68eac50",
+        "size_in_bytes": 25600,
+        "sha256_in_prefix": "09e089c9ad5da983f04e98ccc8f41de1750b0a351370a4d42b9080c3e68eac50"
+      },
+      {
+        "_path": "Library/bin/libwebp.dll",
+        "path_type": "hardlink",
+        "sha256": "9e13857e99f7fa275aa7870393322d3d54dc55d0a9293098f60f199ae070d235",
+        "size_in_bytes": 382976,
+        "sha256_in_prefix": "9e13857e99f7fa275aa7870393322d3d54dc55d0a9293098f60f199ae070d235"
+      },
+      {
+        "_path": "Library/bin/libwebpdecoder.dll",
+        "path_type": "hardlink",
+        "sha256": "9b6c268b8f76fc9225e78ecb6c44f18c297093ff565b88b677add75997db5df9",
+        "size_in_bytes": 172544,
+        "sha256_in_prefix": "9b6c268b8f76fc9225e78ecb6c44f18c297093ff565b88b677add75997db5df9"
+      },
+      {
+        "_path": "Library/bin/libwebpdemux.dll",
+        "path_type": "hardlink",
+        "sha256": "8ef90ba6327c40049fbb99d26742c0d50a3eb95214dae9bdb3549282cf87c73b",
+        "size_in_bytes": 20480,
+        "sha256_in_prefix": "8ef90ba6327c40049fbb99d26742c0d50a3eb95214dae9bdb3549282cf87c73b"
+      },
+      {
+        "_path": "Library/bin/libwebpmux.dll",
+        "path_type": "hardlink",
+        "sha256": "dfa99a3245a78c0ea006907a52705aa07413200c38a190a6ad6e3839455705f3",
+        "size_in_bytes": 43008,
+        "sha256_in_prefix": "dfa99a3245a78c0ea006907a52705aa07413200c38a190a6ad6e3839455705f3"
+      },
+      {
+        "_path": "Library/include/webp/decode.h",
+        "path_type": "hardlink",
+        "sha256": "e554551d085f234e930f36b5879a77ef58bfea34c48ebfd620426e63b224025c",
+        "size_in_bytes": 24342,
+        "sha256_in_prefix": "e554551d085f234e930f36b5879a77ef58bfea34c48ebfd620426e63b224025c"
+      },
+      {
+        "_path": "Library/include/webp/demux.h",
+        "path_type": "hardlink",
+        "sha256": "9b0d10c0fa1ac2dc750c4d687b038e40a685bb9240cb045759f5b9546017361d",
+        "size_in_bytes": 16019,
+        "sha256_in_prefix": "9b0d10c0fa1ac2dc750c4d687b038e40a685bb9240cb045759f5b9546017361d"
+      },
+      {
+        "_path": "Library/include/webp/encode.h",
+        "path_type": "hardlink",
+        "sha256": "928e8d3ed502baa0f47ed10913ee018ed6172afcd4f308e0ea005a126b83f27e",
+        "size_in_bytes": 28501,
+        "sha256_in_prefix": "928e8d3ed502baa0f47ed10913ee018ed6172afcd4f308e0ea005a126b83f27e"
+      },
+      {
+        "_path": "Library/include/webp/mux.h",
+        "path_type": "hardlink",
+        "sha256": "c72cf593f8194c671efcade33f1678294380120d45a337511d612a3acb643f35",
+        "size_in_bytes": 25966,
+        "sha256_in_prefix": "c72cf593f8194c671efcade33f1678294380120d45a337511d612a3acb643f35"
+      },
+      {
+        "_path": "Library/include/webp/mux_types.h",
+        "path_type": "hardlink",
+        "sha256": "ca789c9fe2edc52f759cb3888e9171ee44b5c12f2db21458f96176d578bc897e",
+        "size_in_bytes": 3260,
+        "sha256_in_prefix": "ca789c9fe2edc52f759cb3888e9171ee44b5c12f2db21458f96176d578bc897e"
+      },
+      {
+        "_path": "Library/include/webp/sharpyuv/sharpyuv.h",
+        "path_type": "hardlink",
+        "sha256": "4fcb150246232b0e8e605752deb66ca861872f86dd692308d9f854e10ad964ee",
+        "size_in_bytes": 7669,
+        "sha256_in_prefix": "4fcb150246232b0e8e605752deb66ca861872f86dd692308d9f854e10ad964ee"
+      },
+      {
+        "_path": "Library/include/webp/sharpyuv/sharpyuv_csp.h",
+        "path_type": "hardlink",
+        "sha256": "80c23c727edb1ce6a42b38f9458c3d75c572856c898f0cd913ba03468afb9d3a",
+        "size_in_bytes": 2152,
+        "sha256_in_prefix": "80c23c727edb1ce6a42b38f9458c3d75c572856c898f0cd913ba03468afb9d3a"
+      },
+      {
+        "_path": "Library/include/webp/types.h",
+        "path_type": "hardlink",
+        "sha256": "992d2ffe864adb6d80cc91b7a062074d167ed96772f28d104a650148eca31794",
+        "size_in_bytes": 3177,
+        "sha256_in_prefix": "992d2ffe864adb6d80cc91b7a062074d167ed96772f28d104a650148eca31794"
+      },
+      {
+        "_path": "Library/lib/libsharpyuv.lib",
+        "path_type": "hardlink",
+        "sha256": "41c52e2ff0369b5def985cecff4e5e5355f26d05351f7084a21933fdee740c8e",
+        "size_in_bytes": 4780,
+        "sha256_in_prefix": "41c52e2ff0369b5def985cecff4e5e5355f26d05351f7084a21933fdee740c8e"
+      },
+      {
+        "_path": "Library/lib/libwebp.lib",
+        "path_type": "hardlink",
+        "sha256": "1911862e6ae21bcfae843af14764962942f3ef9ab1caa9ee2afdef37d7d7450d",
+        "size_in_bytes": 86298,
+        "sha256_in_prefix": "1911862e6ae21bcfae843af14764962942f3ef9ab1caa9ee2afdef37d7d7450d"
+      },
+      {
+        "_path": "Library/lib/libwebpdecoder.lib",
+        "path_type": "hardlink",
+        "sha256": "e4d2b8af91c6f2e1c16a4737ed0904a89903f75092c8450f120af5ae1d440ff2",
+        "size_in_bytes": 49260,
+        "sha256_in_prefix": "e4d2b8af91c6f2e1c16a4737ed0904a89903f75092c8450f120af5ae1d440ff2"
+      },
+      {
+        "_path": "Library/lib/libwebpdemux.lib",
+        "path_type": "hardlink",
+        "sha256": "aeee0b3bfe351b4213abce6e99cb80616500c888a4ba0551123dc6afc6725af1",
+        "size_in_bytes": 6384,
+        "sha256_in_prefix": "aeee0b3bfe351b4213abce6e99cb80616500c888a4ba0551123dc6afc6725af1"
+      },
+      {
+        "_path": "Library/lib/libwebpmux.lib",
+        "path_type": "hardlink",
+        "sha256": "bc9e91896dbb908e4ed408aac731f447d31655f2de11f080cdce8f391b3aca6a",
+        "size_in_bytes": 14586,
+        "sha256_in_prefix": "bc9e91896dbb908e4ed408aac731f447d31655f2de11f080cdce8f391b3aca6a"
+      },
+      {
+        "_path": "Library/lib/pkgconfig/libsharpyuv.pc",
+        "prefix_placeholder": "D:/bld/libwebp-base_1785954538128/_h_env",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "sha256": "4ba50c7b7b920cefd8699613b5b5aca9697d6fda137320de9204b44b47ebbe09",
+        "size_in_bytes": 309,
+        "sha256_in_prefix": "0a273db6ae1726436e05c278ef7acf3fa63443ff0df64db5b95fa47fb580f093"
+      },
+      {
+        "_path": "Library/lib/pkgconfig/libwebp.pc",
+        "prefix_placeholder": "D:/bld/libwebp-base_1785954538128/_h_env",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "sha256": "7760f800e6ab1c72e391ca787d994785f8512c8b616fe21557bf3f616814b09e",
+        "size_in_bytes": 324,
+        "sha256_in_prefix": "846f8622bf24fccc8496aea338cd56e56f4d2d6d545ee65b57b615bbb1a1880a"
+      },
+      {
+        "_path": "Library/lib/pkgconfig/libwebpdecoder.pc",
+        "prefix_placeholder": "D:/bld/libwebp-base_1785954538128/_h_env",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "sha256": "caabe12f12c57688aa5d98aedf6d4cc4d13668f84a228b943afdecf2cc63a7f3",
+        "size_in_bytes": 321,
+        "sha256_in_prefix": "2c21a49225c91c8483fa1c8b8f61526fad5d3874f929c96e8e4287e59d614ab1"
+      },
+      {
+        "_path": "Library/lib/pkgconfig/libwebpdemux.pc",
+        "prefix_placeholder": "D:/bld/libwebp-base_1785954538128/_h_env",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "sha256": "45c8639a2e4d93a791bcaec409a9641c76bde33d792e2cd9c600687f6a4152b7",
+        "size_in_bytes": 339,
+        "sha256_in_prefix": "ad4effce1fb2640cec27860d3da62e4be1e28483101c53e14fc232a25ac928f6"
+      },
+      {
+        "_path": "Library/lib/pkgconfig/libwebpmux.pc",
+        "prefix_placeholder": "D:/bld/libwebp-base_1785954538128/_h_env",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "sha256": "ac6078802816f9495dee8598bd9e6b75c6cd61a1e03160a5b8f14499215fb3ad",
+        "size_in_bytes": 356,
+        "sha256_in_prefix": "c2f481b16f09c9f4a8b10b07a00b295018b69ac329f7ba5bef8a24fa9152f4a5"
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\libwebp-base-1.6.0-h4d5522a_1",
+    "type": 1
+  }
+}

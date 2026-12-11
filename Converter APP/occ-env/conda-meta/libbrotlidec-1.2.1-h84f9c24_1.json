@@ -1,0 +1,65 @@
+{
+  "name": "libbrotlidec",
+  "version": "1.2.1",
+  "build": "h84f9c24_1",
+  "build_number": 1,
+  "channel": "https://conda.anaconda.org/conda-forge/win-64",
+  "subdir": "win-64",
+  "fn": "libbrotlidec-1.2.1-h84f9c24_1.conda",
+  "md5": "eeaffe52bd2d143eed7e8766886bb13e",
+  "url": "https://conda.anaconda.org/conda-forge/win-64/libbrotlidec-1.2.1-h84f9c24_1.conda",
+  "sha256": "55a5c6ed5b70f92abee4761462b79179ddfd8aed79594bcc7dfd1e7eb6db6be3",
+  "depends": [
+    "libbrotlicommon 1.2.1 hf02afa3_1",
+    "ucrt >=10.0.20348.0",
+    "vc >=14.3,<15",
+    "vc14_runtime >=14.44.35208"
+  ],
+  "constrains": [],
+  "track_features": "",
+  "features": "",
+  "license": "MIT",
+  "license_family": "MIT",
+  "timestamp": 1794870643289,
+  "size": 34689,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\libbrotlidec-1.2.1-h84f9c24_1.conda",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\libbrotlidec-1.2.1-h84f9c24_1",
+  "files": [
+    "Library/bin/brotlidec.dll",
+    "Library/lib/brotlidec.lib",
+    "Library/lib/pkgconfig/libbrotlidec.pc"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "Library/bin/brotlidec.dll",
+        "path_type": "hardlink",
+        "sha256": "b8fa1af887c639f16941fba1be6ff2a8c25a439f76e94cf913ae12a8bec9be29",
+        "size_in_bytes": 52224,
+        "sha256_in_prefix": "b8fa1af887c639f16941fba1be6ff2a8c25a439f76e94cf913ae12a8bec9be29"
+      },
+      {
+        "_path": "Library/lib/brotlidec.lib",
+        "path_type": "hardlink",
+        "sha256": "3f5a1399231beed52e7fb5ac610eb1d8141d0af6223b0d0db7d4cd90f6c6cfa3",
+        "size_in_bytes": 5110,
+        "sha256_in_prefix": "3f5a1399231beed52e7fb5ac610eb1d8141d0af6223b0d0db7d4cd90f6c6cfa3"
+      },
+      {
+        "_path": "Library/lib/pkgconfig/libbrotlidec.pc",
+        "prefix_placeholder": "D:/bld/brotli-split_1794870460196/_h_env",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "sha256": "63bd63c285d0a2d7ce3264a56dcbc8297a0f5ea356fa22daa093932d7ab3159b",
+        "size_in_bytes": 385,
+        "sha256_in_prefix": "e777d6f197e21c89ab5517a05b0a258bcce6369f4be0ddca34eb9fd4b57cad14"
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\libbrotlidec-1.2.1-h84f9c24_1",
+    "type": 1
+  }
+}

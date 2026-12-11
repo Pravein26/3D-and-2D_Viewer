@@ -1,0 +1,144 @@
+{
+  "name": "blinker",
+  "version": "1.9.0",
+  "build": "pyhff2d567_0",
+  "build_number": 0,
+  "channel": "https://conda.anaconda.org/conda-forge/noarch",
+  "subdir": "noarch",
+  "fn": "blinker-1.9.0-pyhff2d567_0.conda",
+  "md5": "42834439227a4551b939beeeb8a4b085",
+  "url": "https://conda.anaconda.org/conda-forge/noarch/blinker-1.9.0-pyhff2d567_0.conda",
+  "sha256": "f7efd22b5c15b400ed84a996d777b6327e5c402e79e3c534a7e086236f1eb2dc",
+  "depends": [
+    "python >=3.9"
+  ],
+  "constrains": [],
+  "track_features": "",
+  "features": "",
+  "noarch": "python",
+  "license": "MIT",
+  "license_family": "MIT",
+  "package_type": "noarch_python",
+  "timestamp": 1731096548765,
+  "size": 13934,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\blinker-1.9.0-pyhff2d567_0.conda",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\blinker-1.9.0-pyhff2d567_0",
+  "files": [
+    "Lib/site-packages/blinker-1.9.0.dist-info/INSTALLER",
+    "Lib/site-packages/blinker-1.9.0.dist-info/LICENSE.txt",
+    "Lib/site-packages/blinker-1.9.0.dist-info/METADATA",
+    "Lib/site-packages/blinker-1.9.0.dist-info/RECORD",
+    "Lib/site-packages/blinker-1.9.0.dist-info/REQUESTED",
+    "Lib/site-packages/blinker-1.9.0.dist-info/WHEEL",
+    "Lib/site-packages/blinker-1.9.0.dist-info/direct_url.json",
+    "Lib/site-packages/blinker/__init__.py",
+    "Lib/site-packages/blinker/_utilities.py",
+    "Lib/site-packages/blinker/base.py",
+    "Lib/site-packages/blinker/py.typed",
+    "Lib/site-packages/blinker/__pycache__/__init__.cpython-311.pyc",
+    "Lib/site-packages/blinker/__pycache__/_utilities.cpython-311.pyc",
+    "Lib/site-packages/blinker/__pycache__/base.cpython-311.pyc"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "site-packages/blinker-1.9.0.dist-info/INSTALLER",
+        "path_type": "hardlink",
+        "sha256": "d0edee15f91b406f3f99726e44eb990be6e34fd0345b52b910c568e0eef6a2a8",
+        "size_in_bytes": 5,
+        "sha256_in_prefix": "d0edee15f91b406f3f99726e44eb990be6e34fd0345b52b910c568e0eef6a2a8"
+      },
+      {
+        "_path": "site-packages/blinker-1.9.0.dist-info/LICENSE.txt",
+        "path_type": "hardlink",
+        "sha256": "9eb73a1f38597a4aa17025d2ae1be3839624c795e985d4f0e9769ce29faca467",
+        "size_in_bytes": 1054,
+        "sha256_in_prefix": "9eb73a1f38597a4aa17025d2ae1be3839624c795e985d4f0e9769ce29faca467"
+      },
+      {
+        "_path": "site-packages/blinker-1.9.0.dist-info/METADATA",
+        "path_type": "hardlink",
+        "sha256": "b8846233cc238db1e40ad6c2c93bdcb54dfb200664d2411ee64c4095dd5dbf30",
+        "size_in_bytes": 1633,
+        "sha256_in_prefix": "b8846233cc238db1e40ad6c2c93bdcb54dfb200664d2411ee64c4095dd5dbf30"
+      },
+      {
+        "_path": "site-packages/blinker-1.9.0.dist-info/RECORD",
+        "path_type": "hardlink",
+        "sha256": "a616efe3e12043a3d5bd53be3b3db81ff74a1e25c1bb498064641ff883d31e84",
+        "size_in_bytes": 1013,
+        "sha256_in_prefix": "a616efe3e12043a3d5bd53be3b3db81ff74a1e25c1bb498064641ff883d31e84"
+      },
+      {
+        "_path": "site-packages/blinker-1.9.0.dist-info/REQUESTED",
+        "path_type": "hardlink",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_in_bytes": 0,
+        "sha256_in_prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "_path": "site-packages/blinker-1.9.0.dist-info/WHEEL",
+        "path_type": "hardlink",
+        "sha256": "0a950253178741b44de54191407611268acee407fe432fdf1cc72d710f034862",
+        "size_in_bytes": 82,
+        "sha256_in_prefix": "0a950253178741b44de54191407611268acee407fe432fdf1cc72d710f034862"
+      },
+      {
+        "_path": "site-packages/blinker-1.9.0.dist-info/direct_url.json",
+        "path_type": "hardlink",
+        "sha256": "e73d938170fd3f7566667b02f28d75d44ab0affe6c9adbf340e1074c4c463de1",
+        "size_in_bytes": 103,
+        "sha256_in_prefix": "e73d938170fd3f7566667b02f28d75d44ab0affe6c9adbf340e1074c4c463de1"
+      },
+      {
+        "_path": "site-packages/blinker/__init__.py",
+        "path_type": "hardlink",
+        "sha256": "23611d66aa72e0bca35f5ec79f5cb32465828de2da55a3f3b0c80790b7e3fdc4",
+        "size_in_bytes": 317,
+        "sha256_in_prefix": "23611d66aa72e0bca35f5ec79f5cb32465828de2da55a3f3b0c80790b7e3fdc4"
+      },
+      {
+        "_path": "site-packages/blinker/_utilities.py",
+        "path_type": "hardlink",
+        "sha256": "d09ede7975d3531d08bdff1ab1fa71d32715929d04a9faa78f5d7bc769985fd1",
+        "size_in_bytes": 1675,
+        "sha256_in_prefix": "d09ede7975d3531d08bdff1ab1fa71d32715929d04a9faa78f5d7bc769985fd1"
+      },
+      {
+        "_path": "site-packages/blinker/base.py",
+        "path_type": "hardlink",
+        "sha256": "4290eebd75dcc09178f65501707e418924f8e91cfdc121bb556fe9ecdff4dbb3",
+        "size_in_bytes": 19132,
+        "sha256_in_prefix": "4290eebd75dcc09178f65501707e418924f8e91cfdc121bb556fe9ecdff4dbb3"
+      },
+      {
+        "_path": "site-packages/blinker/py.typed",
+        "path_type": "hardlink",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_in_bytes": 0,
+        "sha256_in_prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "_path": "Lib/site-packages/blinker/__pycache__/__init__.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 567
+      },
+      {
+        "_path": "Lib/site-packages/blinker/__pycache__/_utilities.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 3052
+      },
+      {
+        "_path": "Lib/site-packages/blinker/__pycache__/base.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 23584
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\blinker-1.9.0-pyhff2d567_0",
+    "type": 1
+  }
+}

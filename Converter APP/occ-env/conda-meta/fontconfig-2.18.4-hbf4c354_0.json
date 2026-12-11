@@ -1,0 +1,752 @@
+{
+  "name": "fontconfig",
+  "version": "2.18.4",
+  "build": "hbf4c354_0",
+  "build_number": 0,
+  "channel": "https://conda.anaconda.org/conda-forge/win-64",
+  "subdir": "win-64",
+  "fn": "fontconfig-2.18.4-hbf4c354_0.conda",
+  "md5": "b05244b78033f055094188656c3a3678",
+  "url": "https://conda.anaconda.org/conda-forge/win-64/fontconfig-2.18.4-hbf4c354_0.conda",
+  "sha256": "6c74dfe9537e0b310979a0b7501b0518debb40dccee267ef696d66c3bac8b7eb",
+  "depends": [
+    "libexpat >=2.9.0,<3.0a0",
+    "libfreetype >=2.14.3",
+    "libfreetype6 >=2.14.3",
+    "libiconv >=1.18,<2.0a0",
+    "libintl >=0.22.5,<1.0a0",
+    "libzlib >=1.3.2,<2.0a0",
+    "ucrt >=10.0.20348.0",
+    "vc >=14.3,<15",
+    "vc14_runtime >=14.44.35208"
+  ],
+  "constrains": [],
+  "track_features": "",
+  "features": "",
+  "license": "MIT",
+  "license_family": "MIT",
+  "timestamp": 1795088086921,
+  "size": 219249,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\fontconfig-2.18.4-hbf4c354_0.conda",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\fontconfig-2.18.4-hbf4c354_0",
+  "files": [
+    "Library/bin/fc-cache.exe",
+    "Library/bin/fc-cat.exe",
+    "Library/bin/fc-conflist.exe",
+    "Library/bin/fc-genconf.exe",
+    "Library/bin/fc-list.exe",
+    "Library/bin/fc-match.exe",
+    "Library/bin/fc-pattern.exe",
+    "Library/bin/fc-query.exe",
+    "Library/bin/fc-scan.exe",
+    "Library/bin/fc-validate.exe",
+    "Library/bin/fontconfig-1.dll",
+    "Library/etc/fonts/conf.d/10-hinting-slight.conf",
+    "Library/etc/fonts/conf.d/10-scale-bitmap-fonts.conf",
+    "Library/etc/fonts/conf.d/10-sub-pixel-none.conf",
+    "Library/etc/fonts/conf.d/10-yes-antialias.conf",
+    "Library/etc/fonts/conf.d/11-lcdfilter-default.conf",
+    "Library/etc/fonts/conf.d/20-unhint-small-vera.conf",
+    "Library/etc/fonts/conf.d/30-metric-aliases.conf",
+    "Library/etc/fonts/conf.d/40-nonlatin.conf",
+    "Library/etc/fonts/conf.d/45-generic.conf",
+    "Library/etc/fonts/conf.d/45-latin.conf",
+    "Library/etc/fonts/conf.d/48-guessfamily.conf",
+    "Library/etc/fonts/conf.d/48-spacing.conf",
+    "Library/etc/fonts/conf.d/49-sansserif.conf",
+    "Library/etc/fonts/conf.d/50-user.conf",
+    "Library/etc/fonts/conf.d/51-local.conf",
+    "Library/etc/fonts/conf.d/60-generic.conf",
+    "Library/etc/fonts/conf.d/60-latin.conf",
+    "Library/etc/fonts/conf.d/65-fonts-persian.conf",
+    "Library/etc/fonts/conf.d/65-nonlatin.conf",
+    "Library/etc/fonts/conf.d/69-unifont.conf",
+    "Library/etc/fonts/conf.d/70-no-bitmaps-except-emoji.conf",
+    "Library/etc/fonts/conf.d/80-delicious.conf",
+    "Library/etc/fonts/conf.d/90-synthetic.conf",
+    "Library/etc/fonts/conf.d/README",
+    "Library/etc/fonts/fonts.conf",
+    "Library/include/fontconfig/fcfreetype.h",
+    "Library/include/fontconfig/fcprivate.h",
+    "Library/include/fontconfig/fontconfig.h",
+    "Library/lib/fontconfig.lib",
+    "Library/lib/pkgconfig/fontconfig.pc",
+    "Library/share/fontconfig/conf.avail/05-reset-dirs-sample.conf",
+    "Library/share/fontconfig/conf.avail/09-autohint-if-no-hinting.conf",
+    "Library/share/fontconfig/conf.avail/10-autohint.conf",
+    "Library/share/fontconfig/conf.avail/10-hinting-full.conf",
+    "Library/share/fontconfig/conf.avail/10-hinting-medium.conf",
+    "Library/share/fontconfig/conf.avail/10-hinting-none.conf",
+    "Library/share/fontconfig/conf.avail/10-hinting-slight.conf",
+    "Library/share/fontconfig/conf.avail/10-no-antialias.conf",
+    "Library/share/fontconfig/conf.avail/10-scale-bitmap-fonts.conf",
+    "Library/share/fontconfig/conf.avail/10-sub-pixel-bgr.conf",
+    "Library/share/fontconfig/conf.avail/10-sub-pixel-none.conf",
+    "Library/share/fontconfig/conf.avail/10-sub-pixel-rgb.conf",
+    "Library/share/fontconfig/conf.avail/10-sub-pixel-vbgr.conf",
+    "Library/share/fontconfig/conf.avail/10-sub-pixel-vrgb.conf",
+    "Library/share/fontconfig/conf.avail/10-unhinted.conf",
+    "Library/share/fontconfig/conf.avail/10-yes-antialias.conf",
+    "Library/share/fontconfig/conf.avail/11-lcdfilter-default.conf",
+    "Library/share/fontconfig/conf.avail/11-lcdfilter-legacy.conf",
+    "Library/share/fontconfig/conf.avail/11-lcdfilter-light.conf",
+    "Library/share/fontconfig/conf.avail/11-lcdfilter-none.conf",
+    "Library/share/fontconfig/conf.avail/20-unhint-small-vera.conf",
+    "Library/share/fontconfig/conf.avail/25-unhint-nonlatin.conf",
+    "Library/share/fontconfig/conf.avail/30-metric-aliases.conf",
+    "Library/share/fontconfig/conf.avail/35-lang-normalize.conf",
+    "Library/share/fontconfig/conf.avail/40-nonlatin.conf",
+    "Library/share/fontconfig/conf.avail/45-generic.conf",
+    "Library/share/fontconfig/conf.avail/45-latin.conf",
+    "Library/share/fontconfig/conf.avail/48-guessfamily.conf",
+    "Library/share/fontconfig/conf.avail/48-spacing.conf",
+    "Library/share/fontconfig/conf.avail/49-sansserif.conf",
+    "Library/share/fontconfig/conf.avail/50-user.conf",
+    "Library/share/fontconfig/conf.avail/51-local.conf",
+    "Library/share/fontconfig/conf.avail/60-generic.conf",
+    "Library/share/fontconfig/conf.avail/60-latin.conf",
+    "Library/share/fontconfig/conf.avail/65-fonts-persian.conf",
+    "Library/share/fontconfig/conf.avail/65-khmer.conf",
+    "Library/share/fontconfig/conf.avail/65-nonlatin.conf",
+    "Library/share/fontconfig/conf.avail/69-unifont.conf",
+    "Library/share/fontconfig/conf.avail/70-no-bitmaps-and-emoji.conf",
+    "Library/share/fontconfig/conf.avail/70-no-bitmaps-except-emoji.conf",
+    "Library/share/fontconfig/conf.avail/70-no-bitmaps.conf",
+    "Library/share/fontconfig/conf.avail/70-yes-bitmaps.conf",
+    "Library/share/fontconfig/conf.avail/80-delicious.conf",
+    "Library/share/fontconfig/conf.avail/90-synthetic.conf",
+    "Library/share/gettext/its/fontconfig.its",
+    "Library/share/gettext/its/fontconfig.loc",
+    "Library/share/xml/fontconfig/fonts.dtd"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "Library/bin/fc-cache.exe",
+        "path_type": "hardlink",
+        "sha256": "bff6a9bbd6f82fbde67d91962f5f51a96317605e32dfec78dc3b5c058e4e40f8",
+        "size_in_bytes": 14848,
+        "sha256_in_prefix": "bff6a9bbd6f82fbde67d91962f5f51a96317605e32dfec78dc3b5c058e4e40f8"
+      },
+      {
+        "_path": "Library/bin/fc-cat.exe",
+        "path_type": "hardlink",
+        "sha256": "d37bf9935bfbcb1e53b0374a73734c732dc7846e1339670607a99d41fe40535e",
+        "size_in_bytes": 13824,
+        "sha256_in_prefix": "d37bf9935bfbcb1e53b0374a73734c732dc7846e1339670607a99d41fe40535e"
+      },
+      {
+        "_path": "Library/bin/fc-conflist.exe",
+        "path_type": "hardlink",
+        "sha256": "9ec70b20ec24300c80aab89bf2eb9f6b8860d35def12648e1d0ff9325b11326e",
+        "size_in_bytes": 10240,
+        "sha256_in_prefix": "9ec70b20ec24300c80aab89bf2eb9f6b8860d35def12648e1d0ff9325b11326e"
+      },
+      {
+        "_path": "Library/bin/fc-genconf.exe",
+        "path_type": "hardlink",
+        "sha256": "0da2317f94e05f3a88e953b1f6891f792d25fdad9ac775d60d1e12c5074d7b7c",
+        "size_in_bytes": 11776,
+        "sha256_in_prefix": "0da2317f94e05f3a88e953b1f6891f792d25fdad9ac775d60d1e12c5074d7b7c"
+      },
+      {
+        "_path": "Library/bin/fc-list.exe",
+        "path_type": "hardlink",
+        "sha256": "7728cf28aeec71b38194922dd486768baebdc360c74280d3ae3b92fa20affe40",
+        "size_in_bytes": 11264,
+        "sha256_in_prefix": "7728cf28aeec71b38194922dd486768baebdc360c74280d3ae3b92fa20affe40"
+      },
+      {
+        "_path": "Library/bin/fc-match.exe",
+        "path_type": "hardlink",
+        "sha256": "fb7248af78b647b2f52b8bbe0b67d02230fb558b05282c4a50d15c81b518ca6f",
+        "size_in_bytes": 11264,
+        "sha256_in_prefix": "fb7248af78b647b2f52b8bbe0b67d02230fb558b05282c4a50d15c81b518ca6f"
+      },
+      {
+        "_path": "Library/bin/fc-pattern.exe",
+        "path_type": "hardlink",
+        "sha256": "c6c35f53df95462a528674aef2698f9a5c94d59da4fa477ac02a9abeb8d40d1a",
+        "size_in_bytes": 10752,
+        "sha256_in_prefix": "c6c35f53df95462a528674aef2698f9a5c94d59da4fa477ac02a9abeb8d40d1a"
+      },
+      {
+        "_path": "Library/bin/fc-query.exe",
+        "path_type": "hardlink",
+        "sha256": "f8792a5564c51d71c23a2319e8d7d5b6d8f4b87dadd6e504e09917f1c3fa2d21",
+        "size_in_bytes": 11264,
+        "sha256_in_prefix": "f8792a5564c51d71c23a2319e8d7d5b6d8f4b87dadd6e504e09917f1c3fa2d21"
+      },
+      {
+        "_path": "Library/bin/fc-scan.exe",
+        "path_type": "hardlink",
+        "sha256": "7cd9c1311dc770f7b5012ac1f3a8cd238215e405c5447707fa62908f04fc9f0d",
+        "size_in_bytes": 11776,
+        "sha256_in_prefix": "7cd9c1311dc770f7b5012ac1f3a8cd238215e405c5447707fa62908f04fc9f0d"
+      },
+      {
+        "_path": "Library/bin/fc-validate.exe",
+        "path_type": "hardlink",
+        "sha256": "2614af9d2308bbc567f8dbe94e55065ce733b31d31a92832bf0b55c1af026ae6",
+        "size_in_bytes": 13824,
+        "sha256_in_prefix": "2614af9d2308bbc567f8dbe94e55065ce733b31d31a92832bf0b55c1af026ae6"
+      },
+      {
+        "_path": "Library/bin/fontconfig-1.dll",
+        "path_type": "hardlink",
+        "sha256": "b26a96f1eac3f0a6e29de76e5bef4a01463e390279f33efa65d9207551bae8c4",
+        "size_in_bytes": 452096,
+        "sha256_in_prefix": "b26a96f1eac3f0a6e29de76e5bef4a01463e390279f33efa65d9207551bae8c4"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/10-hinting-slight.conf",
+        "path_type": "hardlink",
+        "sha256": "d138eca2bac3f78d45ff7cfb649ad792caa4a6e61f73cea7cf0ea54b091f1ef4",
+        "size_in_bytes": 620,
+        "sha256_in_prefix": "d138eca2bac3f78d45ff7cfb649ad792caa4a6e61f73cea7cf0ea54b091f1ef4"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/10-scale-bitmap-fonts.conf",
+        "path_type": "hardlink",
+        "sha256": "df8e99abb6f82384c61978906a45a95794940545da95790d87f01d9391e0894b",
+        "size_in_bytes": 2068,
+        "sha256_in_prefix": "df8e99abb6f82384c61978906a45a95794940545da95790d87f01d9391e0894b"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/10-sub-pixel-none.conf",
+        "path_type": "hardlink",
+        "sha256": "0f00b5cf0ce07062ec65b9b340aa888f6c5fbc215aafebd26781be2d5a13ff6a",
+        "size_in_bytes": 647,
+        "sha256_in_prefix": "0f00b5cf0ce07062ec65b9b340aa888f6c5fbc215aafebd26781be2d5a13ff6a"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/10-yes-antialias.conf",
+        "path_type": "hardlink",
+        "sha256": "e6d82a642d1b37f7d24dc37f938b999f00ff7aa4303b2602d04164d53f221005",
+        "size_in_bytes": 258,
+        "sha256_in_prefix": "e6d82a642d1b37f7d24dc37f938b999f00ff7aa4303b2602d04164d53f221005"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/11-lcdfilter-default.conf",
+        "path_type": "hardlink",
+        "sha256": "76aec9d8dac48faabe1bbde9e887cfb09fa45f30be5f8826e945a394a0097e48",
+        "size_in_bytes": 695,
+        "sha256_in_prefix": "76aec9d8dac48faabe1bbde9e887cfb09fa45f30be5f8826e945a394a0097e48"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/20-unhint-small-vera.conf",
+        "path_type": "hardlink",
+        "sha256": "278732c68c16177f2aa3c7e4ea318b9f720aee13a433c32eb15ba626806c609d",
+        "size_in_bytes": 1377,
+        "sha256_in_prefix": "278732c68c16177f2aa3c7e4ea318b9f720aee13a433c32eb15ba626806c609d"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/30-metric-aliases.conf",
+        "path_type": "hardlink",
+        "sha256": "3baf25c82e1a14c606d45c212296852be06ae9795d60e84aab573226151450a2",
+        "size_in_bytes": 13610,
+        "sha256_in_prefix": "3baf25c82e1a14c606d45c212296852be06ae9795d60e84aab573226151450a2"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/40-nonlatin.conf",
+        "path_type": "hardlink",
+        "sha256": "f5f15e22979e2c98b8446706a24b44a904ef46e369052f9d3e738cd6e864a4d7",
+        "size_in_bytes": 7703,
+        "sha256_in_prefix": "f5f15e22979e2c98b8446706a24b44a904ef46e369052f9d3e738cd6e864a4d7"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/45-generic.conf",
+        "path_type": "hardlink",
+        "sha256": "63fc016a6ef6ad5a6df2caab714822c0cee9a5317c38237e9fbf6cd42f52f514",
+        "size_in_bytes": 3714,
+        "sha256_in_prefix": "63fc016a6ef6ad5a6df2caab714822c0cee9a5317c38237e9fbf6cd42f52f514"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/45-latin.conf",
+        "path_type": "hardlink",
+        "sha256": "b46e539c25dfd5531c8fcf4f22c3d156b09272ffbc6f8a83a8eeb7431c09aee5",
+        "size_in_bytes": 7258,
+        "sha256_in_prefix": "b46e539c25dfd5531c8fcf4f22c3d156b09272ffbc6f8a83a8eeb7431c09aee5"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/48-guessfamily.conf",
+        "path_type": "hardlink",
+        "sha256": "f6048ea7d8ed97cc4efef847b98c71ea9d20f16835feb43860b221d40770508e",
+        "size_in_bytes": 5908,
+        "sha256_in_prefix": "f6048ea7d8ed97cc4efef847b98c71ea9d20f16835feb43860b221d40770508e"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/48-spacing.conf",
+        "path_type": "hardlink",
+        "sha256": "4395913fda6088c968f3145f5d41374cfe7b020e99445f56d81de91a1b361135",
+        "size_in_bytes": 446,
+        "sha256_in_prefix": "4395913fda6088c968f3145f5d41374cfe7b020e99445f56d81de91a1b361135"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/49-sansserif.conf",
+        "path_type": "hardlink",
+        "sha256": "35b1d7dac8bb9f61a19f5a9f5e16fc6ddff1d0844ac04503a85a54b232a35c67",
+        "size_in_bytes": 1701,
+        "sha256_in_prefix": "35b1d7dac8bb9f61a19f5a9f5e16fc6ddff1d0844ac04503a85a54b232a35c67"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/50-user.conf",
+        "path_type": "hardlink",
+        "sha256": "bc6e31684e4f5e0176200e558a250ff63e9ab0773300f47071223edc320c4c5e",
+        "size_in_bytes": 542,
+        "sha256_in_prefix": "bc6e31684e4f5e0176200e558a250ff63e9ab0773300f47071223edc320c4c5e"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/51-local.conf",
+        "path_type": "hardlink",
+        "sha256": "dca9d917e1f66f73bfa495943b4d1eaab2d93810a51bc8e600cf4d4e9df03e67",
+        "size_in_bytes": 263,
+        "sha256_in_prefix": "dca9d917e1f66f73bfa495943b4d1eaab2d93810a51bc8e600cf4d4e9df03e67"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/60-generic.conf",
+        "path_type": "hardlink",
+        "sha256": "540302fe1576a6de20a3194b64e8090a816ba70cfdb66d61ddbe770aff6e4c23",
+        "size_in_bytes": 1981,
+        "sha256_in_prefix": "540302fe1576a6de20a3194b64e8090a816ba70cfdb66d61ddbe770aff6e4c23"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/60-latin.conf",
+        "path_type": "hardlink",
+        "sha256": "a4b23d19e5348750ec0c2883b0cbb3f31367b22debe63c4113af389a719484a5",
+        "size_in_bytes": 2216,
+        "sha256_in_prefix": "a4b23d19e5348750ec0c2883b0cbb3f31367b22debe63c4113af389a719484a5"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/65-fonts-persian.conf",
+        "path_type": "hardlink",
+        "sha256": "c675fab143a3638346874798be45f51f6878ebec591b4362d83cfffb828ec4ca",
+        "size_in_bytes": 10132,
+        "sha256_in_prefix": "c675fab143a3638346874798be45f51f6878ebec591b4362d83cfffb828ec4ca"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/65-nonlatin.conf",
+        "path_type": "hardlink",
+        "sha256": "2a0232e5423f38023efb29b67a95bae982da3c474ec5ec7bbf5b418f42357a50",
+        "size_in_bytes": 9815,
+        "sha256_in_prefix": "2a0232e5423f38023efb29b67a95bae982da3c474ec5ec7bbf5b418f42357a50"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/69-unifont.conf",
+        "path_type": "hardlink",
+        "sha256": "fa97c0cf5f79d70e2dc3dc48155d4c9220cd7c6a8bc95b89c4ebcc517f97479e",
+        "size_in_bytes": 687,
+        "sha256_in_prefix": "fa97c0cf5f79d70e2dc3dc48155d4c9220cd7c6a8bc95b89c4ebcc517f97479e"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/70-no-bitmaps-except-emoji.conf",
+        "path_type": "hardlink",
+        "sha256": "bb5df65896bf3011b2f2935b63ab12db1ecf078674ff73a533123445f122a92b",
+        "size_in_bytes": 429,
+        "sha256_in_prefix": "bb5df65896bf3011b2f2935b63ab12db1ecf078674ff73a533123445f122a92b"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/80-delicious.conf",
+        "path_type": "hardlink",
+        "sha256": "34f27b7fe9cd83b2b6d46f16ef9c477412f2d7ef63634f86b9b38b79bc4f81ad",
+        "size_in_bytes": 437,
+        "sha256_in_prefix": "34f27b7fe9cd83b2b6d46f16ef9c477412f2d7ef63634f86b9b38b79bc4f81ad"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/90-synthetic.conf",
+        "path_type": "hardlink",
+        "sha256": "cdd0aac7840c664a7127b64db66bdfe8dc22be3774d10bc22f4a41c98de5d85e",
+        "size_in_bytes": 1757,
+        "sha256_in_prefix": "cdd0aac7840c664a7127b64db66bdfe8dc22be3774d10bc22f4a41c98de5d85e"
+      },
+      {
+        "_path": "Library/etc/fonts/conf.d/README",
+        "prefix_placeholder": "D:/bld/fontconfig_1795087940262/_h_env",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "sha256": "c13cf1f8a55dc93a3d2f775c1e58b7fbc9d495d59e802d577ce709899f89cfde",
+        "size_in_bytes": 1021,
+        "sha256_in_prefix": "f1e204b0f2cbf2f8e62c63eee9b0a1528f74c30fadd68aa57d49f41b8b1ef41f"
+      },
+      {
+        "_path": "Library/etc/fonts/fonts.conf",
+        "path_type": "hardlink",
+        "sha256": "f141c1b89b172d22f213531646c21e288f0ebf3ec46484698896e1b33c626756",
+        "size_in_bytes": 2703,
+        "sha256_in_prefix": "f141c1b89b172d22f213531646c21e288f0ebf3ec46484698896e1b33c626756"
+      },
+      {
+        "_path": "Library/include/fontconfig/fcfreetype.h",
+        "path_type": "hardlink",
+        "sha256": "231f0f340f621e2917e5f7c2469a6b04f9062fe7ed44118c44d1b565d1f546ed",
+        "size_in_bytes": 2384,
+        "sha256_in_prefix": "231f0f340f621e2917e5f7c2469a6b04f9062fe7ed44118c44d1b565d1f546ed"
+      },
+      {
+        "_path": "Library/include/fontconfig/fcprivate.h",
+        "path_type": "hardlink",
+        "sha256": "e3cf68857978ab36c8fdbdd54a5e5f4ed371eeaa1e083e0d5cf4a79fd1268b9d",
+        "size_in_bytes": 6227,
+        "sha256_in_prefix": "e3cf68857978ab36c8fdbdd54a5e5f4ed371eeaa1e083e0d5cf4a79fd1268b9d"
+      },
+      {
+        "_path": "Library/include/fontconfig/fontconfig.h",
+        "path_type": "hardlink",
+        "sha256": "984da68f057cdbe88a0b7975769a0833860683b38f6bc4bb1cd646e53213516a",
+        "size_in_bytes": 33626,
+        "sha256_in_prefix": "984da68f057cdbe88a0b7975769a0833860683b38f6bc4bb1cd646e53213516a"
+      },
+      {
+        "_path": "Library/lib/fontconfig.lib",
+        "path_type": "hardlink",
+        "sha256": "89eb0f83c9a91ba2dd61b5e3e9e93bbb204cdea3ab2c104c48a9353f4144fbcf",
+        "size_in_bytes": 54076,
+        "sha256_in_prefix": "89eb0f83c9a91ba2dd61b5e3e9e93bbb204cdea3ab2c104c48a9353f4144fbcf"
+      },
+      {
+        "_path": "Library/lib/pkgconfig/fontconfig.pc",
+        "prefix_placeholder": "D:/bld/fontconfig_1795087940262/_h_env",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "sha256": "33aa1c261a205c727239842538e7244173b214803f2969180f9e4f2006b22d43",
+        "size_in_bytes": 683,
+        "sha256_in_prefix": "266b31921b4b80734cb4e7eef704525d878f2f6cace088e06398cc254583740f"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/05-reset-dirs-sample.conf",
+        "path_type": "hardlink",
+        "sha256": "7dae5045441ce7ab4ce9ee0ccbee84e2ae90daee9cfd2ac64cd887ee85c528df",
+        "size_in_bytes": 213,
+        "sha256_in_prefix": "7dae5045441ce7ab4ce9ee0ccbee84e2ae90daee9cfd2ac64cd887ee85c528df"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/09-autohint-if-no-hinting.conf",
+        "path_type": "hardlink",
+        "sha256": "f04d1737c2a85925a6294f4b966597d03a30c9e4c551c7a8c270eaad514b2689",
+        "size_in_bytes": 717,
+        "sha256_in_prefix": "f04d1737c2a85925a6294f4b966597d03a30c9e4c551c7a8c270eaad514b2689"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/10-autohint.conf",
+        "path_type": "hardlink",
+        "sha256": "9ae4308a18941969ea42f5881c202be052fe12da3fb1fb4fc4b940642ec74db0",
+        "size_in_bytes": 630,
+        "sha256_in_prefix": "9ae4308a18941969ea42f5881c202be052fe12da3fb1fb4fc4b940642ec74db0"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/10-hinting-full.conf",
+        "path_type": "hardlink",
+        "sha256": "aa01699d6a43a1be2996233e67daf1570b9000bd1a59763463d3a12b852cdc3a",
+        "size_in_bytes": 616,
+        "sha256_in_prefix": "aa01699d6a43a1be2996233e67daf1570b9000bd1a59763463d3a12b852cdc3a"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/10-hinting-medium.conf",
+        "path_type": "hardlink",
+        "sha256": "f0eaec3db6879f3460bd0e1ef3e09dd965168ca460a79d098eb0648c6740095d",
+        "size_in_bytes": 620,
+        "sha256_in_prefix": "f0eaec3db6879f3460bd0e1ef3e09dd965168ca460a79d098eb0648c6740095d"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/10-hinting-none.conf",
+        "path_type": "hardlink",
+        "sha256": "5970fa53c69874ee51349300ef3412592e46e7f133c06074befcf6ab2a3ef6e2",
+        "size_in_bytes": 616,
+        "sha256_in_prefix": "5970fa53c69874ee51349300ef3412592e46e7f133c06074befcf6ab2a3ef6e2"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/10-hinting-slight.conf",
+        "path_type": "hardlink",
+        "sha256": "d138eca2bac3f78d45ff7cfb649ad792caa4a6e61f73cea7cf0ea54b091f1ef4",
+        "size_in_bytes": 620,
+        "sha256_in_prefix": "d138eca2bac3f78d45ff7cfb649ad792caa4a6e61f73cea7cf0ea54b091f1ef4"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/10-no-antialias.conf",
+        "path_type": "hardlink",
+        "sha256": "75412c70f3a78ad090c79a9dc63cce6aae41b2cfc2f67f4a1a1b533526216d2e",
+        "size_in_bytes": 260,
+        "sha256_in_prefix": "75412c70f3a78ad090c79a9dc63cce6aae41b2cfc2f67f4a1a1b533526216d2e"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/10-scale-bitmap-fonts.conf",
+        "path_type": "hardlink",
+        "sha256": "df8e99abb6f82384c61978906a45a95794940545da95790d87f01d9391e0894b",
+        "size_in_bytes": 2068,
+        "sha256_in_prefix": "df8e99abb6f82384c61978906a45a95794940545da95790d87f01d9391e0894b"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/10-sub-pixel-bgr.conf",
+        "path_type": "hardlink",
+        "sha256": "719006f7887a958da8efe5ad010a2cde689313074607ae20f0be4cd9e8bfffad",
+        "size_in_bytes": 672,
+        "sha256_in_prefix": "719006f7887a958da8efe5ad010a2cde689313074607ae20f0be4cd9e8bfffad"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/10-sub-pixel-none.conf",
+        "path_type": "hardlink",
+        "sha256": "0f00b5cf0ce07062ec65b9b340aa888f6c5fbc215aafebd26781be2d5a13ff6a",
+        "size_in_bytes": 647,
+        "sha256_in_prefix": "0f00b5cf0ce07062ec65b9b340aa888f6c5fbc215aafebd26781be2d5a13ff6a"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/10-sub-pixel-rgb.conf",
+        "path_type": "hardlink",
+        "sha256": "e4cfc04f5fc5093d2ba20c40f8709c9dfc099997313d0f96bc8256597a15d057",
+        "size_in_bytes": 672,
+        "sha256_in_prefix": "e4cfc04f5fc5093d2ba20c40f8709c9dfc099997313d0f96bc8256597a15d057"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/10-sub-pixel-vbgr.conf",
+        "path_type": "hardlink",
+        "sha256": "15178eb45f3206433bace02053214d5750b9d74a4ece727f48c7fbc8f8c9adb3",
+        "size_in_bytes": 682,
+        "sha256_in_prefix": "15178eb45f3206433bace02053214d5750b9d74a4ece727f48c7fbc8f8c9adb3"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/10-sub-pixel-vrgb.conf",
+        "path_type": "hardlink",
+        "sha256": "049680ed134d34c560be493a47301bf6542050e7e89c27d3df25145b41f8133e",
+        "size_in_bytes": 682,
+        "sha256_in_prefix": "049680ed134d34c560be493a47301bf6542050e7e89c27d3df25145b41f8133e"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/10-unhinted.conf",
+        "path_type": "hardlink",
+        "sha256": "dca27a149268da3aeaa3416dc236fd1d76e2f997b1ba91e1292297e78c9281d4",
+        "size_in_bytes": 625,
+        "sha256_in_prefix": "dca27a149268da3aeaa3416dc236fd1d76e2f997b1ba91e1292297e78c9281d4"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/10-yes-antialias.conf",
+        "path_type": "hardlink",
+        "sha256": "e6d82a642d1b37f7d24dc37f938b999f00ff7aa4303b2602d04164d53f221005",
+        "size_in_bytes": 258,
+        "sha256_in_prefix": "e6d82a642d1b37f7d24dc37f938b999f00ff7aa4303b2602d04164d53f221005"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/11-lcdfilter-default.conf",
+        "path_type": "hardlink",
+        "sha256": "76aec9d8dac48faabe1bbde9e887cfb09fa45f30be5f8826e945a394a0097e48",
+        "size_in_bytes": 695,
+        "sha256_in_prefix": "76aec9d8dac48faabe1bbde9e887cfb09fa45f30be5f8826e945a394a0097e48"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/11-lcdfilter-legacy.conf",
+        "path_type": "hardlink",
+        "sha256": "0768fd57ae0a50d54f2f2e5efae98437ae8623573b652f246ac22e574d5f38b0",
+        "size_in_bytes": 692,
+        "sha256_in_prefix": "0768fd57ae0a50d54f2f2e5efae98437ae8623573b652f246ac22e574d5f38b0"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/11-lcdfilter-light.conf",
+        "path_type": "hardlink",
+        "sha256": "0708443f97406b100a5ccfa67ea8a1c1473ff60ff03848e536bc62e2b2ddcea3",
+        "size_in_bytes": 689,
+        "sha256_in_prefix": "0708443f97406b100a5ccfa67ea8a1c1473ff60ff03848e536bc62e2b2ddcea3"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/11-lcdfilter-none.conf",
+        "path_type": "hardlink",
+        "sha256": "8c2b7c2db7bf8e54fb4f449e726ad97d824195085f97a5c19d75914ad7b4b074",
+        "size_in_bytes": 686,
+        "sha256_in_prefix": "8c2b7c2db7bf8e54fb4f449e726ad97d824195085f97a5c19d75914ad7b4b074"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/20-unhint-small-vera.conf",
+        "path_type": "hardlink",
+        "sha256": "278732c68c16177f2aa3c7e4ea318b9f720aee13a433c32eb15ba626806c609d",
+        "size_in_bytes": 1377,
+        "sha256_in_prefix": "278732c68c16177f2aa3c7e4ea318b9f720aee13a433c32eb15ba626806c609d"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/25-unhint-nonlatin.conf",
+        "path_type": "hardlink",
+        "sha256": "8b8c05318fb3f4893a9522e7989dd9280d14233adbc21be867bd173add4a0d5c",
+        "size_in_bytes": 3329,
+        "sha256_in_prefix": "8b8c05318fb3f4893a9522e7989dd9280d14233adbc21be867bd173add4a0d5c"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/30-metric-aliases.conf",
+        "path_type": "hardlink",
+        "sha256": "3baf25c82e1a14c606d45c212296852be06ae9795d60e84aab573226151450a2",
+        "size_in_bytes": 13610,
+        "sha256_in_prefix": "3baf25c82e1a14c606d45c212296852be06ae9795d60e84aab573226151450a2"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/35-lang-normalize.conf",
+        "path_type": "hardlink",
+        "sha256": "a60a78d8062e14099fae11adad575baf3ef2e55204f06161ae434361e8d700d1",
+        "size_in_bytes": 61468,
+        "sha256_in_prefix": "a60a78d8062e14099fae11adad575baf3ef2e55204f06161ae434361e8d700d1"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/40-nonlatin.conf",
+        "path_type": "hardlink",
+        "sha256": "f5f15e22979e2c98b8446706a24b44a904ef46e369052f9d3e738cd6e864a4d7",
+        "size_in_bytes": 7703,
+        "sha256_in_prefix": "f5f15e22979e2c98b8446706a24b44a904ef46e369052f9d3e738cd6e864a4d7"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/45-generic.conf",
+        "path_type": "hardlink",
+        "sha256": "63fc016a6ef6ad5a6df2caab714822c0cee9a5317c38237e9fbf6cd42f52f514",
+        "size_in_bytes": 3714,
+        "sha256_in_prefix": "63fc016a6ef6ad5a6df2caab714822c0cee9a5317c38237e9fbf6cd42f52f514"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/45-latin.conf",
+        "path_type": "hardlink",
+        "sha256": "b46e539c25dfd5531c8fcf4f22c3d156b09272ffbc6f8a83a8eeb7431c09aee5",
+        "size_in_bytes": 7258,
+        "sha256_in_prefix": "b46e539c25dfd5531c8fcf4f22c3d156b09272ffbc6f8a83a8eeb7431c09aee5"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/48-guessfamily.conf",
+        "path_type": "hardlink",
+        "sha256": "f6048ea7d8ed97cc4efef847b98c71ea9d20f16835feb43860b221d40770508e",
+        "size_in_bytes": 5908,
+        "sha256_in_prefix": "f6048ea7d8ed97cc4efef847b98c71ea9d20f16835feb43860b221d40770508e"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/48-spacing.conf",
+        "path_type": "hardlink",
+        "sha256": "4395913fda6088c968f3145f5d41374cfe7b020e99445f56d81de91a1b361135",
+        "size_in_bytes": 446,
+        "sha256_in_prefix": "4395913fda6088c968f3145f5d41374cfe7b020e99445f56d81de91a1b361135"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/49-sansserif.conf",
+        "path_type": "hardlink",
+        "sha256": "35b1d7dac8bb9f61a19f5a9f5e16fc6ddff1d0844ac04503a85a54b232a35c67",
+        "size_in_bytes": 1701,
+        "sha256_in_prefix": "35b1d7dac8bb9f61a19f5a9f5e16fc6ddff1d0844ac04503a85a54b232a35c67"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/50-user.conf",
+        "path_type": "hardlink",
+        "sha256": "bc6e31684e4f5e0176200e558a250ff63e9ab0773300f47071223edc320c4c5e",
+        "size_in_bytes": 542,
+        "sha256_in_prefix": "bc6e31684e4f5e0176200e558a250ff63e9ab0773300f47071223edc320c4c5e"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/51-local.conf",
+        "path_type": "hardlink",
+        "sha256": "dca9d917e1f66f73bfa495943b4d1eaab2d93810a51bc8e600cf4d4e9df03e67",
+        "size_in_bytes": 263,
+        "sha256_in_prefix": "dca9d917e1f66f73bfa495943b4d1eaab2d93810a51bc8e600cf4d4e9df03e67"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/60-generic.conf",
+        "path_type": "hardlink",
+        "sha256": "540302fe1576a6de20a3194b64e8090a816ba70cfdb66d61ddbe770aff6e4c23",
+        "size_in_bytes": 1981,
+        "sha256_in_prefix": "540302fe1576a6de20a3194b64e8090a816ba70cfdb66d61ddbe770aff6e4c23"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/60-latin.conf",
+        "path_type": "hardlink",
+        "sha256": "a4b23d19e5348750ec0c2883b0cbb3f31367b22debe63c4113af389a719484a5",
+        "size_in_bytes": 2216,
+        "sha256_in_prefix": "a4b23d19e5348750ec0c2883b0cbb3f31367b22debe63c4113af389a719484a5"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/65-fonts-persian.conf",
+        "path_type": "hardlink",
+        "sha256": "c675fab143a3638346874798be45f51f6878ebec591b4362d83cfffb828ec4ca",
+        "size_in_bytes": 10132,
+        "sha256_in_prefix": "c675fab143a3638346874798be45f51f6878ebec591b4362d83cfffb828ec4ca"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/65-khmer.conf",
+        "path_type": "hardlink",
+        "sha256": "a3db9db91befc851ad20a1f913c26d90dda45ab2f8470de50523e3ca3770bb1d",
+        "size_in_bytes": 302,
+        "sha256_in_prefix": "a3db9db91befc851ad20a1f913c26d90dda45ab2f8470de50523e3ca3770bb1d"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/65-nonlatin.conf",
+        "path_type": "hardlink",
+        "sha256": "2a0232e5423f38023efb29b67a95bae982da3c474ec5ec7bbf5b418f42357a50",
+        "size_in_bytes": 9815,
+        "sha256_in_prefix": "2a0232e5423f38023efb29b67a95bae982da3c474ec5ec7bbf5b418f42357a50"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/69-unifont.conf",
+        "path_type": "hardlink",
+        "sha256": "fa97c0cf5f79d70e2dc3dc48155d4c9220cd7c6a8bc95b89c4ebcc517f97479e",
+        "size_in_bytes": 687,
+        "sha256_in_prefix": "fa97c0cf5f79d70e2dc3dc48155d4c9220cd7c6a8bc95b89c4ebcc517f97479e"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/70-no-bitmaps-and-emoji.conf",
+        "path_type": "hardlink",
+        "sha256": "313260028904353a026faa457bacea58df88ceff7dc97b269e526130dc797a7e",
+        "size_in_bytes": 373,
+        "sha256_in_prefix": "313260028904353a026faa457bacea58df88ceff7dc97b269e526130dc797a7e"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/70-no-bitmaps-except-emoji.conf",
+        "path_type": "hardlink",
+        "sha256": "bb5df65896bf3011b2f2935b63ab12db1ecf078674ff73a533123445f122a92b",
+        "size_in_bytes": 429,
+        "sha256_in_prefix": "bb5df65896bf3011b2f2935b63ab12db1ecf078674ff73a533123445f122a92b"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/70-no-bitmaps.conf",
+        "path_type": "hardlink",
+        "sha256": "5994ce306887448ec29b2d6624696bb2dd7e333dd51cc5818f9ebe72abc077da",
+        "size_in_bytes": 304,
+        "sha256_in_prefix": "5994ce306887448ec29b2d6624696bb2dd7e333dd51cc5818f9ebe72abc077da"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/70-yes-bitmaps.conf",
+        "path_type": "hardlink",
+        "sha256": "46fb68f9ec27605f880379b753c1afcc1cacfc75021e3a288f4cf62c945e394f",
+        "size_in_bytes": 326,
+        "sha256_in_prefix": "46fb68f9ec27605f880379b753c1afcc1cacfc75021e3a288f4cf62c945e394f"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/80-delicious.conf",
+        "path_type": "hardlink",
+        "sha256": "34f27b7fe9cd83b2b6d46f16ef9c477412f2d7ef63634f86b9b38b79bc4f81ad",
+        "size_in_bytes": 437,
+        "sha256_in_prefix": "34f27b7fe9cd83b2b6d46f16ef9c477412f2d7ef63634f86b9b38b79bc4f81ad"
+      },
+      {
+        "_path": "Library/share/fontconfig/conf.avail/90-synthetic.conf",
+        "path_type": "hardlink",
+        "sha256": "cdd0aac7840c664a7127b64db66bdfe8dc22be3774d10bc22f4a41c98de5d85e",
+        "size_in_bytes": 1757,
+        "sha256_in_prefix": "cdd0aac7840c664a7127b64db66bdfe8dc22be3774d10bc22f4a41c98de5d85e"
+      },
+      {
+        "_path": "Library/share/gettext/its/fontconfig.its",
+        "path_type": "hardlink",
+        "sha256": "6911bec6d1c515804b4fc856e9168842c3f045d0337557a71e6f8f8d5f7515d0",
+        "size_in_bytes": 1293,
+        "sha256_in_prefix": "6911bec6d1c515804b4fc856e9168842c3f045d0337557a71e6f8f8d5f7515d0"
+      },
+      {
+        "_path": "Library/share/gettext/its/fontconfig.loc",
+        "path_type": "hardlink",
+        "sha256": "e0404cb7e3496810701f3970fe7e11c2114328823de9ba8d043544590d60dcf7",
+        "size_in_bytes": 1293,
+        "sha256_in_prefix": "e0404cb7e3496810701f3970fe7e11c2114328823de9ba8d043544590d60dcf7"
+      },
+      {
+        "_path": "Library/share/xml/fontconfig/fonts.dtd",
+        "path_type": "hardlink",
+        "sha256": "76afafd572f6194858eef6d28389505d591d8d2a026da46568046554a87c207f",
+        "size_in_bytes": 8254,
+        "sha256_in_prefix": "76afafd572f6194858eef6d28389505d591d8d2a026da46568046554a87c207f"
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\fontconfig-2.18.4-hbf4c354_0",
+    "type": 1
+  }
+}

@@ -1,0 +1,427 @@
+{
+  "name": "packaging",
+  "version": "26.4",
+  "build": "pyhc364b38_0",
+  "build_number": 0,
+  "channel": "https://conda.anaconda.org/conda-forge/noarch",
+  "subdir": "noarch",
+  "fn": "packaging-26.4-pyhc364b38_0.conda",
+  "md5": "df83250ef4f2a8c4ed3a3fea9f13f96f",
+  "url": "https://conda.anaconda.org/conda-forge/noarch/packaging-26.4-pyhc364b38_0.conda",
+  "sha256": "168392f26ecbcf0156efa425ac730d19466ccffad55b15cb90b7f19683b18a31",
+  "depends": [
+    "python >=3.10",
+    "python"
+  ],
+  "constrains": [],
+  "track_features": "",
+  "features": "",
+  "noarch": "python",
+  "license": "Apache-2.0",
+  "license_family": "APACHE",
+  "package_type": "noarch_python",
+  "timestamp": 1795582404902,
+  "size": 123480,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\packaging-26.4-pyhc364b38_0.conda",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\packaging-26.4-pyhc364b38_0",
+  "files": [
+    "Lib/site-packages/packaging/__init__.py",
+    "Lib/site-packages/packaging/_elffile.py",
+    "Lib/site-packages/packaging/_manylinux.py",
+    "Lib/site-packages/packaging/_musllinux.py",
+    "Lib/site-packages/packaging/_parser.py",
+    "Lib/site-packages/packaging/_ranges.py",
+    "Lib/site-packages/packaging/_structures.py",
+    "Lib/site-packages/packaging/_tokenizer.py",
+    "Lib/site-packages/packaging/dependency_groups.py",
+    "Lib/site-packages/packaging/direct_url.py",
+    "Lib/site-packages/packaging/errors.py",
+    "Lib/site-packages/packaging/licenses/__init__.py",
+    "Lib/site-packages/packaging/licenses/_spdx.py",
+    "Lib/site-packages/packaging/markers.py",
+    "Lib/site-packages/packaging/metadata.py",
+    "Lib/site-packages/packaging/py.typed",
+    "Lib/site-packages/packaging/pylock.py",
+    "Lib/site-packages/packaging/ranges.py",
+    "Lib/site-packages/packaging/requirements.py",
+    "Lib/site-packages/packaging/specifiers.py",
+    "Lib/site-packages/packaging/tags.py",
+    "Lib/site-packages/packaging/utils.py",
+    "Lib/site-packages/packaging/version.py",
+    "Lib/site-packages/packaging-26.4.dist-info/INSTALLER",
+    "Lib/site-packages/packaging-26.4.dist-info/METADATA",
+    "Lib/site-packages/packaging-26.4.dist-info/RECORD",
+    "Lib/site-packages/packaging-26.4.dist-info/REQUESTED",
+    "Lib/site-packages/packaging-26.4.dist-info/WHEEL",
+    "Lib/site-packages/packaging-26.4.dist-info/direct_url.json",
+    "Lib/site-packages/packaging-26.4.dist-info/licenses/LICENSE",
+    "Lib/site-packages/packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+    "Lib/site-packages/packaging-26.4.dist-info/licenses/LICENSE.BSD",
+    "Lib/site-packages/packaging/__pycache__/__init__.cpython-311.pyc",
+    "Lib/site-packages/packaging/__pycache__/_elffile.cpython-311.pyc",
+    "Lib/site-packages/packaging/__pycache__/_manylinux.cpython-311.pyc",
+    "Lib/site-packages/packaging/__pycache__/_musllinux.cpython-311.pyc",
+    "Lib/site-packages/packaging/__pycache__/_parser.cpython-311.pyc",
+    "Lib/site-packages/packaging/__pycache__/_ranges.cpython-311.pyc",
+    "Lib/site-packages/packaging/__pycache__/_structures.cpython-311.pyc",
+    "Lib/site-packages/packaging/__pycache__/_tokenizer.cpython-311.pyc",
+    "Lib/site-packages/packaging/__pycache__/dependency_groups.cpython-311.pyc",
+    "Lib/site-packages/packaging/__pycache__/direct_url.cpython-311.pyc",
+    "Lib/site-packages/packaging/__pycache__/errors.cpython-311.pyc",
+    "Lib/site-packages/packaging/licenses/__pycache__/__init__.cpython-311.pyc",
+    "Lib/site-packages/packaging/licenses/__pycache__/_spdx.cpython-311.pyc",
+    "Lib/site-packages/packaging/__pycache__/markers.cpython-311.pyc",
+    "Lib/site-packages/packaging/__pycache__/metadata.cpython-311.pyc",
+    "Lib/site-packages/packaging/__pycache__/pylock.cpython-311.pyc",
+    "Lib/site-packages/packaging/__pycache__/ranges.cpython-311.pyc",
+    "Lib/site-packages/packaging/__pycache__/requirements.cpython-311.pyc",
+    "Lib/site-packages/packaging/__pycache__/specifiers.cpython-311.pyc",
+    "Lib/site-packages/packaging/__pycache__/tags.cpython-311.pyc",
+    "Lib/site-packages/packaging/__pycache__/utils.cpython-311.pyc",
+    "Lib/site-packages/packaging/__pycache__/version.cpython-311.pyc"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "site-packages/packaging/__init__.py",
+        "path_type": "hardlink",
+        "sha256": "bc96e831f89f2d4dad2c2b71cb6ac4cd174bdd94f8e65ec84e4e988c30c1f6ee",
+        "size_in_bytes": 494,
+        "sha256_in_prefix": "bc96e831f89f2d4dad2c2b71cb6ac4cd174bdd94f8e65ec84e4e988c30c1f6ee"
+      },
+      {
+        "_path": "site-packages/packaging/_elffile.py",
+        "path_type": "hardlink",
+        "sha256": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7",
+        "size_in_bytes": 3277,
+        "sha256_in_prefix": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7"
+      },
+      {
+        "_path": "site-packages/packaging/_manylinux.py",
+        "path_type": "hardlink",
+        "sha256": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486",
+        "size_in_bytes": 10058,
+        "sha256_in_prefix": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486"
+      },
+      {
+        "_path": "site-packages/packaging/_musllinux.py",
+        "path_type": "hardlink",
+        "sha256": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3",
+        "size_in_bytes": 2840,
+        "sha256_in_prefix": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3"
+      },
+      {
+        "_path": "site-packages/packaging/_parser.py",
+        "path_type": "hardlink",
+        "sha256": "8f86bec4c6d5926f6f073387fab3f17b0786428f129eac2b1d12f92646a06e5b",
+        "size_in_bytes": 16126,
+        "sha256_in_prefix": "8f86bec4c6d5926f6f073387fab3f17b0786428f129eac2b1d12f92646a06e5b"
+      },
+      {
+        "_path": "site-packages/packaging/_ranges.py",
+        "path_type": "hardlink",
+        "sha256": "a59fd878d3513944b60b666f51104dfd9876a07efbc0b7f8005de487561d7f6c",
+        "size_in_bytes": 27449,
+        "sha256_in_prefix": "a59fd878d3513944b60b666f51104dfd9876a07efbc0b7f8005de487561d7f6c"
+      },
+      {
+        "_path": "site-packages/packaging/_structures.py",
+        "path_type": "hardlink",
+        "sha256": "d667e8762ff00f28fe14e54690532041bdd98bd35fb12489adcd5b17957e3d4f",
+        "size_in_bytes": 2204,
+        "sha256_in_prefix": "d667e8762ff00f28fe14e54690532041bdd98bd35fb12489adcd5b17957e3d4f"
+      },
+      {
+        "_path": "site-packages/packaging/_tokenizer.py",
+        "path_type": "hardlink",
+        "sha256": "e5a9d4b3cada2e8ac4a7eebe35315cca6ae5d6e51775fde47ae104e1c198a0c0",
+        "size_in_bytes": 7329,
+        "sha256_in_prefix": "e5a9d4b3cada2e8ac4a7eebe35315cca6ae5d6e51775fde47ae104e1c198a0c0"
+      },
+      {
+        "_path": "site-packages/packaging/dependency_groups.py",
+        "path_type": "hardlink",
+        "sha256": "2e93125f81e523ed510ce054d64cfa2c41f676d82b5e3f57d259cd26bf97ca9b",
+        "size_in_bytes": 11302,
+        "sha256_in_prefix": "2e93125f81e523ed510ce054d64cfa2c41f676d82b5e3f57d259cd26bf97ca9b"
+      },
+      {
+        "_path": "site-packages/packaging/direct_url.py",
+        "path_type": "hardlink",
+        "sha256": "b1b0ad1a257afda1fad1fc6e7d965cd43ac1b5e4aded46134ba0f294e01b38ac",
+        "size_in_bytes": 10741,
+        "sha256_in_prefix": "b1b0ad1a257afda1fad1fc6e7d965cd43ac1b5e4aded46134ba0f294e01b38ac"
+      },
+      {
+        "_path": "site-packages/packaging/errors.py",
+        "path_type": "hardlink",
+        "sha256": "7ed0edac73bb994d36983b3ff7d4a8fecc7f0122a629ba86bbe1f9cb399546c6",
+        "size_in_bytes": 2699,
+        "sha256_in_prefix": "7ed0edac73bb994d36983b3ff7d4a8fecc7f0122a629ba86bbe1f9cb399546c6"
+      },
+      {
+        "_path": "site-packages/packaging/licenses/__init__.py",
+        "path_type": "hardlink",
+        "sha256": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0",
+        "size_in_bytes": 8414,
+        "sha256_in_prefix": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0"
+      },
+      {
+        "_path": "site-packages/packaging/licenses/_spdx.py",
+        "path_type": "hardlink",
+        "sha256": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68",
+        "size_in_bytes": 51121,
+        "sha256_in_prefix": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68"
+      },
+      {
+        "_path": "site-packages/packaging/markers.py",
+        "path_type": "hardlink",
+        "sha256": "920c8f5e43283d12b43541e1dd70b4ddc4f5a1b3931b1709bac4857fc2bfb001",
+        "size_in_bytes": 28646,
+        "sha256_in_prefix": "920c8f5e43283d12b43541e1dd70b4ddc4f5a1b3931b1709bac4857fc2bfb001"
+      },
+      {
+        "_path": "site-packages/packaging/metadata.py",
+        "path_type": "hardlink",
+        "sha256": "4b6f9d57e9a0cdd3072feea3b2335e5998ecf03d73d0692088f6dceb9ac8e15d",
+        "size_in_bytes": 42222,
+        "sha256_in_prefix": "4b6f9d57e9a0cdd3072feea3b2335e5998ecf03d73d0692088f6dceb9ac8e15d"
+      },
+      {
+        "_path": "site-packages/packaging/py.typed",
+        "path_type": "hardlink",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_in_bytes": 0,
+        "sha256_in_prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "_path": "site-packages/packaging/pylock.py",
+        "path_type": "hardlink",
+        "sha256": "5973120664ee86063b0f6108f0388c701097e10e3a8f4d4e9511fb60b0905e9b",
+        "size_in_bytes": 32344,
+        "sha256_in_prefix": "5973120664ee86063b0f6108f0388c701097e10e3a8f4d4e9511fb60b0905e9b"
+      },
+      {
+        "_path": "site-packages/packaging/ranges.py",
+        "path_type": "hardlink",
+        "sha256": "9877e225c8fb5a5f0abd28a2d9c49145ec4afe0d3fb86e47c4b9abb57ea6e76e",
+        "size_in_bytes": 97768,
+        "sha256_in_prefix": "9877e225c8fb5a5f0abd28a2d9c49145ec4afe0d3fb86e47c4b9abb57ea6e76e"
+      },
+      {
+        "_path": "site-packages/packaging/requirements.py",
+        "path_type": "hardlink",
+        "sha256": "b1e2bf677652017106042dab243ce3ce4d88dbad3e9ceebb9abb20245ed49c01",
+        "size_in_bytes": 11951,
+        "sha256_in_prefix": "b1e2bf677652017106042dab243ce3ce4d88dbad3e9ceebb9abb20245ed49c01"
+      },
+      {
+        "_path": "site-packages/packaging/specifiers.py",
+        "path_type": "hardlink",
+        "sha256": "b47ebf492252df10f90527bb77561c97cedc0a087415a5bccd02c0347a206a2d",
+        "size_in_bytes": 57854,
+        "sha256_in_prefix": "b47ebf492252df10f90527bb77561c97cedc0a087415a5bccd02c0347a206a2d"
+      },
+      {
+        "_path": "site-packages/packaging/tags.py",
+        "path_type": "hardlink",
+        "sha256": "fd10aeb10311d9cdaddd40c1041ed9ad13cdf022142e5fe0f2993b92dddf2fed",
+        "size_in_bytes": 39089,
+        "sha256_in_prefix": "fd10aeb10311d9cdaddd40c1041ed9ad13cdf022142e5fe0f2993b92dddf2fed"
+      },
+      {
+        "_path": "site-packages/packaging/utils.py",
+        "path_type": "hardlink",
+        "sha256": "8773e7b9e7a9edb162dfc197336f7eb5ccd683acf985e6cab8025c01c4adce9c",
+        "size_in_bytes": 12264,
+        "sha256_in_prefix": "8773e7b9e7a9edb162dfc197336f7eb5ccd683acf985e6cab8025c01c4adce9c"
+      },
+      {
+        "_path": "site-packages/packaging/version.py",
+        "path_type": "hardlink",
+        "sha256": "d3cd6d9d4b20aa3e85e6a768a3fdc4c799862055d3e16ad3c544e9495e54f859",
+        "size_in_bytes": 39799,
+        "sha256_in_prefix": "d3cd6d9d4b20aa3e85e6a768a3fdc4c799862055d3e16ad3c544e9495e54f859"
+      },
+      {
+        "_path": "site-packages/packaging-26.4.dist-info/INSTALLER",
+        "path_type": "hardlink",
+        "sha256": "bc33022edcb7639ff53355b4e91dade50a0bbf0299efeb6171d1ec0ba5029cfc",
+        "size_in_bytes": 6,
+        "sha256_in_prefix": "bc33022edcb7639ff53355b4e91dade50a0bbf0299efeb6171d1ec0ba5029cfc"
+      },
+      {
+        "_path": "site-packages/packaging-26.4.dist-info/METADATA",
+        "path_type": "hardlink",
+        "sha256": "f2fe7a3440ed0e67f703ec9cf0275c9f9b27be0eae3844258606caa7b0c56d62",
+        "size_in_bytes": 3520,
+        "sha256_in_prefix": "f2fe7a3440ed0e67f703ec9cf0275c9f9b27be0eae3844258606caa7b0c56d62"
+      },
+      {
+        "_path": "site-packages/packaging-26.4.dist-info/RECORD",
+        "path_type": "hardlink",
+        "sha256": "d3a79c607dc85bd3e01a78582520df08749b4cdcd29a2bc1973130fb9f96dfe5",
+        "size_in_bytes": 3768,
+        "sha256_in_prefix": "d3a79c607dc85bd3e01a78582520df08749b4cdcd29a2bc1973130fb9f96dfe5"
+      },
+      {
+        "_path": "site-packages/packaging-26.4.dist-info/REQUESTED",
+        "path_type": "hardlink",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_in_bytes": 0,
+        "sha256_in_prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "_path": "site-packages/packaging-26.4.dist-info/WHEEL",
+        "path_type": "hardlink",
+        "sha256": "acb244f0e2cf0596f3eedab1b35c83fb003e0036b511ce4fb9853e63f3cd5832",
+        "size_in_bytes": 81,
+        "sha256_in_prefix": "acb244f0e2cf0596f3eedab1b35c83fb003e0036b511ce4fb9853e63f3cd5832"
+      },
+      {
+        "_path": "site-packages/packaging-26.4.dist-info/direct_url.json",
+        "path_type": "hardlink",
+        "sha256": "9934d626c8ccd698bb4ae17597202896b6e315fb141488ec334b103aff10594a",
+        "size_in_bytes": 129,
+        "sha256_in_prefix": "9934d626c8ccd698bb4ae17597202896b6e315fb141488ec334b103aff10594a"
+      },
+      {
+        "_path": "site-packages/packaging-26.4.dist-info/licenses/LICENSE",
+        "path_type": "hardlink",
+        "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+        "size_in_bytes": 197,
+        "sha256_in_prefix": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+      },
+      {
+        "_path": "site-packages/packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+        "path_type": "hardlink",
+        "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "size_in_bytes": 10174,
+        "sha256_in_prefix": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+      },
+      {
+        "_path": "site-packages/packaging-26.4.dist-info/licenses/LICENSE.BSD",
+        "path_type": "hardlink",
+        "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+        "size_in_bytes": 1344,
+        "sha256_in_prefix": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+      },
+      {
+        "_path": "Lib/site-packages/packaging/__pycache__/__init__.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 508
+      },
+      {
+        "_path": "Lib/site-packages/packaging/__pycache__/_elffile.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 5421
+      },
+      {
+        "_path": "Lib/site-packages/packaging/__pycache__/_manylinux.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 11856
+      },
+      {
+        "_path": "Lib/site-packages/packaging/__pycache__/_musllinux.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 5455
+      },
+      {
+        "_path": "Lib/site-packages/packaging/__pycache__/_parser.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 22610
+      },
+      {
+        "_path": "Lib/site-packages/packaging/__pycache__/_ranges.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 31533
+      },
+      {
+        "_path": "Lib/site-packages/packaging/__pycache__/_structures.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 3842
+      },
+      {
+        "_path": "Lib/site-packages/packaging/__pycache__/_tokenizer.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 11194
+      },
+      {
+        "_path": "Lib/site-packages/packaging/__pycache__/dependency_groups.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 14490
+      },
+      {
+        "_path": "Lib/site-packages/packaging/__pycache__/direct_url.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 15753
+      },
+      {
+        "_path": "Lib/site-packages/packaging/__pycache__/errors.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 4787
+      },
+      {
+        "_path": "Lib/site-packages/packaging/licenses/__pycache__/__init__.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 7046
+      },
+      {
+        "_path": "Lib/site-packages/packaging/licenses/__pycache__/_spdx.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 52856
+      },
+      {
+        "_path": "Lib/site-packages/packaging/__pycache__/markers.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 32725
+      },
+      {
+        "_path": "Lib/site-packages/packaging/__pycache__/metadata.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 38446
+      },
+      {
+        "_path": "Lib/site-packages/packaging/__pycache__/pylock.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 40024
+      },
+      {
+        "_path": "Lib/site-packages/packaging/__pycache__/ranges.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 93423
+      },
+      {
+        "_path": "Lib/site-packages/packaging/__pycache__/requirements.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 14829
+      },
+      {
+        "_path": "Lib/site-packages/packaging/__pycache__/specifiers.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 66043
+      },
+      {
+        "_path": "Lib/site-packages/packaging/__pycache__/tags.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 46527
+      },
+      {
+        "_path": "Lib/site-packages/packaging/__pycache__/utils.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 14204
+      },
+      {
+        "_path": "Lib/site-packages/packaging/__pycache__/version.cpython-311.pyc",
+        "path_type": "pyc_file",
+        "size_in_bytes": 44424
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\packaging-26.4-pyhc364b38_0",
+    "type": 1
+  }
+}

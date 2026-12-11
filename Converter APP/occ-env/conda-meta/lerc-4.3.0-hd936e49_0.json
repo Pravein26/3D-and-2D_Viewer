@@ -1,0 +1,80 @@
+{
+  "name": "lerc",
+  "version": "4.3.0",
+  "build": "hd936e49_0",
+  "build_number": 0,
+  "channel": "https://conda.anaconda.org/conda-forge/win-64",
+  "subdir": "win-64",
+  "fn": "lerc-4.3.0-hd936e49_0.conda",
+  "md5": "e9efa6120ceef3462a696241bff89673",
+  "url": "https://conda.anaconda.org/conda-forge/win-64/lerc-4.3.0-hd936e49_0.conda",
+  "sha256": "e96230bcb2e65df55c14c52ef2cbd5b688482fbb8760de59688879edcdfa3679",
+  "depends": [
+    "ucrt >=10.0.20348.0",
+    "vc >=14.3,<15",
+    "vc14_runtime >=14.44.35208"
+  ],
+  "constrains": [],
+  "track_features": "",
+  "features": "",
+  "license": "Apache-2.0",
+  "license_family": "Apache",
+  "timestamp": 1793411347584,
+  "size": 174409,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\lerc-4.3.0-hd936e49_0",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\lerc-4.3.0-hd936e49_0",
+  "files": [
+    "Library/bin/Lerc.dll",
+    "Library/include/Lerc_c_api.h",
+    "Library/include/Lerc_types.h",
+    "Library/lib/Lerc.lib",
+    "Library/lib/pkgconfig/Lerc.pc"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "Library/bin/Lerc.dll",
+        "path_type": "hardlink",
+        "sha256": "76d43b04971621d196451044536a25d8f449558f47b111979bca72e9ad48a0df",
+        "size_in_bytes": 542720,
+        "sha256_in_prefix": "76d43b04971621d196451044536a25d8f449558f47b111979bca72e9ad48a0df"
+      },
+      {
+        "_path": "Library/include/Lerc_c_api.h",
+        "path_type": "hardlink",
+        "sha256": "9421a283919b39581505e3b5bb111fcab731ed69986e2ae0840e4334c89469cb",
+        "size_in_bytes": 23324,
+        "sha256_in_prefix": "9421a283919b39581505e3b5bb111fcab731ed69986e2ae0840e4334c89469cb"
+      },
+      {
+        "_path": "Library/include/Lerc_types.h",
+        "path_type": "hardlink",
+        "sha256": "31ae1425571c2f06ce57fb92e6678596c77e8266bc3e96c92fb3e0b98a6c95e6",
+        "size_in_bytes": 1309,
+        "sha256_in_prefix": "31ae1425571c2f06ce57fb92e6678596c77e8266bc3e96c92fb3e0b98a6c95e6"
+      },
+      {
+        "_path": "Library/lib/Lerc.lib",
+        "path_type": "hardlink",
+        "sha256": "7c2433ed69d3827559b92de439863ac4cb6ae7eda23ad9ea2cb92805a5cdec8b",
+        "size_in_bytes": 4158,
+        "sha256_in_prefix": "7c2433ed69d3827559b92de439863ac4cb6ae7eda23ad9ea2cb92805a5cdec8b"
+      },
+      {
+        "_path": "Library/lib/pkgconfig/Lerc.pc",
+        "prefix_placeholder": "D:/bld/lerc_1793411238357/_h_env",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "sha256": "2327d5c6f2556bd8eb10dbf6a76e433cecbfc547ff6f1287205b29bace2eeca8",
+        "size_in_bytes": 347,
+        "sha256_in_prefix": "3b322dc9eda7d202659f49d7c6a3a3206dc3f15acd490685e233e8685f870f89"
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\lerc-4.3.0-hd936e49_0",
+    "type": 1
+  }
+}

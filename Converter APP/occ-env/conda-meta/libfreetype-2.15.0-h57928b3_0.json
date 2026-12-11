@@ -1,0 +1,33 @@
+{
+  "name": "libfreetype",
+  "version": "2.15.0",
+  "build": "h57928b3_0",
+  "build_number": 0,
+  "channel": "https://conda.anaconda.org/conda-forge/win-64",
+  "subdir": "win-64",
+  "fn": "libfreetype-2.15.0-h57928b3_0.conda",
+  "md5": "54db9478bc8291aaf063f2d587bc3153",
+  "url": "https://conda.anaconda.org/conda-forge/win-64/libfreetype-2.15.0-h57928b3_0.conda",
+  "sha256": "9f9e24a3b6590bdad8afa5fa09b4b64ea1e3d5faa7fa5bc5f2b87760772520ee",
+  "depends": [
+    "libfreetype6 >=2.15.0"
+  ],
+  "constrains": [],
+  "track_features": "",
+  "features": "",
+  "license": "GPL-2.0-only OR FTL",
+  "timestamp": 1796236575161,
+  "size": 8653,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\libfreetype-2.15.0-h57928b3_0.conda",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\libfreetype-2.15.0-h57928b3_0",
+  "files": [],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": []
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\libfreetype-2.15.0-h57928b3_0",
+    "type": 1
+  }
+}

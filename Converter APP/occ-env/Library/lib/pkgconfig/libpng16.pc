@@ -1,0 +1,12 @@
+prefix=D:/PROJECTS - PROF/Converter APP/occ-env/Library
+exec_prefix=D:/PROJECTS - PROF/Converter APP/occ-env/Library
+libdir=D:/PROJECTS - PROF/Converter APP/occ-env/Library/lib
+includedir=D:/PROJECTS - PROF/Converter APP/occ-env/Library/include/libpng16
+
+Name: libpng
+Description: Loads and saves PNG files
+Version: 1.6.59
+Requires.private: zlib
+Libs: -L${libdir} -lpng16
+Libs.private: -lz
+Cflags: -I${includedir}

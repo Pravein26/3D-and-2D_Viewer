@@ -1,0 +1,60 @@
+{
+  "name": "libxml2",
+  "version": "2.15.4",
+  "build": "h2788151_2",
+  "build_number": 2,
+  "channel": "https://conda.anaconda.org/conda-forge/win-64",
+  "subdir": "win-64",
+  "fn": "libxml2-2.15.4-h2788151_2.conda",
+  "md5": "449c0593840ccce55e3868d771a237b5",
+  "url": "https://conda.anaconda.org/conda-forge/win-64/libxml2-2.15.4-h2788151_2.conda",
+  "sha256": "a6b6634c1c6e93b4375c44c1dbcadcf60fbc0e7c7d6517ef47e2d5be01f49594",
+  "depends": [
+    "libiconv >=1.18,<2.0a0",
+    "liblzma >=5.8.3,<6.0a0",
+    "libxml2-16 2.15.4 h8bf55de_2",
+    "libzlib >=1.3.2,<2.0a0",
+    "ucrt >=10.0.20348.0",
+    "vc >=14.3,<15",
+    "vc14_runtime >=14.44.35211"
+  ],
+  "constrains": [
+    "icu <0.0a0"
+  ],
+  "track_features": "",
+  "features": "",
+  "license": "MIT",
+  "license_family": "MIT",
+  "timestamp": 1795746006512,
+  "size": 43627,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\libxml2-2.15.4-h2788151_2.conda",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\libxml2-2.15.4-h2788151_2",
+  "files": [
+    "Library/bin/xmlcatalog.exe",
+    "Library/bin/xmllint.exe"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "Library/bin/xmlcatalog.exe",
+        "path_type": "hardlink",
+        "sha256": "bfc4ff9edb7954603fc9c8375a49fbd66700cb43b6011bd65294ad08f7bc771e",
+        "size_in_bytes": 20480,
+        "sha256_in_prefix": "bfc4ff9edb7954603fc9c8375a49fbd66700cb43b6011bd65294ad08f7bc771e"
+      },
+      {
+        "_path": "Library/bin/xmllint.exe",
+        "path_type": "hardlink",
+        "sha256": "4124195c7a1cfdea4ae75328fb139adb88b023a1e2b53e9b6278e90a426f7dfc",
+        "size_in_bytes": 66560,
+        "sha256_in_prefix": "4124195c7a1cfdea4ae75328fb139adb88b023a1e2b53e9b6278e90a426f7dfc"
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\libxml2-2.15.4-h2788151_2",
+    "type": 1
+  }
+}

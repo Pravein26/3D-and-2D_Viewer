@@ -1,0 +1,112 @@
+{
+  "name": "unicodedata2",
+  "version": "18.0.0",
+  "build": "py311h8beca3f_2",
+  "build_number": 2,
+  "channel": "https://conda.anaconda.org/conda-forge/win-64",
+  "subdir": "win-64",
+  "fn": "unicodedata2-18.0.0-py311h8beca3f_2.conda",
+  "md5": "2e72d5628c635641ff913ded0a14d5ce",
+  "url": "https://conda.anaconda.org/conda-forge/win-64/unicodedata2-18.0.0-py311h8beca3f_2.conda",
+  "sha256": "564514b6a6032757322af7c64fc11ce97a1c7b9655d90a32dbd57db799e9f906",
+  "depends": [
+    "python >=3.11,<3.12.0a0",
+    "python_abi 3.11.* *_cp311",
+    "ucrt >=10.0.20348.0",
+    "vc >=14.3,<15",
+    "vc14_runtime >=14.44.35211"
+  ],
+  "constrains": [],
+  "track_features": "",
+  "features": "",
+  "license": "Apache-2.0",
+  "license_family": "Apache",
+  "timestamp": 1796324095480,
+  "size": 415698,
+  "_requested_specs": [],
+  "package_tarball_full_path": "C:\\pinokio\\bin\\miniforge\\pkgs\\unicodedata2-18.0.0-py311h8beca3f_2.conda",
+  "extracted_package_dir": "C:\\pinokio\\bin\\miniforge\\pkgs\\unicodedata2-18.0.0-py311h8beca3f_2",
+  "files": [
+    "Lib/site-packages/unicodedata2-18.0.0.dist-info/INSTALLER",
+    "Lib/site-packages/unicodedata2-18.0.0.dist-info/METADATA",
+    "Lib/site-packages/unicodedata2-18.0.0.dist-info/RECORD",
+    "Lib/site-packages/unicodedata2-18.0.0.dist-info/REQUESTED",
+    "Lib/site-packages/unicodedata2-18.0.0.dist-info/WHEEL",
+    "Lib/site-packages/unicodedata2-18.0.0.dist-info/direct_url.json",
+    "Lib/site-packages/unicodedata2-18.0.0.dist-info/licenses/LICENSE",
+    "Lib/site-packages/unicodedata2-18.0.0.dist-info/top_level.txt",
+    "Lib/site-packages/unicodedata2.cp311-win_amd64.pyd"
+  ],
+  "paths_data": {
+    "paths_version": 1,
+    "paths": [
+      {
+        "_path": "Lib/site-packages/unicodedata2-18.0.0.dist-info/INSTALLER",
+        "path_type": "hardlink",
+        "sha256": "d0edee15f91b406f3f99726e44eb990be6e34fd0345b52b910c568e0eef6a2a8",
+        "size_in_bytes": 5,
+        "sha256_in_prefix": "d0edee15f91b406f3f99726e44eb990be6e34fd0345b52b910c568e0eef6a2a8"
+      },
+      {
+        "_path": "Lib/site-packages/unicodedata2-18.0.0.dist-info/METADATA",
+        "path_type": "hardlink",
+        "sha256": "faa34dcbe58f07b06514ef89eb948fe208fccee41848cb6467a3d72d3f4d2e12",
+        "size_in_bytes": 4174,
+        "sha256_in_prefix": "faa34dcbe58f07b06514ef89eb948fe208fccee41848cb6467a3d72d3f4d2e12"
+      },
+      {
+        "_path": "Lib/site-packages/unicodedata2-18.0.0.dist-info/RECORD",
+        "path_type": "hardlink",
+        "sha256": "203bce8c783750c378be9a9d35d62173e455955bdb1af447c06f671919e28a3e",
+        "size_in_bytes": 814,
+        "sha256_in_prefix": "203bce8c783750c378be9a9d35d62173e455955bdb1af447c06f671919e28a3e"
+      },
+      {
+        "_path": "Lib/site-packages/unicodedata2-18.0.0.dist-info/REQUESTED",
+        "path_type": "hardlink",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_in_bytes": 0,
+        "sha256_in_prefix": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "_path": "Lib/site-packages/unicodedata2-18.0.0.dist-info/WHEEL",
+        "path_type": "hardlink",
+        "sha256": "1a9f3a5de102f19bf0005d0de545de9e5cc56b984c2ab5fc88ff8293ef5cc2c2",
+        "size_in_bytes": 101,
+        "sha256_in_prefix": "1a9f3a5de102f19bf0005d0de545de9e5cc56b984c2ab5fc88ff8293ef5cc2c2"
+      },
+      {
+        "_path": "Lib/site-packages/unicodedata2-18.0.0.dist-info/direct_url.json",
+        "path_type": "hardlink",
+        "sha256": "6638fa99336dc45a462779e4f1ebee5513b992602a713f3910746540bf0a0f50",
+        "size_in_bytes": 73,
+        "sha256_in_prefix": "6638fa99336dc45a462779e4f1ebee5513b992602a713f3910746540bf0a0f50"
+      },
+      {
+        "_path": "Lib/site-packages/unicodedata2-18.0.0.dist-info/licenses/LICENSE",
+        "path_type": "hardlink",
+        "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14",
+        "size_in_bytes": 11325,
+        "sha256_in_prefix": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14"
+      },
+      {
+        "_path": "Lib/site-packages/unicodedata2-18.0.0.dist-info/top_level.txt",
+        "path_type": "hardlink",
+        "sha256": "2efe3a3c550aa72f5a669a41449f07023f185c6a2da7d9c8bff8b9c93cb523d7",
+        "size_in_bytes": 13,
+        "sha256_in_prefix": "2efe3a3c550aa72f5a669a41449f07023f185c6a2da7d9c8bff8b9c93cb523d7"
+      },
+      {
+        "_path": "Lib/site-packages/unicodedata2.cp311-win_amd64.pyd",
+        "path_type": "hardlink",
+        "sha256": "e7cb23cfd2c93d0f1d6b64d09ec1bb94c3a37fa591ca5a237e32053f18565f29",
+        "size_in_bytes": 1414656,
+        "sha256_in_prefix": "e7cb23cfd2c93d0f1d6b64d09ec1bb94c3a37fa591ca5a237e32053f18565f29"
+      }
+    ]
+  },
+  "link": {
+    "source": "C:\\pinokio\\bin\\miniforge\\pkgs\\unicodedata2-18.0.0-py311h8beca3f_2",
+    "type": 1
+  }
+}
