@@ -21,12 +21,15 @@
     <button class="btn primary" id="btnOpen">Open STEP file</button>
     <span class="file-name" id="fileName">No file open</span>
     <span class="status" id="status">Ready</span>
-    <div class="views" role="group" aria-label="Views">
-      <button class="btn small" data-view="fit">Fit</button>
-      <button class="btn small" data-view="iso">Iso</button>
-      <button class="btn small" data-view="top">Top</button>
-      <button class="btn small" data-view="front">Front</button>
-      <button class="btn small" data-view="right">Right</button>
+    <div class="header-tools">
+      <div class="views" role="group" aria-label="Views">
+        <button class="btn small" data-view="fit">Fit</button>
+        <button class="btn small" data-view="iso">Iso</button>
+        <button class="btn small" data-view="top">Top</button>
+        <button class="btn small" data-view="front">Front</button>
+        <button class="btn small" data-view="right">Right</button>
+      </div>
+      <a class="btn small converter-btn" id="btnConverter" href="{{ url_for('converter_page') }}">Converter</a>
     </div>
   </header>
 

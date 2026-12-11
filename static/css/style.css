@@ -66,19 +66,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- top bar ---------- */
 .topbar {
-  height: 50px;
+  min-height: 62px;
   flex: none;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 0 14px;
+  padding: 6px 14px;
   background: var(--panel);
   border-bottom: 1px solid var(--line);
 }
 .brand { font-size: 15px; font-weight: 650; letter-spacing: .01em; }
 .file-name { color: var(--muted); max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .status { margin-left: auto; color: var(--muted); }
+.header-tools { display: flex; flex-direction: column; align-items: stretch; gap: 4px; flex-shrink: 0; }
 .views { display: flex; gap: 4px; }
+.converter-btn { text-align: center; text-decoration: none; display: block; }
 
 .btn {
   padding: 7px 12px;

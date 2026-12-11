@@ -1,10 +1,12 @@
 import math
 import threading
 
+import ezdxf
+from ezdxf import units
 import numpy as np
 from OCP.Bnd import Bnd_Box
 from OCP.BRep import BRep_Builder, BRep_Tool
-from OCP.BRepAdaptor import BRepAdaptor_Surface
+from OCP.BRepAdaptor import BRepAdaptor_Curve, BRepAdaptor_Surface
 from OCP.BRepBndLib import BRepBndLib
 from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeVertex
 from OCP.BRepExtrema import BRepExtrema_DistShapeShape
@@ -12,18 +14,26 @@ from OCP.BRepGProp import BRepGProp
 from OCP.BRepLib import BRepLib_ToolTriangulatedShape
 from OCP.BRepMesh import BRepMesh_IncrementalMesh
 from OCP.BRepTools import BRepTools
-from OCP.GeomAbs import (GeomAbs_Cone, GeomAbs_Cylinder, GeomAbs_Plane,
-                         GeomAbs_Sphere, GeomAbs_Torus, GeomAbs_Circle)
-from OCP.BRepAdaptor import BRepAdaptor_Curve
+from OCP.GCPnts import GCPnts_TangentialDeflection
+from OCP.GeomAbs import (GeomAbs_Circle, GeomAbs_Cone, GeomAbs_Cylinder,
+                         GeomAbs_Line, GeomAbs_Plane, GeomAbs_Sphere,
+                         GeomAbs_Torus)
 from OCP.GProp import GProp_GProps
+from OCP.HLRAlgo import HLRAlgo_Projector
+from OCP.HLRBRep import HLRBRep_Algo, HLRBRep_HLRToShape
 from OCP.IFSelect import IFSelect_RetDone
+from OCP.IGESCAFControl import IGESCAFControl_Writer
+from OCP.Interface import Interface_Static
+from OCP.STEPCAFControl import STEPCAFControl_Reader
 from OCP.STEPControl import STEPControl_Reader
+from OCP.TCollection import TCollection_ExtendedString
+from OCP.TDocStd import TDocStd_Document
 from OCP.TopAbs import (TopAbs_EDGE, TopAbs_FACE, TopAbs_REVERSED,
                         TopAbs_SOLID, TopAbs_VERTEX)
 from OCP.TopExp import TopExp_Explorer
 from OCP.TopLoc import TopLoc_Location
 from OCP.TopoDS import TopoDS, TopoDS_Compound
-from OCP.gp import gp_Pnt
+from OCP.gp import gp_Ax2, gp_Dir, gp_Pnt
 
 # One global lock: OCC objects are not safe to share between threads.
 CAD_LOCK = threading.RLock()
@@ -757,3 +767,137 @@ def _fmt3(a):
 
 def _rows(rows):
     return [{"label": k, "value": v} for k, v in rows]
+
+
+# --------------------------------------------------------------------------
+# STEP conversion (STEP -> IGES / STEP -> 2D DXF)
+# --------------------------------------------------------------------------
+def step_to_iges(step_path, iges_path):
+    """Convert a STEP file to IGES, preserving geometry, colours, names and layers."""
+    with CAD_LOCK:
+        doc = TDocStd_Document(TCollection_ExtendedString("doc"))
+        rd = STEPCAFControl_Reader()
+        rd.SetColorMode(True)
+        rd.SetNameMode(True)
+        rd.SetLayerMode(True)
+        if rd.ReadFile(step_path) != IFSelect_RetDone:
+            raise CadError("Could not read the STEP file.")
+        if not rd.Transfer(doc):
+            raise CadError("STEP transfer failed.")
+        set_cval = getattr(Interface_Static, "SetCVal_s", None) or getattr(Interface_Static, "SetCVal")
+        set_cval("write.iges.unit", "MM")
+        wr = IGESCAFControl_Writer()
+        wr.SetColorMode(True)
+        wr.SetNameMode(True)
+        wr.SetLayerMode(True)
+        wr.Transfer(doc)
+        if not wr.Write(iges_path):
+            raise CadError("IGES write failed.")
+
+
+def _read_step_shape(path):
+    rd = STEPControl_Reader()
+    if rd.ReadFile(path) != IFSelect_RetDone:
+        raise CadError("Could not read the STEP file.")
+    if rd.TransferRoots() < 1:
+        raise CadError("The STEP file contains no transferable geometry.")
+    shape = rd.OneShape()
+    if shape.IsNull():
+        raise CadError("The STEP file produced an empty shape.")
+    return shape
+
+
+def _edges_to_polylines(compound):
+    """Return list of [(x, y), ...] from an HLR compound lying in the view XY plane."""
+    out = []
+    if compound is None or compound.IsNull():
+        return out
+    exp = TopExp_Explorer(compound, TopAbs_EDGE)
+    while exp.More():
+        c = BRepAdaptor_Curve(_cast("Edge", exp.Current()))
+        f, l = c.FirstParameter(), c.LastParameter()
+        if c.GetType() == GeomAbs_Line:
+            a, b = c.Value(f), c.Value(l)
+            out.append([(a.X(), a.Y()), (b.X(), b.Y())])
+        else:
+            d = GCPnts_TangentialDeflection(c, math.radians(2), 0.01)
+            pts = [d.Value(i) for i in range(1, d.NbPoints() + 1)]
+            out.append([(p.X(), p.Y()) for p in pts])
+        exp.Next()
+    return out
+
+
+def _project_hlr(shape, zdir, xdir):
+    ax = gp_Ax2(gp_Pnt(0, 0, 0), gp_Dir(*zdir), gp_Dir(*xdir))
+    algo = HLRBRep_Algo()
+    algo.Add(shape)
+    algo.Projector(HLRAlgo_Projector(ax))
+    algo.Update()
+    algo.Hide()
+    h = HLRBRep_HLRToShape(algo)
+    vis, hid = [], []
+    for fn in ("VCompound", "Rg1LineVCompound", "OutLineVCompound"):
+        vis += _edges_to_polylines(getattr(h, fn)())
+    for fn in ("HCompound", "Rg1LineHCompound", "OutLineHCompound"):
+        hid += _edges_to_polylines(getattr(h, fn)())
+    return vis, hid
+
+
+def _poly_bbox(polys):
+    xs = [p[0] for pl in polys for p in pl]
+    ys = [p[1] for pl in polys for p in pl]
+    if not xs or not ys:
+        return 0.0, 0.0, 0.0, 0.0
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def step_to_dxf(step_path, dxf_path):
+    """Project a STEP file to 2D DXF (Front, Top, Right, ISO views at 1:1 mm)."""
+    with CAD_LOCK:
+        shape = _read_step_shape(step_path)
+        views = {  # name: (view direction toward viewer, view X axis)
+            "FRONT": ((0, -1, 0), (1, 0, 0)),
+            "TOP":   ((0, 0, 1), (1, 0, 0)),
+            "RIGHT": ((1, 0, 0), (0, 1, 0)),
+            "ISO":   ((1, -1, 1), (1, 1, 0)),
+        }
+        data = {n: _project_hlr(shape, z, x) for n, (z, x) in views.items()}
+
+    box = {n: _poly_bbox(v + h) for n, (v, h) in data.items()}
+    w = {n: b[2] - b[0] for n, b in box.items()}
+    h_ = {n: b[3] - b[1] for n, b in box.items()}
+    max_dim = max(list(w.values()) + list(h_.values())) or 1.0
+    gap = 0.25 * max_dim
+
+    # Third-angle layout: FRONT centre, TOP above, RIGHT to the right, ISO top-right
+    pos = {
+        "FRONT": (0, 0),
+        "TOP": (0, h_["FRONT"] + gap),
+        "RIGHT": (w["FRONT"] + gap, 0),
+        "ISO": (w["FRONT"] + gap, h_["FRONT"] + gap),
+    }
+
+    doc = ezdxf.new("R2010", setup=True)
+    doc.units = units.MM
+    doc.layers.add("VISIBLE", color=7)
+    doc.layers.add("HIDDEN", color=8, linetype="HIDDEN")
+    doc.layers.add("LABELS", color=3)
+    msp = doc.modelspace()
+    max_w = max(w.values()) or 1.0
+    max_h = max(h_.values()) or 1.0
+    for n, (vis, hid) in data.items():
+        x0, y0, _, _ = box[n]
+        dx, dy = pos[n][0] - x0, pos[n][1] - y0
+        for polys, layer in ((vis, "VISIBLE"), (hid, "HIDDEN")):
+            for pl in polys:
+                pts = [(x + dx, y + dy) for x, y in pl]
+                if len(pts) == 2:
+                    msp.add_line(pts[0], pts[1], dxfattribs={"layer": layer})
+                elif len(pts) > 2:
+                    msp.add_lwpolyline(pts, dxfattribs={"layer": layer})
+        msp.add_text(
+            n + (" (isometric, foreshortened)" if n == "ISO" else ""),
+            height=max(2.0, 0.04 * max_w),
+            dxfattribs={"layer": "LABELS"},
+        ).set_placement((pos[n][0], pos[n][1] - 0.08 * max_h - 2))
+    doc.saveas(dxf_path)

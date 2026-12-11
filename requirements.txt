@@ -1,3 +1,4 @@
 flask>=3.0
 numpy>=1.26
 cadquery-ocp>=7.7
+ezdxf>=1.0

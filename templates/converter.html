@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STEP Converter – 3D_STEP_Viewer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    .converter-page {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .converter-card {
+      width: min(520px, 100%);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 26px 28px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
+    }
+
+    .converter-card h1 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .converter-sub {
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .opt {
+      display: block;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+
+    .opt:hover { border-color: #46515c; }
+    .opt:has(input:checked) {
+      border-color: var(--sel-a);
+      box-shadow: inset 0 0 0 1px var(--sel-a);
+    }
+
+    .opt-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .opt input { accent-color: var(--sel-a); }
+    .opt small {
+      display: block;
+      margin-top: 4px;
+      margin-left: 22px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .drop-zone {
+      border: 2px dashed var(--line);
+      border-radius: 8px;
+      padding: 24px 18px;
+      text-align: center;
+      margin-top: 14px;
+      color: var(--muted);
+      background: rgba(20, 23, 27, .45);
+      cursor: pointer;
+      transition: border-color .15s, background .15s, opacity .15s;
+    }
+
+    .drop-zone:hover,
+    .drop-zone.drag {
+      border-color: var(--sel-a);
+      background: rgba(57, 182, 255, .07);
+      color: var(--text);
+    }
+
+    .drop-zone.off {
+      opacity: .45;
+      pointer-events: none;
+    }
+
+    .conv-msg {
+      margin-top: 14px;
+      min-height: 1.4em;
+      font-size: 13px;
+    }
+
+    .conv-msg.ok { color: var(--ok); }
+    .conv-msg.er { color: var(--danger); }
+
+    .dl-btn {
+      display: inline-block;
+      margin-top: 12px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <strong class="brand">3D_STEP_Viewer</strong>
+    <span class="file-name">STEP Converter</span>
+    <span class="status" id="convStatus">Select a mode</span>
+    <a class="btn small" href="{{ url_for('main_app') }}">← Back to Viewer</a>
+  </header>
+
+  <main class="converter-page">
+    <section class="converter-card">
+      <h1>STEP Converter</h1>
+      <p class="converter-sub">Pick a mode, then choose or drop your STEP file. Conversion starts automatically.</p>
+
+      <label class="opt">
+        <span class="opt-title"><input type="radio" name="mode" value="iges"> STEP → IGES</span>
+        <small>Full geometry, colours and names preserved</small>
+      </label>
+
+      <label class="opt">
+        <span class="opt-title"><input type="radio" name="mode" value="dxf"> STEP → DXF (2D)</span>
+        <small>ISO, Top, Front, Right views at true 1:1 mm scale</small>
+      </label>
+
+      <div id="drop" class="drop-zone off" tabindex="0" role="button" aria-label="Choose or drop STEP file">
+        <input type="file" id="file" accept=".step,.stp" hidden>
+        <div id="dropLabel">Select a mode first</div>
+      </div>
+
+      <div id="msg" class="conv-msg"></div>
+      <div id="out"></div>
+    </section>
+  </main>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const msg = $('#msg');
+    const out = $('#out');
+    const drop = $('#drop');
+    const dropLabel = $('#dropLabel');
+    const fileInput = $('#file');
+    const statusEl = $('#convStatus');
+
+    function selectedMode() {
+      return document.querySelector('[name=mode]:checked')?.value || '';
+    }
+
+    document.querySelectorAll('[name=mode]').forEach((r) => {
+      r.onchange = () => {
+        drop.classList.remove('off');
+        dropLabel.textContent = 'Click or drop a .step / .stp file here';
+        out.replaceChildren();
+        msg.className = 'conv-msg';
+        msg.textContent = '';
+        statusEl.textContent = `Mode: ${r.value.toUpperCase()}`;
+      };
+    });
+
+    drop.onclick = () => {
+      if (!selectedMode()) return;
+      fileInput.click();
+    };
+    drop.onkeydown = (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && selectedMode()) {
+        e.preventDefault();
+        fileInput.click();
+      }
+    };
+    drop.ondragover = (e) => {
+      if (!selectedMode()) return;
+      e.preventDefault();
+      drop.classList.add('drag');
+    };
+    drop.ondragleave = () => drop.classList.remove('drag');
+    drop.ondrop = (e) => {
+      e.preventDefault();
+      drop.classList.remove('drag');
+      if (!selectedMode()) return;
+      runConvert(e.dataTransfer.files[0]);
+    };
+    fileInput.onchange = (e) => runConvert(e.target.files[0]);
+
+    async function runConvert(f) {
+      const mode = selectedMode();
+      if (!f || !mode) return;
+      out.replaceChildren();
+      msg.className = 'conv-msg';
+      msg.textContent = 'Converting… large files may take a while.';
+      statusEl.textContent = 'Converting…';
+
+      const fd = new FormData();
+      fd.append('file', f);
+      fd.append('mode', mode);
+      try {
+        const r = await fetch('/convert', { method: 'POST', body: fd });
+        if (!r.ok) {
+          let errMsg = 'Conversion failed';
+          try { errMsg = (await r.json()).error || errMsg; } catch {}
+          throw new Error(errMsg);
+        }
+        const blob = await r.blob();
+        const cd = r.headers.get('Content-Disposition') || '';
+        const name = cd.match(/filename="?([^";]+)/)?.[1] || 'converted';
+        const a = document.createElement('a');
+        a.className = 'btn primary dl-btn';
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        a.textContent = 'Download ' + name;
+        out.appendChild(a);
+        msg.className = 'conv-msg ok';
+        msg.textContent = 'Done.';
+        statusEl.textContent = 'Ready';
+      } catch (err) {
+        msg.className = 'conv-msg er';
+        msg.textContent = err.message;
+        statusEl.textContent = 'Error';
+      } finally {
+        fileInput.value = '';
+      }
+    }
+  </script>
+</body>
+</html>

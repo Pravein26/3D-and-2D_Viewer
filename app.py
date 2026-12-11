@@ -1,12 +1,15 @@
+import io
 import os
+import shutil
+import tempfile
 import time
 import uuid
 from collections import OrderedDict
 
-from flask import Flask, Response, jsonify, render_template, request
+from flask import Flask, Response, jsonify, render_template, request, send_file
 from werkzeug.utils import secure_filename
 
-from cad_engine import CAD_LOCK, CadError, Model
+from cad_engine import CAD_LOCK, CadError, Model, step_to_dxf, step_to_iges
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 UPLOADS = os.path.join(BASE, "uploads")
@@ -46,6 +49,48 @@ def intro():
 @app.route("/app")
 def main_app():
     return render_template("index.html")
+
+
+@app.route("/converter")
+def converter_page():
+    return render_template("converter.html")
+
+
+@app.route("/convert", methods=["POST"])
+def convert():
+    mode = request.form.get("mode")
+    f = request.files.get("file")
+    if mode not in ("iges", "dxf") or f is None or f.filename == "":
+        return jsonify(error="Choose a mode and a STEP file."), 400
+    ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
+    if ext not in ALLOWED:
+        return jsonify(error="Please upload a .step or .stp file."), 400
+
+    tmp = tempfile.mkdtemp()
+    src = os.path.join(tmp, "in.step")
+    base = os.path.splitext(secure_filename(f.filename) or "model")[0]
+    try:
+        f.save(src)
+        if mode == "iges":
+            out, name = os.path.join(tmp, "out.igs"), base + ".igs"
+            step_to_iges(src, out)
+        else:
+            out, name = os.path.join(tmp, "out.dxf"), base + "_views.dxf"
+            step_to_dxf(src, out)
+        with open(out, "rb") as fh:
+            payload = fh.read()
+    except CadError as exc:
+        return jsonify(error=str(exc)), 400
+    except Exception as exc:
+        return jsonify(error=str(exc)), 500
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    return send_file(
+        io.BytesIO(payload),
+        as_attachment=True,
+        download_name=name,
+    )
 
 
 @app.route("/api/upload", methods=["POST"])
