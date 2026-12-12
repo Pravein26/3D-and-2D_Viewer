@@ -72,10 +72,12 @@ def convert():
     try:
         f.save(src)
         if mode == "iges":
-            out, name = os.path.join(tmp, "out.igs"), base + ".igs"
+            name = base + ".igs"
+            out = os.path.join(tmp, name)
             step_to_iges(src, out)
         else:
-            out, name = os.path.join(tmp, "out.dxf"), base + "_views.dxf"
+            name = base + "_views.dxf"
+            out = os.path.join(tmp, name)
             step_to_dxf(src, out)
         with open(out, "rb") as fh:
             payload = fh.read()

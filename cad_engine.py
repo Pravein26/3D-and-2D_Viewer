@@ -1,8 +1,10 @@
 import math
+import os
 import threading
 
 import ezdxf
-from ezdxf import units
+from ezdxf import units, zoom
+from ezdxf.enums import TextEntityAlignment
 import numpy as np
 from OCP.Bnd import Bnd_Box
 from OCP.BRep import BRep_Builder, BRep_Tool
@@ -16,13 +18,14 @@ from OCP.BRepMesh import BRepMesh_IncrementalMesh
 from OCP.BRepTools import BRepTools
 from OCP.GCPnts import GCPnts_TangentialDeflection
 from OCP.GeomAbs import (GeomAbs_Circle, GeomAbs_Cone, GeomAbs_Cylinder,
-                         GeomAbs_Line, GeomAbs_Plane, GeomAbs_Sphere,
-                         GeomAbs_Torus)
+                         GeomAbs_Ellipse, GeomAbs_Line, GeomAbs_Plane,
+                         GeomAbs_Sphere, GeomAbs_Torus)
 from OCP.GProp import GProp_GProps
 from OCP.HLRAlgo import HLRAlgo_Projector
 from OCP.HLRBRep import HLRBRep_Algo, HLRBRep_HLRToShape
 from OCP.IFSelect import IFSelect_RetDone
 from OCP.IGESCAFControl import IGESCAFControl_Writer
+from OCP.IGESControl import IGESControl_Controller
 from OCP.Interface import Interface_Static
 from OCP.STEPCAFControl import STEPCAFControl_Reader
 from OCP.STEPControl import STEPControl_Reader
@@ -772,9 +775,27 @@ def _rows(rows):
 # --------------------------------------------------------------------------
 # STEP conversion (STEP -> IGES / STEP -> 2D DXF)
 # --------------------------------------------------------------------------
+def _set_static_str(key, val):
+    fn = getattr(Interface_Static, "SetCVal_s", None) or getattr(Interface_Static, "SetCVal")
+    fn(key, val)
+
+
+def _set_static_int(key, val):
+    fn = getattr(Interface_Static, "SetIVal_s", None) or getattr(Interface_Static, "SetIVal")
+    fn(key, val)
+
+
 def step_to_iges(step_path, iges_path):
-    """Convert a STEP file to IGES, preserving geometry, colours, names and layers."""
+    """Convert a STEP file to IGES as Manifold Solid B-Rep (for Zeiss CMM / CAD)."""
     with CAD_LOCK:
+        init_ctrl = getattr(IGESControl_Controller, "Init_s", None) or getattr(IGESControl_Controller, "Init")
+        init_ctrl()
+        _set_static_str("xstep.cascade.unit", "MM")
+        _set_static_str("write.iges.unit", "MM")
+        # 1 = Manifold Solid B-Rep (186/514/510) + analytic surfaces instead of loose trimmed faces (144)
+        _set_static_int("write.iges.brep.mode", 1)
+        _set_static_str("write.iges.header.product", os.path.basename(iges_path))
+
         doc = TDocStd_Document(TCollection_ExtendedString("doc"))
         rd = STEPCAFControl_Reader()
         rd.SetColorMode(True)
@@ -784,18 +805,19 @@ def step_to_iges(step_path, iges_path):
             raise CadError("Could not read the STEP file.")
         if not rd.Transfer(doc):
             raise CadError("STEP transfer failed.")
-        set_cval = getattr(Interface_Static, "SetCVal_s", None) or getattr(Interface_Static, "SetCVal")
-        set_cval("write.iges.unit", "MM")
+
         wr = IGESCAFControl_Writer()
         wr.SetColorMode(True)
         wr.SetNameMode(True)
         wr.SetLayerMode(True)
-        wr.Transfer(doc)
+        if not wr.Transfer(doc):
+            raise CadError("IGES transfer failed.")
         if not wr.Write(iges_path):
             raise CadError("IGES write failed.")
 
 
 def _read_step_shape(path):
+    _set_static_str("xstep.cascade.unit", "MM")
     rd = STEPControl_Reader()
     if rd.ReadFile(path) != IFSelect_RetDone:
         raise CadError("Could not read the STEP file.")
@@ -807,24 +829,163 @@ def _read_step_shape(path):
     return shape
 
 
-def _edges_to_polylines(compound):
-    """Return list of [(x, y), ...] from an HLR compound lying in the view XY plane."""
+def _ccw_arc_sweep(a0, a1, am, period):
+    """Return (start, end) with end > start so a CCW sweep passes through am."""
+    a0 %= period
+    a1 %= period
+    am %= period
+    ccw_01 = (a1 - a0) % period
+    ccw_0m = (am - a0) % period
+    if 0 < ccw_0m < ccw_01:
+        return a0, a0 + ccw_01
+    return a1, a1 + ((a0 - a1) % period)
+
+
+def _extract_hlr_entities(compound):
+    """Convert an HLR compound (in the view's XY plane) into native 2D DXF primitives."""
     out = []
     if compound is None or compound.IsNull():
         return out
     exp = TopExp_Explorer(compound, TopAbs_EDGE)
     while exp.More():
         c = BRepAdaptor_Curve(_cast("Edge", exp.Current()))
-        f, l = c.FirstParameter(), c.LastParameter()
-        if c.GetType() == GeomAbs_Line:
-            a, b = c.Value(f), c.Value(l)
-            out.append([(a.X(), a.Y()), (b.X(), b.Y())])
-        else:
-            d = GCPnts_TangentialDeflection(c, math.radians(2), 0.01)
-            pts = [d.Value(i) for i in range(1, d.NbPoints() + 1)]
-            out.append([(p.X(), p.Y()) for p in pts])
         exp.Next()
+        f, l = c.FirstParameter(), c.LastParameter()
+        ctype = c.GetType()
+
+        if ctype == GeomAbs_Line:
+            a, b = c.Value(f), c.Value(l)
+            ax, ay, bx, by = a.X(), a.Y(), b.X(), b.Y()
+            if math.hypot(bx - ax, by - ay) < 1e-6:
+                continue
+            out.append({"kind": "line", "a": (ax, ay), "b": (bx, by)})
+
+        elif ctype == GeomAbs_Circle:
+            circ = c.Circle()
+            cx, cy = circ.Location().X(), circ.Location().Y()
+            r = float(circ.Radius())
+            if r < 1e-6:
+                continue
+            if abs(abs(l - f) - 2 * math.pi) < 1e-4:
+                out.append({"kind": "circle", "center": (cx, cy), "r": r})
+            else:
+                pa, pb, pm = c.Value(f), c.Value(l), c.Value(0.5 * (f + l))
+                ang_a = math.degrees(math.atan2(pa.Y() - cy, pa.X() - cx))
+                ang_b = math.degrees(math.atan2(pb.Y() - cy, pb.X() - cx))
+                ang_m = math.degrees(math.atan2(pm.Y() - cy, pm.X() - cx))
+                s_deg, e_deg = _ccw_arc_sweep(ang_a, ang_b, ang_m, 360.0)
+                out.append({"kind": "arc", "center": (cx, cy), "r": r,
+                            "a0": s_deg % 360.0, "a1": e_deg % 360.0})
+
+        elif ctype == GeomAbs_Ellipse:
+            el = c.Ellipse()
+            cx, cy = el.Location().X(), el.Location().Y()
+            maj_r, min_r = float(el.MajorRadius()), float(el.MinorRadius())
+            if maj_r < 1e-6 or min_r < 1e-6:
+                continue
+            xd = el.XAxis().Direction()
+            mx, my = xd.X() * maj_r, xd.Y() * maj_r
+            ratio = min_r / maj_r
+
+            def _el_t(pnt):
+                dx, dy = pnt.X() - cx, pnt.Y() - cy
+                u = (dx * mx + dy * my) / (maj_r * maj_r)
+                v = (dx * (-my) + dy * mx) / (maj_r * min_r)
+                return math.atan2(v, u)
+
+            if abs(abs(l - f) - 2 * math.pi) < 1e-4:
+                t0, t1 = 0.0, 2 * math.pi
+            else:
+                t0, t1 = _ccw_arc_sweep(
+                    _el_t(c.Value(f)),
+                    _el_t(c.Value(l)),
+                    _el_t(c.Value(0.5 * (f + l))),
+                    2 * math.pi,
+                )
+            out.append({"kind": "ellipse", "center": (cx, cy), "major": (mx, my),
+                        "ratio": ratio, "t0": t0, "t1": t1})
+
+        else:
+            d = GCPnts_TangentialDeflection(c, math.radians(1.0), 0.005)
+            pts = [(d.Value(i).X(), d.Value(i).Y()) for i in range(1, d.NbPoints() + 1)]
+            if len(pts) < 2:
+                pa, pb = c.Value(f), c.Value(l)
+                pts = [(pa.X(), pa.Y()), (pb.X(), pb.Y())]
+            if len(pts) >= 2:
+                out.append({"kind": "poly", "pts": pts})
     return out
+
+
+def _rp(p):
+    return (round(p[0], 4), round(p[1], 4))
+
+
+def _entity_key(e):
+    k = e["kind"]
+    if k == "line":
+        a, b = _rp(e["a"]), _rp(e["b"])
+        return ("line", min(a, b), max(a, b))
+    if k == "circle":
+        return ("circle", _rp(e["center"]), round(e["r"], 4))
+    if k == "arc":
+        return ("arc", _rp(e["center"]), round(e["r"], 4), round(e["a0"], 3), round(e["a1"], 3))
+    if k == "ellipse":
+        cx, cy = e["center"]
+        mx, my = e["major"]
+        rx, ry = -my * e["ratio"], mx * e["ratio"]
+        pts = [(cx + mx * math.cos(t) + rx * math.sin(t),
+                cy + my * math.cos(t) + ry * math.sin(t))
+               for t in (e["t0"], 0.5 * (e["t0"] + e["t1"]), e["t1"])]
+        p0, pm, p1 = _rp(pts[0]), _rp(pts[1]), _rp(pts[2])
+        return ("ellipse", _rp(e["center"]), round(math.hypot(mx, my), 4),
+                round(e["ratio"], 4), min(p0, p1), pm, max(p0, p1))
+    pts = e["pts"]
+    p0, pm, p1 = _rp(pts[0]), _rp(pts[len(pts) // 2]), _rp(pts[-1])
+    return ("poly", len(pts), min(p0, p1), pm, max(p0, p1))
+
+
+def _line_covered_by_visible(line, vis_lines):
+    """True when a hidden line segment lies collinearly inside a visible line segment."""
+    qx0, qy0 = line["a"]
+    qx1, qy1 = line["b"]
+    for vl in vis_lines:
+        px0, py0 = vl["a"]
+        px1, py1 = vl["b"]
+        vx, vy = px1 - px0, py1 - py0
+        length = math.hypot(vx, vy)
+        if length < 1e-6:
+            continue
+        ux, uy = vx / length, vy / length
+        d0 = abs((qx0 - px0) * uy - (qy0 - py0) * ux)
+        d1 = abs((qx1 - px0) * uy - (qy1 - py0) * ux)
+        if d0 > 1e-3 or d1 > 1e-3:
+            continue
+        t0 = (qx0 - px0) * ux + (qy0 - py0) * uy
+        t1 = (qx1 - px0) * ux + (qy1 - py0) * uy
+        if -1e-3 <= t0 <= length + 1e-3 and -1e-3 <= t1 <= length + 1e-3:
+            return True
+    return False
+
+
+def _dedup_and_filter(vis, hid):
+    vis_out, seen_vis = [], set()
+    for e in vis:
+        key = _entity_key(e)
+        if key not in seen_vis:
+            seen_vis.add(key)
+            vis_out.append(e)
+
+    vis_lines = [e for e in vis_out if e["kind"] == "line"]
+    hid_out, seen_hid = [], set()
+    for e in hid:
+        key = _entity_key(e)
+        if key in seen_vis or key in seen_hid:
+            continue
+        if e["kind"] == "line" and _line_covered_by_visible(e, vis_lines):
+            continue
+        seen_hid.add(key)
+        hid_out.append(e)
+    return vis_out, hid_out
 
 
 def _project_hlr(shape, zdir, xdir):
@@ -837,22 +998,84 @@ def _project_hlr(shape, zdir, xdir):
     h = HLRBRep_HLRToShape(algo)
     vis, hid = [], []
     for fn in ("VCompound", "Rg1LineVCompound", "OutLineVCompound"):
-        vis += _edges_to_polylines(getattr(h, fn)())
+        vis += _extract_hlr_entities(getattr(h, fn)())
     for fn in ("HCompound", "Rg1LineHCompound", "OutLineHCompound"):
-        hid += _edges_to_polylines(getattr(h, fn)())
-    return vis, hid
+        hid += _extract_hlr_entities(getattr(h, fn)())
+    return _dedup_and_filter(vis, hid)
 
 
-def _poly_bbox(polys):
-    xs = [p[0] for pl in polys for p in pl]
-    ys = [p[1] for pl in polys for p in pl]
+def _entity_bbox(entities):
+    xs, ys = [], []
+    for e in entities:
+        k = e["kind"]
+        if k == "line":
+            xs.extend((e["a"][0], e["b"][0]))
+            ys.extend((e["a"][1], e["b"][1]))
+        elif k == "circle":
+            cx, cy = e["center"]
+            r = e["r"]
+            xs.extend((cx - r, cx + r))
+            ys.extend((cy - r, cy + r))
+        elif k == "arc":
+            cx, cy = e["center"]
+            r = e["r"]
+            a0, a1 = e["a0"] % 360.0, e["a1"] % 360.0
+            sweep = (a1 - a0) % 360.0
+            angles = [a0, a1]
+            for card in (0.0, 90.0, 180.0, 270.0):
+                if (card - a0) % 360.0 <= sweep:
+                    angles.append(card)
+            for ang in angles:
+                rad = math.radians(ang)
+                xs.append(cx + r * math.cos(rad))
+                ys.append(cy + r * math.sin(rad))
+        elif k == "ellipse":
+            cx, cy = e["center"]
+            mx, my = e["major"]
+            rx, ry = -my * e["ratio"], mx * e["ratio"]
+            t0, t1 = e["t0"], e["t1"]
+            for i in range(33):
+                t = t0 + (t1 - t0) * (i / 32.0)
+                xs.append(cx + mx * math.cos(t) + rx * math.sin(t))
+                ys.append(cy + my * math.cos(t) + ry * math.sin(t))
+        else:
+            for px, py in e["pts"]:
+                xs.append(px)
+                ys.append(py)
     if not xs or not ys:
         return 0.0, 0.0, 0.0, 0.0
     return min(xs), min(ys), max(xs), max(ys)
 
 
+def _emit_dxf_entities(msp, entities, layer, dx, dy):
+    attr = {"layer": layer}
+    for e in entities:
+        k = e["kind"]
+        if k == "line":
+            msp.add_line((e["a"][0] + dx, e["a"][1] + dy),
+                         (e["b"][0] + dx, e["b"][1] + dy), dxfattribs=attr)
+        elif k == "circle":
+            msp.add_circle((e["center"][0] + dx, e["center"][1] + dy),
+                           e["r"], dxfattribs=attr)
+        elif k == "arc":
+            msp.add_arc((e["center"][0] + dx, e["center"][1] + dy),
+                        e["r"], e["a0"], e["a1"], dxfattribs=attr)
+        elif k == "ellipse":
+            msp.add_ellipse((e["center"][0] + dx, e["center"][1] + dy),
+                            e["major"], e["ratio"],
+                            start_param=e["t0"], end_param=e["t1"],
+                            dxfattribs=attr)
+        else:
+            pts = [(x + dx, y + dy) for x, y in e["pts"]]
+            closed = math.hypot(pts[0][0] - pts[-1][0], pts[0][1] - pts[-1][1]) < 1e-4
+            if closed and len(pts) > 3:
+                msp.add_lwpolyline(pts[:-1], close=True, dxfattribs=attr)
+            else:
+                msp.add_lwpolyline(pts, dxfattribs=attr)
+
+
 def step_to_dxf(step_path, dxf_path):
-    """Project a STEP file to 2D DXF (Front, Top, Right, ISO views at 1:1 mm)."""
+    """Project a STEP file to 2D AutoCAD DXF (Front, Top, Right, ISO views at 1:1 mm)."""
     with CAD_LOCK:
         shape = _read_step_shape(step_path)
         views = {  # name: (view direction toward viewer, view X axis)
@@ -863,41 +1086,59 @@ def step_to_dxf(step_path, dxf_path):
         }
         data = {n: _project_hlr(shape, z, x) for n, (z, x) in views.items()}
 
-    box = {n: _poly_bbox(v + h) for n, (v, h) in data.items()}
+    box = {n: _entity_bbox(v + h) for n, (v, h) in data.items()}
     w = {n: b[2] - b[0] for n, b in box.items()}
     h_ = {n: b[3] - b[1] for n, b in box.items()}
-    max_dim = max(list(w.values()) + list(h_.values())) or 1.0
-    gap = 0.25 * max_dim
+    max_span = max(list(w.values()) + list(h_.values())) or 1.0
+    gap = max(10.0, 0.25 * max_span)
 
-    # Third-angle layout: FRONT centre, TOP above, RIGHT to the right, ISO top-right
-    pos = {
-        "FRONT": (0, 0),
-        "TOP": (0, h_["FRONT"] + gap),
-        "RIGHT": (w["FRONT"] + gap, 0),
-        "ISO": (w["FRONT"] + gap, h_["FRONT"] + gap),
-    }
+    # True third-angle orthographic alignment: TOP aligns X with FRONT; RIGHT aligns Y with FRONT
+    fx0, fy0, fx1, fy1 = box["FRONT"]
+    tx0, ty0, tx1, _ = box["TOP"]
+    rx0, ry0, _, _ = box["RIGHT"]
+    ix0, iy0, _, _ = box["ISO"]
+
+    dx_f, dy_f = -fx0, -fy0
+    dx_t, dy_t = dx_f, (fy1 + dy_f) + gap - ty0
+    right_col_x = max(fx1 + dx_f, tx1 + dx_t) + gap
+    dx_r, dy_r = right_col_x - rx0, dy_f
+    dx_i, dy_i = right_col_x - ix0, (fy1 + dy_f) + gap - iy0
+    shifts = {"FRONT": (dx_f, dy_f), "TOP": (dx_t, dy_t),
+              "RIGHT": (dx_r, dy_r), "ISO": (dx_i, dy_i)}
 
     doc = ezdxf.new("R2010", setup=True)
     doc.units = units.MM
-    doc.layers.add("VISIBLE", color=7)
-    doc.layers.add("HIDDEN", color=8, linetype="HIDDEN")
-    doc.layers.add("LABELS", color=3)
+    doc.header["$INSUNITS"] = 4
+    doc.header["$MEASUREMENT"] = 1
+    doc.header["$LTSCALE"] = max(0.5, round(max_span / 60.0, 2))
+    doc.layers.add("VISIBLE", color=7, linetype="Continuous", lineweight=35)
+    doc.layers.add("HIDDEN", color=8, linetype="DASHED", lineweight=18)
+    doc.layers.add("LABELS", color=3, linetype="Continuous", lineweight=18)
     msp = doc.modelspace()
-    max_w = max(w.values()) or 1.0
-    max_h = max(h_.values()) or 1.0
+
+    text_h = max(2.5, 0.035 * max_span)
+    all_x, all_y = [], []
     for n, (vis, hid) in data.items():
-        x0, y0, _, _ = box[n]
-        dx, dy = pos[n][0] - x0, pos[n][1] - y0
-        for polys, layer in ((vis, "VISIBLE"), (hid, "HIDDEN")):
-            for pl in polys:
-                pts = [(x + dx, y + dy) for x, y in pl]
-                if len(pts) == 2:
-                    msp.add_line(pts[0], pts[1], dxfattribs={"layer": layer})
-                elif len(pts) > 2:
-                    msp.add_lwpolyline(pts, dxfattribs={"layer": layer})
-        msp.add_text(
-            n + (" (isometric, foreshortened)" if n == "ISO" else ""),
-            height=max(2.0, 0.04 * max_w),
-            dxfattribs={"layer": "LABELS"},
-        ).set_placement((pos[n][0], pos[n][1] - 0.08 * max_h - 2))
+        dx, dy = shifts[n]
+        _emit_dxf_entities(msp, vis, "VISIBLE", dx, dy)
+        _emit_dxf_entities(msp, hid, "HIDDEN", dx, dy)
+
+        x0, y0, x1, y1 = box[n]
+        cx = 0.5 * (x0 + x1) + dx
+        ly = y0 + dy - 1.2 * text_h
+        label = n + (" (ISOMETRIC)" if n == "ISO" else "")
+        msp.add_text(label, height=text_h, dxfattribs={"layer": "LABELS"}).set_placement(
+            (cx, ly), align=TextEntityAlignment.TOP_CENTER
+        )
+        all_x.extend((x0 + dx, x1 + dx))
+        all_y.extend((ly - text_h, y1 + dy))
+
+    if all_x and all_y:
+        ext_min = (min(all_x), min(all_y), 0.0)
+        ext_max = (max(all_x), max(all_y), 0.0)
+        doc.header["$EXTMIN"] = ext_min
+        doc.header["$EXTMAX"] = ext_max
+        doc.header["$LIMMIN"] = (ext_min[0], ext_min[1])
+        doc.header["$LIMMAX"] = (ext_max[0], ext_max[1])
+    zoom.extents(msp)
     doc.saveas(dxf_path)
