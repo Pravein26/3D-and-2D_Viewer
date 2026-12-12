@@ -1,6 +1,7 @@
 import math
 import os
 import threading
+import datetime
 
 import ezdxf
 from ezdxf import units, zoom
@@ -785,35 +786,190 @@ def _set_static_int(key, val):
     fn(key, val)
 
 
-def step_to_iges(step_path, iges_path):
-    """Convert a STEP file to IGES as Manifold Solid B-Rep (for Zeiss CMM / CAD)."""
+# --------------------------------------------------------------------------
+# IGES  (core behaviour unchanged: default profile "brep" == original output)
+# --------------------------------------------------------------------------
+# Different CMM / CAD importers understand different IGES entity families.
+#   brep  : Manifold Solid B-Rep (186/514/510) + analytic surfaces (190/192)  <- original
+#   faces : classic trimmed surfaces (144/142/143) + planes/revolutions
+#   nurbs : trimmed surfaces with planes converted to NURBS (128) - the most
+#           widely readable form when an importer ignores analytic surfaces
+IGES_PROFILES = {
+    "brep":  {"brep_mode": 1, "convert": "Off", "plane": "Plane"},
+    "faces": {"brep_mode": 0, "convert": "Off", "plane": "Plane"},
+    "nurbs": {"brep_mode": 0, "convert": "On",  "plane": "BSpline"},
+}
+
+
+def _count(shape, kind):
+    n, ex = 0, TopExp_Explorer(shape, kind)
+    while ex.More():
+        n += 1
+        ex.Next()
+    return n
+
+
+def _shape_stats(shape):
+    """Volume / area / bbox / topology counts used to compare source vs output."""
+    box = Bnd_Box()
+    try:
+        BRepBndLib.AddOptimal_s(shape, box, False, False)
+    except Exception:
+        BRepBndLib.Add_s(shape, box)
+    lo, hi = box.CornerMin(), box.CornerMax()
+    ap = GProp_GProps()
+    BRepGProp.SurfaceProperties_s(shape, ap)
+    nsol = _count(shape, TopAbs_SOLID)
+    vol = None
+    if nsol:
+        vp = GProp_GProps()
+        BRepGProp.VolumeProperties_s(shape, vp)
+        vol = float(vp.Mass())
+    return {"solids": nsol, "faces": _count(shape, TopAbs_FACE),
+            "edges": _count(shape, TopAbs_EDGE), "area": float(ap.Mass()),
+            "volume": vol,
+            "bbox_min": [lo.X(), lo.Y(), lo.Z()], "bbox_max": [hi.X(), hi.Y(), hi.Z()]}
+
+
+def _heal_shape(shape, tol=1e-5, merge_faces=False):
+    """Optional shape healing before export (closes tiny gaps, fixes wires)."""
+    from OCP.ShapeFix import ShapeFix_Shape
+    fx = ShapeFix_Shape(shape)
+    fx.SetPrecision(tol)
+    fx.Perform()
+    out = fx.Shape()
+    if merge_faces:
+        from OCP.ShapeUpgrade import ShapeUpgrade_UnifySameDomain
+        u = ShapeUpgrade_UnifySameDomain(out, True, True, False)
+        u.Build()
+        out = u.Shape()
+    return out
+
+
+def _read_iges_shape(path):
+    from OCP.IGESControl import IGESControl_Reader
+    rd = IGESControl_Reader()
+    if rd.ReadFile(path) != IFSelect_RetDone:
+        raise CadError("Written IGES could not be read back.")
+    rd.TransferRoots()
+    shape = rd.OneShape()
+    if shape.IsNull():
+        raise CadError("Written IGES read back as an empty shape.")
+    return shape
+
+
+def verify_conversion(src_shape, out_shape, tol_rel=1e-3, tol_abs=1e-2):
+    """Compare source and re-imported shapes -> {'ok', 'source', 'output', 'warnings'}."""
+    a, b = _shape_stats(src_shape), _shape_stats(out_shape)
+    warns = []
+    if b["faces"] < a["faces"]:
+        warns.append(f"Output has fewer faces ({b['faces']}) than source ({a['faces']}).")
+    if a["area"] > 0 and abs(a["area"] - b["area"]) / a["area"] > tol_rel:
+        warns.append(f"Surface area differs: {a['area']:.3f} -> {b['area']:.3f} mm2.")
+    if a["volume"] and b["volume"] and abs(a["volume"] - b["volume"]) / a["volume"] > tol_rel:
+        warns.append(f"Volume differs: {a['volume']:.3f} -> {b['volume']:.3f} mm3.")
+    dbox = max(abs(x - y) for x, y in zip(a["bbox_min"] + a["bbox_max"], b["bbox_min"] + b["bbox_max"]))
+    if dbox > tol_abs:
+        warns.append(f"Bounding box shifted/scaled by up to {dbox:.4f} mm.")
+    return {"ok": not warns, "source": a, "output": b, "warnings": warns}
+
+
+def step_to_iges(step_path, iges_path, profile="brep", precision=None,
+                 heal=False, merge_faces=False, verify=True):
+    """Convert a STEP file to IGES (for Zeiss CMM / CAD).
+
+    profile     'brep' (default, original behaviour) | 'faces' | 'nurbs'
+    precision   e.g. 1e-5 -> write tolerance in mm (OCC default is 1e-3)
+    heal        run ShapeFix first (uses the plain writer: names/colours are not carried)
+    merge_faces also merge split coplanar/co-cylindrical faces (only with heal=True)
+    verify      re-read the written IGES and compare area/volume/bbox/faces to the STEP
+    Returns a report dict (earlier versions returned None).
+    """
+    if profile not in IGES_PROFILES:
+        raise CadError(f"Unknown IGES profile {profile!r}; use one of {sorted(IGES_PROFILES)}")
+    prof = IGES_PROFILES[profile]
     with CAD_LOCK:
         init_ctrl = getattr(IGESControl_Controller, "Init_s", None) or getattr(IGESControl_Controller, "Init")
         init_ctrl()
         _set_static_str("xstep.cascade.unit", "MM")
         _set_static_str("write.iges.unit", "MM")
         # 1 = Manifold Solid B-Rep (186/514/510) + analytic surfaces instead of loose trimmed faces (144)
-        _set_static_int("write.iges.brep.mode", 1)
+        _set_static_int("write.iges.brep.mode", prof["brep_mode"])
+        _set_static_str("write.convertsurface.mode", prof["convert"])
+        _set_static_str("write.iges.plane.mode", prof["plane"])
         _set_static_str("write.iges.header.product", os.path.basename(iges_path))
+        if precision:
+            _set_static_int("write.precision.mode", 2)          # 2 = User value
+            _set_static_str("write.precision.val", repr(float(precision)))
+        else:
+            _set_static_int("write.precision.mode", 0)          # OCC default (average)
 
-        doc = TDocStd_Document(TCollection_ExtendedString("doc"))
-        rd = STEPCAFControl_Reader()
-        rd.SetColorMode(True)
-        rd.SetNameMode(True)
-        rd.SetLayerMode(True)
-        if rd.ReadFile(step_path) != IFSelect_RetDone:
-            raise CadError("Could not read the STEP file.")
-        if not rd.Transfer(doc):
-            raise CadError("STEP transfer failed.")
+        report = {"profile": profile, "heal": bool(heal), "precision": precision}
+        if heal:
+            from OCP.IGESControl import IGESControl_Writer
+            shape = _heal_shape(_read_step_shape(step_path),
+                                tol=float(precision or 1e-5), merge_faces=merge_faces)
+            wr = IGESControl_Writer("MM", prof["brep_mode"])
+            wr.AddShape(shape)
+            wr.ComputeModel()
+            if not wr.Write(iges_path):
+                raise CadError("IGES write failed.")
+        else:
+            doc = TDocStd_Document(TCollection_ExtendedString("doc"))
+            rd = STEPCAFControl_Reader()
+            rd.SetColorMode(True)
+            rd.SetNameMode(True)
+            rd.SetLayerMode(True)
+            if rd.ReadFile(step_path) != IFSelect_RetDone:
+                raise CadError("Could not read the STEP file.")
+            if not rd.Transfer(doc):
+                raise CadError("STEP transfer failed.")
 
-        wr = IGESCAFControl_Writer()
-        wr.SetColorMode(True)
-        wr.SetNameMode(True)
-        wr.SetLayerMode(True)
-        if not wr.Transfer(doc):
-            raise CadError("IGES transfer failed.")
-        if not wr.Write(iges_path):
-            raise CadError("IGES write failed.")
+            wr = IGESCAFControl_Writer()
+            wr.SetColorMode(True)
+            wr.SetNameMode(True)
+            wr.SetLayerMode(True)
+            if not wr.Transfer(doc):
+                raise CadError("IGES transfer failed.")
+            if not wr.Write(iges_path):
+                raise CadError("IGES write failed.")
+
+        report["entities"] = iges_entity_summary(iges_path)
+        if verify:
+            try:
+                rep = verify_conversion(_read_step_shape(step_path), _read_iges_shape(iges_path))
+                report.update({"ok": rep["ok"], "source": rep["source"],
+                               "output": rep["output"], "warnings": rep["warnings"]})
+            except Exception as exc:          # verification must never break the export
+                report.update({"ok": None, "warnings": [f"Verification skipped: {exc}"]})
+        return report
+
+
+def iges_entity_summary(iges_path):
+    """{'144': 9, '128': 7, ...} count of IGES entity types in the Directory section."""
+    out = {}
+    with open(iges_path, "r", errors="replace") as fh:
+        for line in fh:
+            if len(line) >= 80 and line[72] == "D" and line[73:80].strip().isdigit() \
+                    and int(line[73:80]) % 2 == 1:
+                k = line[:8].strip()
+                out[k] = out.get(k, 0) + 1
+    return out
+
+
+def step_to_iges_variants(step_path, out_dir, base=None, **kw):
+    """Write every IGES profile side by side so each can be tried in Calypso.
+    Returns {profile: {'path':..., 'report':...} or {'error':...}}."""
+    os.makedirs(out_dir, exist_ok=True)
+    base = base or os.path.splitext(os.path.basename(step_path))[0]
+    res = {}
+    for prof in IGES_PROFILES:
+        path = os.path.join(out_dir, f"{base}_{prof}.igs")
+        try:
+            res[prof] = {"path": path, "report": step_to_iges(step_path, path, profile=prof, **kw)}
+        except CadError as exc:
+            res[prof] = {"error": str(exc)}
+    return res
 
 
 def _read_step_shape(path):
@@ -1074,8 +1230,149 @@ def _emit_dxf_entities(msp, entities, layer, dx, dy):
                 msp.add_lwpolyline(pts, dxfattribs=attr)
 
 
-def step_to_dxf(step_path, dxf_path):
-    """Project a STEP file to 2D AutoCAD DXF (Front, Top, Right, ISO views at 1:1 mm)."""
+# --------------------------------------------------------------------------
+# DXF enrichment (additive layers only: VISIBLE / HIDDEN geometry is untouched)
+# --------------------------------------------------------------------------
+def _view_basis(zdir, xdir):
+    """2D view axes exactly as gp_Ax2(origin, zdir, xdir) builds them."""
+    z = _unit(np.array(zdir, dtype=float))
+    x = np.array(xdir, dtype=float)
+    x = _unit(x - np.dot(x, z) * z)
+    return x, np.cross(z, x), z
+
+
+def _step_features(step_path):
+    """Holes / bosses found with the engine's own Model.hole_info(); fillets are skipped."""
+    m = Model(step_path, os.path.basename(step_path))
+    feats, seen, partial = [], set(), 0
+    for fid, f in enumerate(m.faces):
+        if fid in seen or BRepAdaptor_Surface(f).GetType() != GeomAbs_Cylinder:
+            continue
+        try:
+            h = m.hole_info(fid)
+        except Exception:
+            continue
+        seen.update(h["faceIds"])
+        cover = 0.0
+        for g in h["faceIds"]:
+            u0, u1, _, _ = BRepTools.UVBounds_s(m.faces[g])
+            cover += (u1 - u0)
+        if cover < 1.5 * math.pi:          # < 270 deg of wall: a fillet / arc, not a hole
+            partial += 1
+            continue
+        feats.append(h)
+    feats.sort(key=lambda h: (not h["concave"], round(h["diameter"], 4),
+                              tuple(round(c, 3) for c in h["center"])))
+    nh = nb = 0
+    for h in feats:
+        if h["concave"]:
+            nh += 1
+            h["tag"] = f"H{nh}"
+        else:
+            nb += 1
+            h["tag"] = f"B{nb}"
+        h["short"] = ("THRU" if h["kind"] == "through hole" else
+                      "BLIND" if h["concave"] else "BOSS")
+    return feats, partial
+
+
+def _axis_name(d):
+    d = _unit(np.array(d, dtype=float))
+    for i, n in enumerate("XYZ"):
+        if abs(abs(d[i]) - 1.0) < 1e-6:
+            return n
+    return f"({d[0]:.3f},{d[1]:.3f},{d[2]:.3f})"
+
+
+def _add_centermarks(msp, entities, dx, dy, ext=1.25):
+    n = 0
+    for e in entities:
+        if e["kind"] != "circle":
+            continue
+        cx, cy, r = e["center"][0] + dx, e["center"][1] + dy, e["r"]
+        k = r * ext
+        msp.add_line((cx - k, cy), (cx + k, cy), dxfattribs={"layer": "CENTER"})
+        msp.add_line((cx, cy - k), (cx, cy + k), dxfattribs={"layer": "CENTER"})
+        n += 1
+    return n
+
+
+def _add_overall_dims(msp, name, box, dx, dy, span, text_h):
+    """AutoCAD-native linear dimensions: width above, height to the left of a view."""
+    x0, y0, x1, y1 = box[0] + dx, box[1] + dy, box[2] + dx, box[3] + dy
+    off = 0.06 * span + 1.5 * text_h
+    ov = {"dimtxt": text_h * 0.8, "dimasz": text_h * 0.8, "dimexe": text_h * 0.4,
+          "dimexo": text_h * 0.3, "dimgap": text_h * 0.25, "dimdec": 2,
+          "dimlfac": 1.0, "dimzin": 8}   # dimlfac 1: EZDXF style defaults to x100 (cm->mm)
+    n = 0
+    if x1 - x0 > 1e-6:
+        d = msp.add_linear_dim(base=(x0, y1 + off), p1=(x0, y1), p2=(x1, y1), angle=0,
+                               dimstyle="EZDXF", override=ov, dxfattribs={"layer": "DIMENSIONS"})
+        d.render()
+        n += 1
+    if y1 - y0 > 1e-6:
+        d = msp.add_linear_dim(base=(x0 - off, y0), p1=(x0, y0), p2=(x0, y1), angle=90,
+                               dimstyle="EZDXF", override=ov, dxfattribs={"layer": "DIMENSIONS"})
+        d.render()
+        n += 1
+    return n
+
+
+def _add_hole_tags(msp, feats, views, shifts, text_h, cap=80):
+    """Print the hole ID next to every hole whose axis looks straight into a view."""
+    n = 0
+    for name, (zdir, xdir) in views.items():
+        if name == "ISO":
+            continue
+        X, Y, Z = _view_basis(zdir, xdir)
+        dx, dy = shifts[name]
+        for h in feats:
+            if abs(abs(float(np.dot(_unit(np.array(h["axisDir"])), Z))) - 1.0) > 1e-6:
+                continue
+            p = np.array(h["center"])
+            cx, cy, r = float(p @ X) + dx, float(p @ Y) + dy, h["radius"]
+            msp.add_text(h["tag"], height=0.7 * text_h, dxfattribs={"layer": "HOLE_TAGS"}) \
+                .set_placement((cx + 0.75 * r + 0.3 * text_h, cy + 0.75 * r + 0.3 * text_h),
+                               align=TextEntityAlignment.BOTTOM_LEFT)
+            n += 1
+            if n >= cap:
+                return n
+    return n
+
+
+def _add_table(msp, x, y, header, rows, th, layer):
+    """Simple ruled table of TEXT cells; (x, y) = top-left. Returns (width, height)."""
+    cw = [max(len(str(r[i])) for r in [header] + rows) * th * 0.8 + 1.2 * th
+          for i in range(len(header))]
+    rh = 1.7 * th
+    W, H = sum(cw), rh * (len(rows) + 1)
+    for ri, row in enumerate([header] + rows):
+        cx = x
+        for ci, cell in enumerate(row):
+            msp.add_text(str(cell), height=th, dxfattribs={"layer": layer}).set_placement(
+                (cx + 0.6 * th, y - ri * rh - 0.85 * th), align=TextEntityAlignment.MIDDLE_LEFT)
+            cx += cw[ci]
+    for ri in range(len(rows) + 2):
+        yy = y - ri * rh
+        msp.add_line((x, yy), (x + W, yy), dxfattribs={"layer": layer})
+    cx = x
+    for c in cw + [0]:
+        msp.add_line((cx, y), (cx, y - H), dxfattribs={"layer": layer})
+        cx += c
+    return W, H
+
+
+def step_to_dxf(step_path, dxf_path, annotate=True, dimensions=True, centermarks=True,
+                hole_table=True, title_block=True):
+    """Project a STEP file to 2D AutoCAD DXF (Front, Top, Right, ISO views at 1:1 mm).
+
+    annotate=False reproduces the original drawing exactly (VISIBLE/HIDDEN/LABELS only).
+    With annotate=True extra layers are added, none of them touching the geometry:
+      CENTER (centre marks) | DIMENSIONS (overall native dims) | HOLE_TAGS + HOLE_TABLE
+      (diameter, depth, axis, XYZ of every hole/boss) | TITLE (model data block).
+    Returns a small summary dict.
+    """
+    warnings = []
     with CAD_LOCK:
         shape = _read_step_shape(step_path)
         views = {  # name: (view direction toward viewer, view X axis)
@@ -1085,6 +1382,17 @@ def step_to_dxf(step_path, dxf_path):
             "ISO":   ((1, -1, 1), (1, 1, 0)),
         }
         data = {n: _project_hlr(shape, z, x) for n, (z, x) in views.items()}
+        stats, feats, n_partial = None, [], 0
+        if annotate:
+            try:
+                stats = _shape_stats(shape)
+            except Exception as exc:
+                warnings.append(f"Model statistics skipped: {exc}")
+            if hole_table or title_block:
+                try:
+                    feats, n_partial = _step_features(step_path)
+                except Exception as exc:
+                    warnings.append(f"Feature extraction skipped: {exc}")
 
     box = {n: _entity_bbox(v + h) for n, (v, h) in data.items()}
     w = {n: b[2] - b[0] for n, b in box.items()}
@@ -1114,10 +1422,17 @@ def step_to_dxf(step_path, dxf_path):
     doc.layers.add("VISIBLE", color=7, linetype="Continuous", lineweight=35)
     doc.layers.add("HIDDEN", color=8, linetype="DASHED", lineweight=18)
     doc.layers.add("LABELS", color=3, linetype="Continuous", lineweight=18)
+    if annotate:
+        doc.layers.add("CENTER", color=1, linetype="CENTER", lineweight=13)
+        doc.layers.add("DIMENSIONS", color=2, linetype="Continuous", lineweight=18)
+        doc.layers.add("HOLE_TAGS", color=5, linetype="Continuous", lineweight=13)
+        doc.layers.add("HOLE_TABLE", color=7, linetype="Continuous", lineweight=13)
+        doc.layers.add("TITLE", color=7, linetype="Continuous", lineweight=18)
     msp = doc.modelspace()
 
     text_h = max(2.5, 0.035 * max_span)
     all_x, all_y = [], []
+    n_dims = n_cm = 0
     for n, (vis, hid) in data.items():
         dx, dy = shifts[n]
         _emit_dxf_entities(msp, vis, "VISIBLE", dx, dy)
@@ -1133,6 +1448,64 @@ def step_to_dxf(step_path, dxf_path):
         all_x.extend((x0 + dx, x1 + dx))
         all_y.extend((ly - text_h, y1 + dy))
 
+        if annotate and n != "ISO":          # ISO is foreshortened: no dims / centre marks
+            if centermarks:
+                n_cm += _add_centermarks(msp, vis, dx, dy)
+            if dimensions:
+                try:
+                    n_dims += _add_overall_dims(msp, n, box[n], dx, dy, max_span, text_h)
+                    off = 0.06 * max_span + 1.5 * text_h
+                    all_x.append(x0 + dx - off - 2 * text_h)
+                    all_y.append(y1 + dy + off + 2 * text_h)
+                except Exception as exc:
+                    warnings.append(f"Dimension skipped on {n}: {exc}")
+
+    summary = {"views": list(views), "centermarks": n_cm, "dimensions": n_dims,
+               "holes": sum(1 for h in feats if h["concave"]),
+               "bosses": sum(1 for h in feats if not h["concave"]),
+               "fillet_like_cylinders_skipped": n_partial, "warnings": warnings}
+
+    if annotate:
+        if feats:
+            summary["hole_tags"] = _add_hole_tags(msp, feats, views, shifts, text_h)
+        # ---- data blocks below the drawing --------------------------------
+        th = max(2.0, 0.025 * max_span)
+        left = min(all_x) if all_x else 0.0
+        cursor = (min(all_y) if all_y else 0.0) - gap * 0.6
+        if title_block:
+            lines = ["MODEL DATA", f"SOURCE FILE : {os.path.basename(step_path)}",
+                     "UNITS       : mm   (drawing scale 1:1, third-angle projection)",
+                     f"GENERATED   : {datetime.date.today().isoformat()}"]
+            if stats:
+                size = [stats["bbox_max"][i] - stats["bbox_min"][i] for i in range(3)]
+                lines += [f"BOUNDING BOX: {size[0]:.3f} x {size[1]:.3f} x {size[2]:.3f} mm (X x Y x Z)",
+                          f"SURFACE AREA: {stats['area']:.3f} mm2",
+                          f"SOLIDS/FACES: {stats['solids']} / {stats['faces']}"]
+                if stats["volume"] is not None:
+                    lines.insert(-1, f"VOLUME      : {stats['volume']:.3f} mm3")
+                try:
+                    doc.header.custom_vars.append("SOURCE_FILE", os.path.basename(step_path))
+                    doc.header.custom_vars.append("BBOX_XYZ_MM", "{:.3f} x {:.3f} x {:.3f}".format(*size))
+                    if stats["volume"] is not None:
+                        doc.header.custom_vars.append("VOLUME_MM3", f"{stats['volume']:.3f}")
+                except Exception:
+                    pass
+            if feats:
+                lines.append(f"HOLES/BOSSES: {summary['holes']} / {summary['bosses']}")
+            for i, ln in enumerate(lines):
+                msp.add_text(ln, height=th * (1.2 if i == 0 else 1.0),
+                             dxfattribs={"layer": "TITLE"}).set_placement(
+                    (left, cursor - i * 1.8 * th), align=TextEntityAlignment.TOP_LEFT)
+            cursor -= (len(lines) + 1) * 1.8 * th
+        if hole_table and feats:
+            hdr = ("ID", "TYPE", "DIA mm", "DEPTH mm", "AXIS", "X", "Y", "Z")
+            rows = [(h["tag"], h["short"], f"{h['diameter']:.3f}", f"{h['length']:.3f}",
+                     _axis_name(h["axisDir"]), *(f"{c:.3f}" for c in h["center"])) for h in feats]
+            msp.add_text("HOLE / BOSS TABLE  (centre XYZ in STEP model coordinates)",
+                         height=th, dxfattribs={"layer": "HOLE_TABLE"}).set_placement(
+                (left, cursor), align=TextEntityAlignment.TOP_LEFT)
+            _add_table(msp, left, cursor - 2.0 * th, hdr, rows, th, "HOLE_TABLE")
+
     if all_x and all_y:
         ext_min = (min(all_x), min(all_y), 0.0)
         ext_max = (max(all_x), max(all_y), 0.0)
@@ -1142,3 +1515,72 @@ def step_to_dxf(step_path, dxf_path):
         doc.header["$LIMMAX"] = (ext_max[0], ext_max[1])
     zoom.extents(msp)
     doc.saveas(dxf_path)
+    return summary
+
+
+def step_to_dxf_3d(step_path, dxf_path, edges=True, axes=True):
+    """True 3D DXF for AutoCAD: one MESH per surface type (layers FACES_<type>),
+    the B-rep edges as 3D lines (EDGES_3D) and hole axes (AXES_3D). Units mm."""
+    with CAD_LOCK:
+        m = Model(step_path, os.path.basename(step_path))
+        ftype = [TYPE_NAMES.get(BRepAdaptor_Surface(f).GetType(), "other") for f in m.faces]
+        feats = []
+        if axes:
+            try:
+                feats, _ = _step_features(step_path)
+            except Exception:
+                feats = []
+    pos = m.mesh["positions"].astype(float)
+    idx = m.mesh["indices"].astype(int)
+    tri_face = m.mesh["tri_face"]
+
+    doc = ezdxf.new("R2010", setup=True)
+    doc.units = units.MM
+    doc.header["$INSUNITS"] = 4
+    colors = {"plane": 7, "cylinder": 4, "cone": 5, "sphere": 6, "torus": 3, "other": 8}
+    for t, c in colors.items():
+        doc.layers.add(f"FACES_{t.upper()}", color=c)
+    doc.layers.add("EDGES_3D", color=7)
+    doc.layers.add("AXES_3D", color=1, linetype="CENTER")
+    msp = doc.modelspace()
+
+    by_type = {}
+    for ti in range(len(idx)):
+        by_type.setdefault(ftype[int(tri_face[ti])], []).append(idx[ti])
+    for t, tris in by_type.items():
+        tris = np.array(tris)
+        used = np.unique(tris.reshape(-1))
+        remap = {int(o): i for i, o in enumerate(used)}
+        mesh = msp.add_mesh(dxfattribs={"layer": f"FACES_{t.upper()}"})
+        with mesh.edit_data() as md:
+            md.vertices = [tuple(map(float, pos[o])) for o in used]
+            md.faces = [tuple(remap[int(v)] for v in tri) for tri in tris]
+    n_edges = 0
+    if edges:   # exact B-rep edges, discretised here (independent of the viewer tessellation)
+        with CAD_LOCK:
+            seen = ShapeMap()
+            ex = TopExp_Explorer(m.shape, TopAbs_EDGE)
+            while ex.More():
+                edge = _cast("Edge", ex.Current())
+                ex.Next()
+                if edge in seen or BRep_Tool.Degenerated_s(edge):
+                    continue
+                seen[edge] = True
+                try:
+                    g = GCPnts_TangentialDeflection(BRepAdaptor_Curve(edge), math.radians(2.0), 0.01)
+                    pts = [(g.Value(i).X(), g.Value(i).Y(), g.Value(i).Z())
+                           for i in range(1, g.NbPoints() + 1)]
+                except Exception:
+                    continue
+                if len(pts) >= 2:
+                    msp.add_polyline3d(pts, dxfattribs={"layer": "EDGES_3D"})
+                    n_edges += 1
+    for h in feats:
+        d = _unit(np.array(h["axisDir"]))
+        ext = 0.15 * max(h["length"], h["diameter"])
+        msp.add_line(tuple(np.array(h["start"]) - d * ext), tuple(np.array(h["end"]) + d * ext),
+                     dxfattribs={"layer": "AXES_3D"})
+    zoom.extents(msp)
+    doc.saveas(dxf_path)
+    return {"faces": len(m.faces), "triangles": int(len(idx)), "edge_polylines": n_edges,
+            "axes": len(feats)}
