@@ -798,6 +798,11 @@ IGES_PROFILES = {
     "brep":  {"brep_mode": 1, "convert": "Off", "plane": "Plane"},
     "faces": {"brep_mode": 0, "convert": "Off", "plane": "Plane"},
     "nurbs": {"brep_mode": 0, "convert": "On",  "plane": "BSpline"},
+    # calypso: modelled on a Siemens NX IGES that Zeiss Calypso reads perfectly -
+    # every surface a NURBS (128) inside a trimmed surface (144), no 120/190/192/186,
+    # closed (periodic) faces split in two like NX does, 1e-5 mm resolution.
+    "calypso": {"brep_mode": 0, "convert": "On", "plane": "BSpline",
+                "split_closed": True, "nurbs": True, "precision": 1e-5},
 }
 
 
@@ -846,6 +851,22 @@ def _heal_shape(shape, tol=1e-5, merge_faces=False):
     return out
 
 
+def _split_closed_faces(shape):
+    """Split every closed (seam) face into two halves, as NX does for cylinders etc.
+    Whole-NURBS periodic faces do not survive an IGES round trip; halves do."""
+    from OCP.ShapeUpgrade import ShapeUpgrade_ShapeDivideClosed
+    dv = ShapeUpgrade_ShapeDivideClosed(shape)
+    dv.SetNbSplitPoints(1)
+    dv.Perform()
+    return dv.Result()
+
+
+def _to_nurbs(shape):
+    """Convert all surfaces (and curves) to NURBS geometry."""
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_NurbsConvert
+    return BRepBuilderAPI_NurbsConvert(shape, True).Shape()
+
+
 def _read_iges_shape(path):
     from OCP.IGESControl import IGESControl_Reader
     rd = IGESControl_Reader()
@@ -878,7 +899,7 @@ def step_to_iges(step_path, iges_path, profile="brep", precision=None,
                  heal=False, merge_faces=False, verify=True):
     """Convert a STEP file to IGES (for Zeiss CMM / CAD).
 
-    profile     'brep' (default, original behaviour) | 'faces' | 'nurbs'
+    profile     'brep' (default, original behaviour) | 'faces' | 'nurbs' | 'calypso'
     precision   e.g. 1e-5 -> write tolerance in mm (OCC default is 1e-3)
     heal        run ShapeFix first (uses the plain writer: names/colours are not carried)
     merge_faces also merge split coplanar/co-cylindrical faces (only with heal=True)
@@ -898,6 +919,7 @@ def step_to_iges(step_path, iges_path, profile="brep", precision=None,
         _set_static_str("write.convertsurface.mode", prof["convert"])
         _set_static_str("write.iges.plane.mode", prof["plane"])
         _set_static_str("write.iges.header.product", os.path.basename(iges_path))
+        precision = precision or prof.get("precision")
         if precision:
             _set_static_int("write.precision.mode", 2)          # 2 = User value
             _set_static_str("write.precision.val", repr(float(precision)))
@@ -905,10 +927,16 @@ def step_to_iges(step_path, iges_path, profile="brep", precision=None,
             _set_static_int("write.precision.mode", 0)          # OCC default (average)
 
         report = {"profile": profile, "heal": bool(heal), "precision": precision}
-        if heal:
+        if heal or prof.get("nurbs"):
             from OCP.IGESControl import IGESControl_Writer
-            shape = _heal_shape(_read_step_shape(step_path),
-                                tol=float(precision or 1e-5), merge_faces=merge_faces)
+            shape = _read_step_shape(step_path)
+            if heal:
+                shape = _heal_shape(shape, tol=float(precision or 1e-5), merge_faces=merge_faces)
+            if prof.get("split_closed"):
+                shape = _split_closed_faces(shape)
+            if prof.get("nurbs"):
+                shape = _to_nurbs(shape)
+                report["note"] = "Names/colours are not carried in this profile (geometry only)."
             wr = IGESControl_Writer("MM", prof["brep_mode"])
             wr.AddShape(shape)
             wr.ComputeModel()
