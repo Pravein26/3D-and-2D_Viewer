@@ -802,7 +802,15 @@ IGES_PROFILES = {
     # every surface a NURBS (128) inside a trimmed surface (144), no 120/190/192/186,
     # closed (periodic) faces split in two like NX does, 1e-5 mm resolution.
     "calypso": {"brep_mode": 0, "convert": "On", "plane": "BSpline",
-                "split_closed": True, "nurbs": True, "precision": 1e-5},
+                "split_closed": True, "nurbs": True, "precision": 1e-5,
+                "dedupe": True, "colors": True},
+    # experimental variants for faces that Calypso fails to draw (try them side by side)
+    "calypso_tiled": {"brep_mode": 0, "convert": "On", "plane": "BSpline",
+                      "split_closed": True, "nurbs": True, "precision": 1e-5,
+                      "dedupe": True, "colors": True, "tile_max_area": 2500.0},
+    "calypso_tiled_fine": {"brep_mode": 0, "convert": "On", "plane": "BSpline",
+                           "split_closed": True, "nurbs": True, "precision": 1e-5,
+                           "dedupe": True, "colors": True, "tile_max_area": 800.0},
 }
 
 
@@ -895,14 +903,128 @@ def verify_conversion(src_shape, out_shape, tol_rel=1e-3, tol_abs=1e-2):
     return {"ok": not warns, "source": a, "output": b, "warnings": warns}
 
 
+def _solids_of(shape):
+    out, ex = [], TopExp_Explorer(shape, TopAbs_SOLID)
+    while ex.More():
+        out.append(_cast("Solid", ex.Current()))
+        ex.Next()
+    return out
+
+
+def _solid_key(solid):
+    gp_ = GProp_GProps()
+    BRepGProp.VolumeProperties_s(solid, gp_)
+    com = gp_.CentreOfMass()
+    return (round(gp_.Mass(), 3), round(com.X(), 3), round(com.Y(), 3), round(com.Z(), 3),
+            _count(solid, TopAbs_FACE))
+
+
+def _leaf_components(step_path):
+    """Every leaf part of the STEP assembly as {name, color, shape (already placed)}."""
+    from OCP.XCAFPrs import XCAFPrs_DocumentExplorer, XCAFPrs_DocumentExplorerFlags_None
+    from OCP.XCAFDoc import XCAFDoc_ShapeTool
+    from OCP.TDataStd import TDataStd_Name
+    doc = TDocStd_Document(TCollection_ExtendedString("doc"))
+    rd = STEPCAFControl_Reader()
+    rd.SetColorMode(True)
+    rd.SetNameMode(True)
+    rd.SetLayerMode(True)
+    if rd.ReadFile(step_path) != IFSelect_RetDone:
+        raise CadError("Could not read the STEP file.")
+    if not rd.Transfer(doc):
+        raise CadError("STEP transfer failed.")
+    leaves, ex = [], XCAFPrs_DocumentExplorer(doc, XCAFPrs_DocumentExplorerFlags_None)
+    while ex.More():
+        node = ex.Current()
+        if not node.IsAssembly:
+            nm = TDataStd_Name()
+            name = nm.Get().ToExtString() if node.RefLabel.FindAttribute(TDataStd_Name.GetID_s(), nm) else "part"
+            st = node.Style
+            color = st.GetColorSurf() if st.IsSetColorSurf() else None
+            shape = XCAFDoc_ShapeTool.GetShape_s(node.RefLabel).Moved(node.Location)
+            if name.strip().upper() in ("", "SOLID", "SHELL", "COMPOUND", "FACE", "PART"):
+                name = f"{name.strip() or 'PART'}_{len(leaves) + 1}"      # unique, never anonymous
+            leaves.append({"name": name, "color": color, "shape": shape})
+        ex.Next()
+    if not leaves:
+        raise CadError("STEP file contains no shapes.")
+    return leaves
+
+
+def _dedupe_leaves(leaves):
+    """Drop solids that are exact copies (same volume, centre of mass, face count) of an
+    earlier solid - bodies stacked on each other make the viewer flicker (z-fighting)."""
+    seen, removed = {}, []
+    builder = BRep_Builder()
+    kept = []
+    for lf in leaves:
+        sols = _solids_of(lf["shape"])
+        if not sols:
+            kept.append(lf)
+            continue
+        keep = []
+        for sol in sols:
+            k = _solid_key(sol)
+            if k in seen:
+                removed.append({"part": lf["name"], "duplicate_of": seen[k], "volume": k[0],
+                                "faces": k[4], "centre": [k[1], k[2], k[3]]})
+            else:
+                seen[k] = lf["name"]
+                keep.append(sol)
+        if len(keep) == len(sols):
+            kept.append(lf)
+        elif keep:
+            comp = TopoDS_Compound()
+            builder.MakeCompound(comp)
+            for sol in keep:
+                builder.Add(comp, sol)
+            kept.append({**lf, "shape": comp})
+    return kept, removed
+
+
+def _tile_large_faces(shape, max_area):
+    """Split faces bigger than max_area into smaller faces (big faces with many holes)."""
+    from OCP.ShapeUpgrade import ShapeUpgrade_ShapeDivideArea
+    dv = ShapeUpgrade_ShapeDivideArea(shape)
+    dv.MaxArea = float(max_area)
+    dv.Perform()
+    return dv.Result()
+
+
+def _write_iges_components(leaves, iges_path):
+    """Write (name, colour, shape) parts through the XCAF writer -> IGES with colours/names."""
+    from OCP.XCAFDoc import XCAFDoc_DocumentTool, XCAFDoc_ColorSurf
+    from OCP.TDataStd import TDataStd_Name
+    doc = TDocStd_Document(TCollection_ExtendedString("out"))
+    st = XCAFDoc_DocumentTool.ShapeTool_s(doc.Main())
+    ct = XCAFDoc_DocumentTool.ColorTool_s(doc.Main())
+    for lf in leaves:
+        label = st.AddShape(lf["shape"], False)
+        TDataStd_Name.Set_s(label, TCollection_ExtendedString(lf["name"]))
+        if lf.get("color") is not None:
+            ct.SetColor(label, lf["color"], XCAFDoc_ColorSurf)
+    wr = IGESCAFControl_Writer()
+    wr.SetColorMode(True)
+    wr.SetNameMode(True)
+    wr.SetLayerMode(True)
+    if not wr.Transfer(doc):
+        raise CadError("IGES transfer failed.")
+    if not wr.Write(iges_path):
+        raise CadError("IGES write failed.")
+
+
 def step_to_iges(step_path, iges_path, profile="brep", precision=None,
-                 heal=False, merge_faces=False, verify=True):
+                 heal=False, merge_faces=False, verify=True,
+                 dedupe=None, tile_max_area=None):
     """Convert a STEP file to IGES (for Zeiss CMM / CAD).
 
     profile     'brep' (default, original behaviour) | 'faces' | 'nurbs' | 'calypso'
     precision   e.g. 1e-5 -> write tolerance in mm (OCC default is 1e-3)
     heal        run ShapeFix first (uses the plain writer: names/colours are not carried)
     merge_faces also merge split coplanar/co-cylindrical faces (only with heal=True)
+    dedupe      remove bodies that are exact copies stacked on each other (default: on for
+                the calypso profiles, off otherwise). Removed bodies are listed in the report.
+    tile_max_area  split faces larger than this many mm2 (calypso_tiled uses 2500)
     verify      re-read the written IGES and compare area/volume/bbox/faces to the STEP
     Returns a report dict (earlier versions returned None).
     """
@@ -929,20 +1051,46 @@ def step_to_iges(step_path, iges_path, profile="brep", precision=None,
         report = {"profile": profile, "heal": bool(heal), "precision": precision}
         if heal or prof.get("nurbs"):
             from OCP.IGESControl import IGESControl_Writer
-            shape = _read_step_shape(step_path)
-            if heal:
-                shape = _heal_shape(shape, tol=float(precision or 1e-5), merge_faces=merge_faces)
-            if prof.get("split_closed"):
-                shape = _split_closed_faces(shape)
-            if prof.get("nurbs"):
-                shape = _to_nurbs(shape)
-                report["note"] = "Names/colours are not carried in this profile (geometry only)."
-            wr = IGESControl_Writer("MM", prof["brep_mode"])
-            wr.AddShape(shape)
-            wr.ComputeModel()
-            if not wr.Write(iges_path):
-                raise CadError("IGES write failed.")
+            do_dedupe = prof.get("dedupe", False) if dedupe is None else dedupe
+            tile = prof.get("tile_max_area") if tile_max_area is None else tile_max_area
+
+            def process(shape):
+                if heal:
+                    shape = _heal_shape(shape, tol=float(precision or 1e-5), merge_faces=merge_faces)
+                if prof.get("split_closed"):
+                    shape = _split_closed_faces(shape)
+                if tile:
+                    shape = _tile_large_faces(shape, tile)
+                if prof.get("nurbs"):
+                    shape = _to_nurbs(shape)
+                return shape
+
+            if prof.get("colors"):
+                # part-by-part: keeps names + colours, can drop duplicate bodies
+                leaves = _leaf_components(step_path)
+                removed = []
+                if do_dedupe:
+                    leaves, removed = _dedupe_leaves(leaves)
+                src_comp, bld = TopoDS_Compound(), BRep_Builder()
+                bld.MakeCompound(src_comp)
+                for lf in leaves:
+                    bld.Add(src_comp, lf["shape"])
+                    lf["shape"] = process(lf["shape"])
+                _write_iges_components(leaves, iges_path)
+                report["components"] = len(leaves)
+                report["duplicates_removed"] = removed
+                verify_src = src_comp
+            else:
+                shape = process(_read_step_shape(step_path))
+                wr = IGESControl_Writer("MM", prof["brep_mode"])
+                wr.AddShape(shape)
+                wr.ComputeModel()
+                if not wr.Write(iges_path):
+                    raise CadError("IGES write failed.")
+                report["note"] = "Names/colours are not carried in this path (geometry only)."
+                verify_src = None
         else:
+            verify_src = None
             doc = TDocStd_Document(TCollection_ExtendedString("doc"))
             rd = STEPCAFControl_Reader()
             rd.SetColorMode(True)
@@ -965,7 +1113,8 @@ def step_to_iges(step_path, iges_path, profile="brep", precision=None,
         report["entities"] = iges_entity_summary(iges_path)
         if verify:
             try:
-                rep = verify_conversion(_read_step_shape(step_path), _read_iges_shape(iges_path))
+                rep = verify_conversion(verify_src if verify_src is not None else _read_step_shape(step_path),
+                                        _read_iges_shape(iges_path))
                 report.update({"ok": rep["ok"], "source": rep["source"],
                                "output": rep["output"], "warnings": rep["warnings"]})
             except Exception as exc:          # verification must never break the export
