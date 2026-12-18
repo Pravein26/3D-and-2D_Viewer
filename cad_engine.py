@@ -803,14 +803,14 @@ IGES_PROFILES = {
     # closed (periodic) faces split in two like NX does, 1e-5 mm resolution.
     "calypso": {"brep_mode": 0, "convert": "On", "plane": "BSpline",
                 "split_closed": True, "nurbs": True, "precision": 1e-5,
-                "dedupe": True, "colors": True},
+                "dedupe": True, "colors": True, "nx_flags": True},
     # experimental variants for faces that Calypso fails to draw (try them side by side)
     "calypso_tiled": {"brep_mode": 0, "convert": "On", "plane": "BSpline",
                       "split_closed": True, "nurbs": True, "precision": 1e-5,
-                      "dedupe": True, "colors": True, "tile_max_area": 2500.0},
+                      "dedupe": True, "colors": True, "nx_flags": True, "tile_max_area": 2500.0},
     "calypso_tiled_fine": {"brep_mode": 0, "convert": "On", "plane": "BSpline",
                            "split_closed": True, "nurbs": True, "precision": 1e-5,
-                           "dedupe": True, "colors": True, "tile_max_area": 800.0},
+                           "dedupe": True, "colors": True, "nx_flags": True, "tile_max_area": 800.0},
 }
 
 
@@ -1013,6 +1013,53 @@ def _write_iges_components(leaves, iges_path):
         raise CadError("IGES write failed.")
 
 
+def apply_iges_use_flags(iges_path):
+    """Give every 2D trimming curve the IGES 'Entity Use Flag = 05 (parametric)'.
+
+    IGES requires the curve in the parameter space of a surface (the B curve of a type 142
+    Curve-on-Surface) to carry use flag 05 in its directory entry. OpenCASCADE sets it only
+    on the 142 itself; Siemens NX (whose files Calypso reads) sets it on the curves too.
+    Returns the number of directory entries changed."""
+    with open(iges_path, "r", errors="replace", newline="") as fh:
+        lines = fh.read().splitlines(keepends=True)
+    d_idx = [i for i, l in enumerate(lines) if len(l) > 72 and l[72] == "D"]
+    p_idx = [i for i, l in enumerate(lines) if len(l) > 72 and l[72] == "P"]
+    de = {}
+    for k in range(0, len(d_idx) - 1, 2):
+        a, b = lines[d_idx[k]], lines[d_idx[k + 1]]
+        try:
+            de[int(a[73:80])] = {"type": int(a[0:8]), "pd": int(a[8:16]),
+                                 "nl": int(b[24:32]), "line": d_idx[k]}
+        except ValueError:
+            continue
+
+    def params(entry):
+        return "".join(lines[p_idx[entry["pd"] - 1 + j]][:64] for j in range(entry["nl"])) \
+            .replace(" ", "").rstrip(";").split(",")
+
+    targets = set()
+    for entry in de.values():
+        if entry["type"] != 142:
+            continue
+        try:
+            b = int(params(entry)[3])               # BPTR: curve in parameter space
+        except (ValueError, IndexError):
+            continue
+        if b not in de:
+            continue
+        targets.add(b)
+        if de[b]["type"] == 102:                    # composite -> its member curves too
+            q = params(de[b])
+            targets.update(int(x) for x in q[2:2 + int(q[1])] if int(x) in de)
+    for seq in targets:
+        i = de[seq]["line"]
+        l = lines[i]
+        lines[i] = l[:68] + "05" + l[70:]           # status = blank|subordinate|USE|hierarchy
+    with open(iges_path, "w", newline="") as fh:
+        fh.write("".join(lines))
+    return len(targets)
+
+
 def step_to_iges(step_path, iges_path, profile="brep", precision=None,
                  heal=False, merge_faces=False, verify=True,
                  dedupe=None, tile_max_area=None):
@@ -1110,6 +1157,8 @@ def step_to_iges(step_path, iges_path, profile="brep", precision=None,
             if not wr.Write(iges_path):
                 raise CadError("IGES write failed.")
 
+        if prof.get("nx_flags"):
+            report["use_flags_set"] = apply_iges_use_flags(iges_path)
         report["entities"] = iges_entity_summary(iges_path)
         if verify:
             try:
