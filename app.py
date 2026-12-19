@@ -10,7 +10,7 @@ from collections import OrderedDict
 from flask import Flask, Response, jsonify, render_template, request, send_file
 from werkzeug.utils import secure_filename
 
-from cad_engine import (CAD_LOCK, IGES_PROFILES, CadError, Model,
+from cad_engine import (CAD_LOCK, CadError, Model,
                         step_to_dxf, step_to_dxf_3d, step_to_iges)
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -55,7 +55,7 @@ def main_app():
 
 @app.route("/converter")
 def converter_page():
-    return render_template("converter.html", iges_profiles=list(IGES_PROFILES))
+    return render_template("converter.html")
 
 
 def _flag(val, default=False):
@@ -74,12 +74,6 @@ def convert():
     if ext not in ALLOWED:
         return jsonify(error="Please upload a .step or .stp file."), 400
 
-    profile = (request.form.get("profile") or "calypso").strip()
-    if mode == "iges" and profile not in IGES_PROFILES:
-        return jsonify(error=f"Unknown IGES profile: {profile}"), 400
-
-    heal = _flag(request.form.get("heal"), False)
-    dedupe = _flag(request.form.get("dedupe")) if "dedupe" in request.form else None
     annotate = _flag(request.form.get("annotate"), True)
 
     tmp = tempfile.mkdtemp()
@@ -88,9 +82,9 @@ def convert():
     try:
         f.save(src)
         if mode == "iges":
-            name = f"{base}_{profile}.igs"
+            name = f"{base}.igs"
             out = os.path.join(tmp, name)
-            report = step_to_iges(src, out, profile=profile, heal=heal, dedupe=dedupe)
+            report = step_to_iges(src, out, profile="calypso", heal=True, dedupe=True)
         elif mode == "dxf":
             name = f"{base}_views.dxf"
             out = os.path.join(tmp, name)

@@ -185,40 +185,12 @@
   <main class="converter-page">
     <section class="converter-card">
       <h1>STEP Converter</h1>
-      <p class="converter-sub">Pick a mode and profile, then choose or drop your STEP file. Conversion starts automatically.</p>
+      <p class="converter-sub">Pick a mode, then choose or drop your STEP file. Conversion starts automatically.</p>
 
-      <div class="opt">
-        <label>
-          <span class="opt-title"><input type="radio" name="mode" value="iges"> STEP → IGES</span>
-          <small>Export IGES for Zeiss Calypso CMM or external CAD</small>
-        </label>
-        <div class="sub-opts" id="igesOpts">
-          <div class="field-row">
-            <label for="igesProfile">IGES profile</label>
-            <select id="igesProfile">
-              {% for p in iges_profiles %}
-              <option value="{{ p }}" {% if p == 'calypso' %}selected{% endif %}>
-                {% if p == 'calypso' %}calypso — NX-style NURBS (128/144), split closed, dedupe
-                {% elif p == 'calypso_tiled' %}calypso_tiled — Calypso + split large faces (&gt;2500 mm²)
-                {% elif p == 'calypso_tiled_fine' %}calypso_tiled_fine — Calypso + split faces (&gt;800 mm²)
-                {% elif p == 'nurbs' %}nurbs — Trimmed NURBS surfaces (144/128)
-                {% elif p == 'faces' %}faces — Trimmed analytic faces (144)
-                {% elif p == 'brep' %}brep — Manifold Solid B-Rep (186/514/510)
-                {% else %}{{ p }}{% endif %}
-              </option>
-              {% endfor %}
-            </select>
-          </div>
-          <label class="chk-row">
-            <input type="checkbox" id="chkDedupe" checked>
-            <span>Remove duplicate stacked bodies (reduces viewer flicker)</span>
-          </label>
-          <label class="chk-row">
-            <input type="checkbox" id="chkHeal">
-            <span>Heal geometry first (ShapeFix, 1e-5 mm)</span>
-          </label>
-        </div>
-      </div>
+      <label class="opt">
+        <span class="opt-title"><input type="radio" name="mode" value="iges"> STEP → IGES</span>
+        <small>Zeiss Calypso &amp; CAD ready (NURBS 128/144, duplicate-free, 1e-5 mm precision)</small>
+      </label>
 
       <div class="opt">
         <label>
@@ -256,9 +228,6 @@
     const dropLabel = $('#dropLabel');
     const fileInput = $('#file');
     const statusEl = $('#convStatus');
-    const igesProfile = $('#igesProfile');
-    const chkDedupe = $('#chkDedupe');
-    const chkHeal = $('#chkHeal');
     const chkAnnotate = $('#chkAnnotate');
 
     function selectedMode() {
@@ -268,15 +237,10 @@
     function updateStatus() {
       const m = selectedMode();
       if (!m) return;
-      if (m === 'iges') statusEl.textContent = `Mode: IGES (${igesProfile.value})`;
+      if (m === 'iges') statusEl.textContent = 'Mode: IGES';
       else if (m === 'dxf') statusEl.textContent = 'Mode: DXF 2D';
       else statusEl.textContent = 'Mode: DXF 3D';
     }
-
-    igesProfile.onchange = () => {
-      chkDedupe.checked = igesProfile.value.startsWith('calypso');
-      updateStatus();
-    };
 
     document.querySelectorAll('[name=mode]').forEach((r) => {
       r.onchange = () => {
@@ -370,11 +334,7 @@
       const fd = new FormData();
       fd.append('file', f);
       fd.append('mode', mode);
-      if (mode === 'iges') {
-        fd.append('profile', igesProfile.value);
-        fd.append('dedupe', chkDedupe.checked ? '1' : '0');
-        fd.append('heal', chkHeal.checked ? '1' : '0');
-      } else if (mode === 'dxf') {
+      if (mode === 'dxf') {
         fd.append('annotate', chkAnnotate.checked ? '1' : '0');
       }
 
