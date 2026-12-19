@@ -16,7 +16,7 @@
     }
 
     .converter-card {
-      width: min(520px, 100%);
+      width: min(560px, 100%);
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: 12px;
@@ -48,7 +48,7 @@
     }
 
     .opt:hover { border-color: #46515c; }
-    .opt:has(input:checked) {
+    .opt:has(input[name="mode"]:checked) {
       border-color: var(--sel-a);
       box-shadow: inset 0 0 0 1px var(--sel-a);
     }
@@ -60,7 +60,7 @@
       font-weight: 600;
     }
 
-    .opt input { accent-color: var(--sel-a); }
+    .opt input[type="radio"] { accent-color: var(--sel-a); }
     .opt small {
       display: block;
       margin-top: 4px;
@@ -68,6 +68,57 @@
       color: var(--muted);
       font-size: 12px;
     }
+
+    .sub-opts {
+      margin-top: 10px;
+      margin-left: 22px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      cursor: default;
+    }
+
+    .opt:has(input[name="mode"]:checked) .sub-opts {
+      display: flex;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+
+    .field-row label {
+      color: var(--muted);
+      min-width: 82px;
+    }
+
+    .field-row select {
+      flex: 1;
+      min-width: 200px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 12.5px;
+    }
+
+    .chk-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chk-row input { accent-color: var(--sel-a); }
 
     .drop-zone {
       border: 2px dashed var(--line);
@@ -107,6 +158,20 @@
       margin-top: 12px;
       text-decoration: none;
     }
+
+    .report-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .report-box strong { color: var(--text); }
+    .report-warn { color: var(--dim); margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -120,16 +185,57 @@
   <main class="converter-page">
     <section class="converter-card">
       <h1>STEP Converter</h1>
-      <p class="converter-sub">Pick a mode, then choose or drop your STEP file. Conversion starts automatically.</p>
+      <p class="converter-sub">Pick a mode and profile, then choose or drop your STEP file. Conversion starts automatically.</p>
+
+      <div class="opt">
+        <label>
+          <span class="opt-title"><input type="radio" name="mode" value="iges"> STEP → IGES</span>
+          <small>Export IGES for Zeiss Calypso CMM or external CAD</small>
+        </label>
+        <div class="sub-opts" id="igesOpts">
+          <div class="field-row">
+            <label for="igesProfile">IGES profile</label>
+            <select id="igesProfile">
+              {% for p in iges_profiles %}
+              <option value="{{ p }}" {% if p == 'calypso' %}selected{% endif %}>
+                {% if p == 'calypso' %}calypso — NX-style NURBS (128/144), split closed, dedupe
+                {% elif p == 'calypso_tiled' %}calypso_tiled — Calypso + split large faces (&gt;2500 mm²)
+                {% elif p == 'calypso_tiled_fine' %}calypso_tiled_fine — Calypso + split faces (&gt;800 mm²)
+                {% elif p == 'nurbs' %}nurbs — Trimmed NURBS surfaces (144/128)
+                {% elif p == 'faces' %}faces — Trimmed analytic faces (144)
+                {% elif p == 'brep' %}brep — Manifold Solid B-Rep (186/514/510)
+                {% else %}{{ p }}{% endif %}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+          <label class="chk-row">
+            <input type="checkbox" id="chkDedupe" checked>
+            <span>Remove duplicate stacked bodies (reduces viewer flicker)</span>
+          </label>
+          <label class="chk-row">
+            <input type="checkbox" id="chkHeal">
+            <span>Heal geometry first (ShapeFix, 1e-5 mm)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="opt">
+        <label>
+          <span class="opt-title"><input type="radio" name="mode" value="dxf"> STEP → DXF (2D)</span>
+          <small>ISO, Top, Front, Right views at true 1:1 mm scale</small>
+        </label>
+        <div class="sub-opts" id="dxfOpts">
+          <label class="chk-row">
+            <input type="checkbox" id="chkAnnotate" checked>
+            <span>Include dimensions, center marks, hole tags, hole table &amp; title block</span>
+          </label>
+        </div>
+      </div>
 
       <label class="opt">
-        <span class="opt-title"><input type="radio" name="mode" value="iges"> STEP → IGES</span>
-        <small>Full geometry, colours and names preserved</small>
-      </label>
-
-      <label class="opt">
-        <span class="opt-title"><input type="radio" name="mode" value="dxf"> STEP → DXF (2D)</span>
-        <small>ISO, Top, Front, Right views at true 1:1 mm scale</small>
+        <span class="opt-title"><input type="radio" name="mode" value="dxf3d"> STEP → DXF (3D)</span>
+        <small>3D surface meshes grouped by surface type, B-Rep edge polylines &amp; hole axes</small>
       </label>
 
       <div id="drop" class="drop-zone off" tabindex="0" role="button" aria-label="Choose or drop STEP file">
@@ -150,10 +256,27 @@
     const dropLabel = $('#dropLabel');
     const fileInput = $('#file');
     const statusEl = $('#convStatus');
+    const igesProfile = $('#igesProfile');
+    const chkDedupe = $('#chkDedupe');
+    const chkHeal = $('#chkHeal');
+    const chkAnnotate = $('#chkAnnotate');
 
     function selectedMode() {
       return document.querySelector('[name=mode]:checked')?.value || '';
     }
+
+    function updateStatus() {
+      const m = selectedMode();
+      if (!m) return;
+      if (m === 'iges') statusEl.textContent = `Mode: IGES (${igesProfile.value})`;
+      else if (m === 'dxf') statusEl.textContent = 'Mode: DXF 2D';
+      else statusEl.textContent = 'Mode: DXF 3D';
+    }
+
+    igesProfile.onchange = () => {
+      chkDedupe.checked = igesProfile.value.startsWith('calypso');
+      updateStatus();
+    };
 
     document.querySelectorAll('[name=mode]').forEach((r) => {
       r.onchange = () => {
@@ -162,8 +285,20 @@
         out.replaceChildren();
         msg.className = 'conv-msg';
         msg.textContent = '';
-        statusEl.textContent = `Mode: ${r.value.toUpperCase()}`;
+        updateStatus();
       };
+    });
+
+    // Clicking anywhere on an .opt card (except inputs/selects inside sub-opts) selects its radio
+    document.querySelectorAll('.opt').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.sub-opts')) return;
+        const radio = card.querySelector('input[name="mode"]');
+        if (radio && !radio.checked) {
+          radio.checked = true;
+          radio.dispatchEvent(new Event('change'));
+        }
+      });
     });
 
     drop.onclick = () => {
@@ -190,6 +325,40 @@
     };
     fileInput.onchange = (e) => runConvert(e.target.files[0]);
 
+    function renderReport(mode, rep) {
+      if (!rep) return;
+      const box = document.createElement('div');
+      box.className = 'report-box';
+      const lines = [];
+      if (mode === 'iges') {
+        const status = rep.ok === true ? 'Verified OK' : rep.ok === false ? 'Warnings' : 'Unverified';
+        lines.push(`<strong>Profile:</strong> ${rep.profile} · <strong>Check:</strong> ${status}`);
+        if (rep.source && rep.output) {
+          lines.push(`<strong>Faces:</strong> ${rep.source.faces} → ${rep.output.faces} · <strong>Area:</strong> ${rep.output.area.toFixed(2)} mm²`);
+        }
+        if (rep.components !== undefined) {
+          const dupes = (rep.duplicates_removed || []).length;
+          lines.push(`<strong>Components:</strong> ${rep.components} · <strong>Duplicates removed:</strong> ${dupes}`);
+        }
+        if (rep.use_flags_set !== undefined) {
+          lines.push(`<strong>IGES use flags (05) set:</strong> ${rep.use_flags_set}`);
+        }
+      } else if (mode === 'dxf') {
+        lines.push(`<strong>Views:</strong> ${(rep.views || []).join(', ')} · <strong>Dims:</strong> ${rep.dimensions || 0} · <strong>Center marks:</strong> ${rep.centermarks || 0}`);
+        lines.push(`<strong>Holes:</strong> ${rep.holes || 0} · <strong>Bosses:</strong> ${rep.bosses || 0} · <strong>Hole tags:</strong> ${rep.hole_tags || 0}`);
+      } else {
+        lines.push(`<strong>Faces:</strong> ${rep.faces} · <strong>Triangles:</strong> ${rep.triangles} · <strong>3D edges:</strong> ${rep.edge_polylines} · <strong>Axes:</strong> ${rep.axes}`);
+      }
+      box.innerHTML = lines.join('<br>');
+      for (const w of rep.warnings || []) {
+        const wd = document.createElement('div');
+        wd.className = 'report-warn';
+        wd.textContent = '⚠ ' + w;
+        box.appendChild(wd);
+      }
+      out.appendChild(box);
+    }
+
     async function runConvert(f) {
       const mode = selectedMode();
       if (!f || !mode) return;
@@ -201,6 +370,14 @@
       const fd = new FormData();
       fd.append('file', f);
       fd.append('mode', mode);
+      if (mode === 'iges') {
+        fd.append('profile', igesProfile.value);
+        fd.append('dedupe', chkDedupe.checked ? '1' : '0');
+        fd.append('heal', chkHeal.checked ? '1' : '0');
+      } else if (mode === 'dxf') {
+        fd.append('annotate', chkAnnotate.checked ? '1' : '0');
+      }
+
       try {
         const r = await fetch('/convert', { method: 'POST', body: fd });
         if (!r.ok) {
@@ -211,15 +388,23 @@
         const blob = await r.blob();
         const cd = r.headers.get('Content-Disposition') || '';
         const name = cd.match(/filename="?([^";]+)/)?.[1] || 'converted';
+        let rep = null;
+        try {
+          const hdr = r.headers.get('X-Convert-Report');
+          if (hdr) rep = JSON.parse(hdr);
+        } catch {}
+
         const a = document.createElement('a');
         a.className = 'btn primary dl-btn';
         a.href = URL.createObjectURL(blob);
         a.download = name;
         a.textContent = 'Download ' + name;
         out.appendChild(a);
+        renderReport(mode, rep);
+
         msg.className = 'conv-msg ok';
         msg.textContent = 'Done.';
-        statusEl.textContent = 'Ready';
+        updateStatus();
       } catch (err) {
         msg.className = 'conv-msg er';
         msg.textContent = err.message;

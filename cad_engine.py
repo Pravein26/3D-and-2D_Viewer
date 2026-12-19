@@ -1060,6 +1060,71 @@ def apply_iges_use_flags(iges_path):
     return len(targets)
 
 
+def mesh_health(path_or_shape, deflection=0.1, weld=1e-3):
+    """Offline mesh check similar to Meshy / slicer checks. Accepts an .igs/.stp path or a shape.
+    non_manifold_edges > 0 usually means bodies stacked on each other (duplicates);
+    open_edges is normally high for trimmed-surface IGES (faces are not welded) - not an error."""
+    from OCP.BRepMesh import BRepMesh_IncrementalMesh
+    from OCP.TopLoc import TopLoc_Location
+    shape = path_or_shape
+    if isinstance(path_or_shape, str):
+        shape = (_read_iges_shape(path_or_shape) if path_or_shape.lower().endswith((".igs", ".iges"))
+                 else _read_step_shape(path_or_shape))
+    BRepMesh_IncrementalMesh(shape, deflection, False, 0.5, True)
+    verts, tris, ex = [], [], TopExp_Explorer(shape, TopAbs_FACE)
+    while ex.More():
+        f = _cast("Face", ex.Current())
+        ex.Next()
+        loc = TopLoc_Location()
+        tri = BRep_Tool.Triangulation_s(f, loc)
+        if tri is None:
+            continue
+        tr, base = loc.Transformation(), len(verts)
+        for i in range(1, tri.NbNodes() + 1):
+            q = tri.Node(i).Transformed(tr)
+            verts.append((q.X(), q.Y(), q.Z()))
+        for i in range(1, tri.NbTriangles() + 1):
+            a, b, c3 = tri.Triangle(i).Get()
+            tris.append((base + a - 1, base + b - 1, base + c3 - 1))
+    if not tris:
+        return {"triangles": 0, "non_manifold_edges": 0, "open_edges": 0, "shells": 0}
+    V, T = np.array(verts), np.array(tris)
+    _, inv = np.unique(np.round(V / weld).astype(np.int64), axis=0, return_inverse=True)
+    T = inv.reshape(-1)[T.reshape(-1)].reshape(-1, 3)
+    T = T[(T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 0] != T[:, 2])]
+    E = np.sort(np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), axis=1)
+    _, cnt = np.unique(E, axis=0, return_counts=True)
+    parent = list(range(int(inv.max()) + 1))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for a, b, c3 in T:
+        for u, v in ((a, b), (b, c3)):
+            ru, rv = find(int(u)), find(int(v))
+            if ru != rv:
+                parent[ru] = rv
+    return {"triangles": int(len(T)), "non_manifold_edges": int((cnt > 2).sum()),
+            "open_edges": int((cnt == 1).sum()),
+            "shells": len({find(int(x)) for x in set(T.reshape(-1))})}
+
+
+def stamp_iges_start(iges_path, text):
+    """Write a visible note into the first line of the IGES Start section (free text), so you can
+    see in any text editor which engine profile produced the file. Structure is unchanged."""
+    with open(iges_path, "r", errors="replace", newline="") as fh:
+        lines = fh.read().splitlines(keepends=True)
+    for i, l in enumerate(lines):
+        if len(l) > 72 and l[72] == "S":
+            lines[i] = text[:72].ljust(72) + l[72:]
+            with open(iges_path, "w", newline="") as fh:
+                fh.write("".join(lines))
+            return True
+    return False
+
+
 def step_to_iges(step_path, iges_path, profile="brep", precision=None,
                  heal=False, merge_faces=False, verify=True,
                  dedupe=None, tile_max_area=None):
@@ -1159,6 +1224,8 @@ def step_to_iges(step_path, iges_path, profile="brep", precision=None,
 
         if prof.get("nx_flags"):
             report["use_flags_set"] = apply_iges_use_flags(iges_path)
+        if profile != "brep":      # the default profile's file stays byte-identical to the original
+            stamp_iges_start(iges_path, f"CAD_ENGINE PROFILE={profile} DEDUPE={bool(report.get('duplicates_removed') is not None)}")
         report["entities"] = iges_entity_summary(iges_path)
         if verify:
             try:
