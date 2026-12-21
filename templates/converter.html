@@ -192,18 +192,10 @@
         <small>Zeiss Calypso &amp; CAD ready (NURBS 128/144, duplicate-free, 1e-5 mm precision)</small>
       </label>
 
-      <div class="opt">
-        <label>
-          <span class="opt-title"><input type="radio" name="mode" value="dxf"> STEP → DXF (2D)</span>
-          <small>ISO, Top, Front, Right views at true 1:1 mm scale</small>
-        </label>
-        <div class="sub-opts" id="dxfOpts">
-          <label class="chk-row">
-            <input type="checkbox" id="chkAnnotate" checked>
-            <span>Include dimensions, center marks, hole tags, hole table &amp; title block</span>
-          </label>
-        </div>
-      </div>
+      <label class="opt">
+        <span class="opt-title"><input type="radio" name="mode" value="dxf"> STEP → DXF (2D)</span>
+        <small>AutoCAD 2D views (Top, Front, Right, ISO) with automatic 1:1 mm dimensions &amp; hole table</small>
+      </label>
 
       <label class="opt">
         <span class="opt-title"><input type="radio" name="mode" value="dxf3d"> STEP → DXF (3D)</span>
@@ -228,7 +220,6 @@
     const dropLabel = $('#dropLabel');
     const fileInput = $('#file');
     const statusEl = $('#convStatus');
-    const chkAnnotate = $('#chkAnnotate');
 
     function selectedMode() {
       return document.querySelector('[name=mode]:checked')?.value || '';
@@ -334,9 +325,6 @@
       const fd = new FormData();
       fd.append('file', f);
       fd.append('mode', mode);
-      if (mode === 'dxf') {
-        fd.append('annotate', chkAnnotate.checked ? '1' : '0');
-      }
 
       try {
         const r = await fetch('/convert', { method: 'POST', body: fd });

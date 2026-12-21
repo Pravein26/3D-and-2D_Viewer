@@ -1579,10 +1579,15 @@ def _axis_name(d):
 
 def _add_centermarks(msp, entities, dx, dy, ext=1.25):
     n = 0
+    seen = set()
     for e in entities:
         if e["kind"] != "circle":
             continue
         cx, cy, r = e["center"][0] + dx, e["center"][1] + dy, e["r"]
+        key = (round(cx, 3), round(cy, 3))
+        if key in seen:
+            continue
+        seen.add(key)
         k = r * ext
         msp.add_line((cx - k, cy), (cx + k, cy), dxfattribs={"layer": "CENTER"})
         msp.add_line((cx, cy - k), (cx, cy + k), dxfattribs={"layer": "CENTER"})
@@ -1590,29 +1595,198 @@ def _add_centermarks(msp, entities, dx, dy, ext=1.25):
     return n
 
 
-def _add_overall_dims(msp, name, box, dx, dy, span, text_h):
-    """AutoCAD-native linear dimensions: width above, height to the left of a view."""
+def _ensure_cad_dimstyle(doc, text_h):
+    """Create/configure an AutoCAD-native 1:1 mm dimstyle matching standard CAD styling:
+    red dim/ext lines, standard closed arrows, green inline centered text, 2 decimals."""
+    name = "CAD_MM"
+    if name in doc.dimstyles:
+        ds = doc.dimstyles.get(name)
+    else:
+        ds = doc.dimstyles.new(name)
+    ds.dxf.dimscale = 1.0
+    ds.dxf.dimlfac = 1.0
+    ds.dxf.dimtxt = text_h * 0.85
+    ds.dxf.dimasz = text_h * 0.75
+    ds.dxf.dimexe = text_h * 0.45
+    ds.dxf.dimexo = text_h * 0.25
+    ds.dxf.dimgap = text_h * 0.30
+    ds.dxf.dimdec = 2
+    ds.dxf.dimdsep = ord(".")
+    ds.dxf.dimzin = 0
+    ds.dxf.dimtad = 0       # text centered inline inside the dimension line
+    ds.dxf.dimtih = 0       # align text with horizontal dimension line
+    ds.dxf.dimtoh = 0       # align text with vertical/angled dimension line
+    ds.dxf.dimclrd = 1      # red dimension line & arrows
+    ds.dxf.dimclre = 1      # red extension lines
+    ds.dxf.dimclrt = 3      # green dimension text
+    ds.dxf.dimblk = ""      # standard closed-filled AutoCAD arrow
+    return name
+
+
+def _detect_internal_features(vis_entities, outer_box, tol=0.05):
+    """Find connected 2D visible sub-loops (pockets / cutouts / steps) strictly smaller
+    than the outer view boundary, sorted largest-first by bounding area."""
+    if not vis_entities:
+        return []
+
+    def endpoints(e):
+        k = e["kind"]
+        if k == "line":
+            return [e["a"], e["b"]]
+        if k == "circle":
+            cx, cy = e["center"]
+            return [(cx + e["r"], cy)]
+        if k == "arc":
+            cx, cy = e["center"]
+            return [
+                (cx + e["r"] * math.cos(math.radians(e["a0"])),
+                 cy + e["r"] * math.sin(math.radians(e["a0"]))),
+                (cx + e["r"] * math.cos(math.radians(e["a1"])),
+                 cy + e["r"] * math.sin(math.radians(e["a1"]))),
+            ]
+        if k == "ellipse":
+            cx, cy = e["center"]
+            mx, my = e["major"]
+            rx, ry = -my * e["ratio"], mx * e["ratio"]
+            return [
+                (cx + mx * math.cos(t) + rx * math.sin(t),
+                 cy + my * math.cos(t) + ry * math.sin(t))
+                for t in (e["t0"], e["t1"])
+            ]
+        pts = e["pts"]
+        return [pts[0], pts[-1]]
+
+    n = len(vis_entities)
+    parent = list(range(n))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(a, b):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[ra] = rb
+
+    buckets = {}
+    for i, e in enumerate(vis_entities):
+        for px, py in endpoints(e):
+            gx, gy = int(round(px / tol)), int(round(py / tol))
+            hit = None
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    lst = buckets.get((gx + dx, gy + dy))
+                    if lst:
+                        for j, qx, qy in lst:
+                            if math.hypot(px - qx, py - qy) <= tol:
+                                hit = j
+                                break
+                    if hit is not None:
+                        break
+                if hit is not None:
+                    break
+            if hit is not None:
+                union(i, hit)
+            buckets.setdefault((gx, gy), []).append((i, px, py))
+
+    groups = {}
+    for i in range(n):
+        groups.setdefault(find(i), []).append(vis_entities[i])
+
+    ox0, oy0, ox1, oy1 = outer_box
+    ow, oh = max(ox1 - ox0, 1e-6), max(oy1 - oy0, 1e-6)
+    feats = []
+    for ents in groups.values():
+        if len(ents) == 1 and ents[0]["kind"] == "circle":
+            continue
+        bx0, by0, bx1, by1 = _entity_bbox(ents)
+        bw, bh = bx1 - bx0, by1 - by0
+        if bw < 0.08 * ow and bh < 0.08 * oh:
+            continue
+        # Skip the outer perimeter loop itself (matches view bbox on both axes)
+        if bw > ow - 0.5 and bh > oh - 0.5:
+            continue
+        # Must be smaller than outer span on at least one axis
+        if bw >= ow - 0.5 and bh >= oh - 0.5:
+            continue
+        feats.append({"box": (bx0, by0, bx1, by1), "area": max(bw, 1e-3) * max(bh, 1e-3)})
+    feats.sort(key=lambda f: f["area"], reverse=True)
+    return feats
+
+
+def _dim_h(msp, dimstyle, p1, p2, base_y):
+    d = msp.add_linear_dim(
+        base=(p1[0], base_y), p1=p1, p2=p2, angle=0,
+        dimstyle=dimstyle, dxfattribs={"layer": "DIMENSIONS"},
+    )
+    d.render()
+
+
+def _dim_v(msp, dimstyle, p1, p2, base_x):
+    d = msp.add_linear_dim(
+        base=(base_x, p1[1]), p1=p1, p2=p2, angle=90,
+        dimstyle=dimstyle, dxfattribs={"layer": "DIMENSIONS"},
+    )
+    d.render()
+
+
+def _add_view_dims(msp, name, box, vis_entities, dx, dy, span, text_h, dimstyle):
+    """Add overall X/Y dimensions on non-colliding sides + primary internal feature dims.
+    Returns (count, has_bottom_dim)."""
     x0, y0, x1, y1 = box[0] + dx, box[1] + dy, box[2] + dx, box[3] + dy
-    off = 0.06 * span + 1.5 * text_h
-    ov = {"dimtxt": text_h * 0.8, "dimasz": text_h * 0.8, "dimexe": text_h * 0.4,
-          "dimexo": text_h * 0.3, "dimgap": text_h * 0.25, "dimdec": 2,
-          "dimlfac": 1.0, "dimzin": 8}   # dimlfac 1: EZDXF style defaults to x100 (cm->mm)
+    off = 0.08 * span + 1.8 * text_h
     n = 0
+    has_bottom = False
+
+    # Place overall dims on outer sides so views never collide across internal gaps:
+    # TOP: width ABOVE, height LEFT | FRONT: width BELOW, height LEFT | RIGHT: width BELOW, height RIGHT
+    x_side = "top" if name == "TOP" else "bottom"
+    y_side = "right" if name == "RIGHT" else "left"
+
     if x1 - x0 > 1e-6:
-        d = msp.add_linear_dim(base=(x0, y1 + off), p1=(x0, y1), p2=(x1, y1), angle=0,
-                               dimstyle="EZDXF", override=ov, dxfattribs={"layer": "DIMENSIONS"})
-        d.render()
+        if x_side == "top":
+            _dim_h(msp, dimstyle, (x0, y1), (x1, y1), y1 + off)
+        else:
+            _dim_h(msp, dimstyle, (x0, y0), (x1, y0), y0 - off)
+            has_bottom = True
         n += 1
     if y1 - y0 > 1e-6:
-        d = msp.add_linear_dim(base=(x0 - off, y0), p1=(x0, y0), p2=(x0, y1), angle=90,
-                               dimstyle="EZDXF", override=ov, dxfattribs={"layer": "DIMENSIONS"})
-        d.render()
+        if y_side == "left":
+            _dim_v(msp, dimstyle, (x0, y0), (x0, y1), x0 - off)
+        else:
+            _dim_v(msp, dimstyle, (x1, y0), (x1, y1), x1 + off)
         n += 1
-    return n
+
+    # Internal pocket / cutout X & Y dimensions on the opposite sides (like AutoCAD reference)
+    feats = _detect_internal_features(vis_entities, box)
+    if feats:
+        fx0, fy0, fx1, fy1 = feats[0]["box"]
+        fx0, fy0, fx1, fy1 = fx0 + dx, fy0 + dy, fx1 + dx, fy1 + dy
+        fw, fh = fx1 - fx0, fy1 - fy0
+        vw, vh = x1 - x0, y1 - y0
+        feat_off = 0.06 * span + 1.4 * text_h
+        if 0.5 < fw < vw - 0.5:
+            if x_side == "top":
+                _dim_h(msp, dimstyle, (fx0, fy0), (fx1, fy0), y0 - feat_off)
+                has_bottom = True
+            else:
+                _dim_h(msp, dimstyle, (fx0, fy1), (fx1, fy1), y1 + feat_off)
+            n += 1
+        if 0.5 < fh < vh - 0.5:
+            if y_side == "left":
+                _dim_v(msp, dimstyle, (fx1, fy0), (fx1, fy1), x1 + feat_off)
+            else:
+                _dim_v(msp, dimstyle, (fx0, fy0), (fx0, fy1), x0 - feat_off)
+            n += 1
+    return n, has_bottom
 
 
-def _add_hole_tags(msp, feats, views, shifts, text_h, cap=80):
+def _add_hole_tags(msp, feats, views, shifts, text_h, cap=24):
     """Print the hole ID next to every hole whose axis looks straight into a view."""
+    if len(feats) > cap:
+        return 0
     n = 0
     for name, (zdir, xdir) in views.items():
         if name == "ISO":
@@ -1628,22 +1802,20 @@ def _add_hole_tags(msp, feats, views, shifts, text_h, cap=80):
                 .set_placement((cx + 0.75 * r + 0.3 * text_h, cy + 0.75 * r + 0.3 * text_h),
                                align=TextEntityAlignment.BOTTOM_LEFT)
             n += 1
-            if n >= cap:
-                return n
     return n
 
 
 def _add_table(msp, x, y, header, rows, th, layer):
     """Simple ruled table of TEXT cells; (x, y) = top-left. Returns (width, height)."""
-    cw = [max(len(str(r[i])) for r in [header] + rows) * th * 0.8 + 1.2 * th
+    cw = [max(len(str(r[i])) for r in [header] + rows) * th * 1.05 + 2.2 * th
           for i in range(len(header))]
-    rh = 1.7 * th
+    rh = 1.9 * th
     W, H = sum(cw), rh * (len(rows) + 1)
     for ri, row in enumerate([header] + rows):
         cx = x
         for ci, cell in enumerate(row):
             msp.add_text(str(cell), height=th, dxfattribs={"layer": layer}).set_placement(
-                (cx + 0.6 * th, y - ri * rh - 0.85 * th), align=TextEntityAlignment.MIDDLE_LEFT)
+                (cx + 0.8 * th, y - ri * rh - 0.95 * th), align=TextEntityAlignment.MIDDLE_LEFT)
             cx += cw[ci]
     for ri in range(len(rows) + 2):
         yy = y - ri * rh
@@ -1659,11 +1831,9 @@ def step_to_dxf(step_path, dxf_path, annotate=True, dimensions=True, centermarks
                 hole_table=True, title_block=True):
     """Project a STEP file to 2D AutoCAD DXF (Front, Top, Right, ISO views at 1:1 mm).
 
-    annotate=False reproduces the original drawing exactly (VISIBLE/HIDDEN/LABELS only).
-    With annotate=True extra layers are added, none of them touching the geometry:
-      CENTER (centre marks) | DIMENSIONS (overall native dims) | HOLE_TAGS + HOLE_TABLE
-      (diameter, depth, axis, XYZ of every hole/boss) | TITLE (model data block).
-    Returns a small summary dict.
+    annotate=False reproduces the geometry only (VISIBLE/HIDDEN/LABELS).
+    With annotate=True AutoCAD-native dimensions (overall X/Y + internal pocket features),
+    center marks, hole tags/table, and model data are added cleanly without overlaps.
     """
     warnings = []
     with CAD_LOCK:
@@ -1691,7 +1861,9 @@ def step_to_dxf(step_path, dxf_path, annotate=True, dimensions=True, centermarks
     w = {n: b[2] - b[0] for n, b in box.items()}
     h_ = {n: b[3] - b[1] for n, b in box.items()}
     max_span = max(list(w.values()) + list(h_.values())) or 1.0
-    gap = max(10.0, 0.25 * max_span)
+    text_h = max(2.5, 0.035 * max_span)
+    dim_pad = (0.08 * max_span + 3.2 * text_h) if (annotate and dimensions) else 0.0
+    gap = max(14.0, 0.25 * max_span) + dim_pad
 
     # True third-angle orthographic alignment: TOP aligns X with FRONT; RIGHT aligns Y with FRONT
     fx0, fy0, fx1, fy1 = box["FRONT"]
@@ -1712,18 +1884,20 @@ def step_to_dxf(step_path, dxf_path, annotate=True, dimensions=True, centermarks
     doc.header["$INSUNITS"] = 4
     doc.header["$MEASUREMENT"] = 1
     doc.header["$LTSCALE"] = max(0.5, round(max_span / 60.0, 2))
-    doc.layers.add("VISIBLE", color=7, linetype="Continuous", lineweight=35)
-    doc.layers.add("HIDDEN", color=8, linetype="DASHED", lineweight=18)
+    # Layer colors matched to AutoCAD drafting conventions (outer yellow, hidden magenta, center red)
+    doc.layers.add("VISIBLE", color=2, linetype="Continuous", lineweight=35)
+    doc.layers.add("HIDDEN", color=6, linetype="DASHED", lineweight=18)
     doc.layers.add("LABELS", color=3, linetype="Continuous", lineweight=18)
+    dimstyle_name = "Standard"
     if annotate:
         doc.layers.add("CENTER", color=1, linetype="CENTER", lineweight=13)
-        doc.layers.add("DIMENSIONS", color=2, linetype="Continuous", lineweight=18)
-        doc.layers.add("HOLE_TAGS", color=5, linetype="Continuous", lineweight=13)
+        doc.layers.add("DIMENSIONS", color=1, linetype="Continuous", lineweight=18)
+        doc.layers.add("HOLE_TAGS", color=4, linetype="Continuous", lineweight=13)
         doc.layers.add("HOLE_TABLE", color=7, linetype="Continuous", lineweight=13)
         doc.layers.add("TITLE", color=7, linetype="Continuous", lineweight=18)
+        dimstyle_name = _ensure_cad_dimstyle(doc, text_h)
     msp = doc.modelspace()
 
-    text_h = max(2.5, 0.035 * max_span)
     all_x, all_y = [], []
     n_dims = n_cm = 0
     for n, (vis, hid) in data.items():
@@ -1731,27 +1905,32 @@ def step_to_dxf(step_path, dxf_path, annotate=True, dimensions=True, centermarks
         _emit_dxf_entities(msp, vis, "VISIBLE", dx, dy)
         _emit_dxf_entities(msp, hid, "HIDDEN", dx, dy)
 
+        has_bottom = False
+        if annotate and n != "ISO":          # ISO is foreshortened: no dims / centre marks
+            if centermarks:
+                cm_ents = vis + [e for e in hid if e["kind"] == "circle"]
+                n_cm += _add_centermarks(msp, cm_ents, dx, dy)
+            if dimensions:
+                try:
+                    added, has_bottom = _add_view_dims(
+                        msp, n, box[n], vis, dx, dy, max_span, text_h, dimstyle_name
+                    )
+                    n_dims += added
+                    all_x.extend((box[n][0] + dx - dim_pad, box[n][2] + dx + dim_pad))
+                    all_y.extend((box[n][1] + dy - dim_pad, box[n][3] + dy + dim_pad))
+                except Exception as exc:
+                    warnings.append(f"Dimension skipped on {n}: {exc}")
+
         x0, y0, x1, y1 = box[n]
         cx = 0.5 * (x0 + x1) + dx
-        ly = y0 + dy - 1.2 * text_h
+        label_drop = (0.08 * max_span + 3.6 * text_h) if has_bottom else (1.2 * text_h)
+        ly = y0 + dy - label_drop
         label = n + (" (ISOMETRIC)" if n == "ISO" else "")
         msp.add_text(label, height=text_h, dxfattribs={"layer": "LABELS"}).set_placement(
             (cx, ly), align=TextEntityAlignment.TOP_CENTER
         )
         all_x.extend((x0 + dx, x1 + dx))
         all_y.extend((ly - text_h, y1 + dy))
-
-        if annotate and n != "ISO":          # ISO is foreshortened: no dims / centre marks
-            if centermarks:
-                n_cm += _add_centermarks(msp, vis, dx, dy)
-            if dimensions:
-                try:
-                    n_dims += _add_overall_dims(msp, n, box[n], dx, dy, max_span, text_h)
-                    off = 0.06 * max_span + 1.5 * text_h
-                    all_x.append(x0 + dx - off - 2 * text_h)
-                    all_y.append(y1 + dy + off + 2 * text_h)
-                except Exception as exc:
-                    warnings.append(f"Dimension skipped on {n}: {exc}")
 
     summary = {"views": list(views), "centermarks": n_cm, "dimensions": n_dims,
                "holes": sum(1 for h in feats if h["concave"]),
@@ -1764,7 +1943,7 @@ def step_to_dxf(step_path, dxf_path, annotate=True, dimensions=True, centermarks
         # ---- data blocks below the drawing --------------------------------
         th = max(2.0, 0.025 * max_span)
         left = min(all_x) if all_x else 0.0
-        cursor = (min(all_y) if all_y else 0.0) - gap * 0.6
+        cursor = (min(all_y) if all_y else 0.0) - max(12.0, 0.18 * max_span)
         if title_block:
             lines = ["MODEL DATA", f"SOURCE FILE : {os.path.basename(step_path)}",
                      "UNITS       : mm   (drawing scale 1:1, third-angle projection)",
@@ -1789,6 +1968,7 @@ def step_to_dxf(step_path, dxf_path, annotate=True, dimensions=True, centermarks
                 msp.add_text(ln, height=th * (1.2 if i == 0 else 1.0),
                              dxfattribs={"layer": "TITLE"}).set_placement(
                     (left, cursor - i * 1.8 * th), align=TextEntityAlignment.TOP_LEFT)
+                all_y.append(cursor - (i + 1) * 1.8 * th)
             cursor -= (len(lines) + 1) * 1.8 * th
         if hole_table and feats:
             hdr = ("ID", "TYPE", "DIA mm", "DEPTH mm", "AXIS", "X", "Y", "Z")
@@ -1797,7 +1977,9 @@ def step_to_dxf(step_path, dxf_path, annotate=True, dimensions=True, centermarks
             msp.add_text("HOLE / BOSS TABLE  (centre XYZ in STEP model coordinates)",
                          height=th, dxfattribs={"layer": "HOLE_TABLE"}).set_placement(
                 (left, cursor), align=TextEntityAlignment.TOP_LEFT)
-            _add_table(msp, left, cursor - 2.0 * th, hdr, rows, th, "HOLE_TABLE")
+            tw, th_tbl = _add_table(msp, left, cursor - 2.0 * th, hdr, rows, th, "HOLE_TABLE")
+            all_x.append(left + tw)
+            all_y.append(cursor - 2.0 * th - th_tbl)
 
     if all_x and all_y:
         ext_min = (min(all_x), min(all_y), 0.0)

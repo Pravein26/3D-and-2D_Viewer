@@ -74,8 +74,6 @@ def convert():
     if ext not in ALLOWED:
         return jsonify(error="Please upload a .step or .stp file."), 400
 
-    annotate = _flag(request.form.get("annotate"), True)
-
     tmp = tempfile.mkdtemp()
     src = os.path.join(tmp, "in.step")
     base = os.path.splitext(secure_filename(f.filename) or "model")[0]
@@ -88,7 +86,7 @@ def convert():
         elif mode == "dxf":
             name = f"{base}_views.dxf"
             out = os.path.join(tmp, name)
-            report = step_to_dxf(src, out, annotate=annotate)
+            report = step_to_dxf(src, out, annotate=True)
         else:
             name = f"{base}_3d.dxf"
             out = os.path.join(tmp, name)
