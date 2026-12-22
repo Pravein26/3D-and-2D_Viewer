@@ -96,6 +96,41 @@
   <div class="ctx-menu" id="ctxMenu" role="menu">
     <button type="button" id="ctxHide">Hide this part</button>
     <button type="button" id="ctxShowOnly">Show only this part</button>
+    <div class="ctx-divider"></div>
+    <button type="button" id="ctxExportPart">Export this part only…</button>
+  </div>
+
+  <div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="exportTitle">Export Part</h2>
+        <button type="button" class="modal-close" id="btnExportClose" aria-label="Close">×</button>
+      </div>
+      <p class="modal-sub" id="exportSub">Choose a format to export only this selected part.</p>
+
+      <div class="modal-opts">
+        <label class="modal-opt">
+          <span class="modal-opt-title"><input type="radio" name="exportMode" value="iges" checked> STEP → IGES (.igs)</span>
+          <small>Zeiss Calypso &amp; CAD ready (NURBS 128/144, 1e-5 mm precision)</small>
+        </label>
+        <label class="modal-opt">
+          <span class="modal-opt-title"><input type="radio" name="exportMode" value="dxf"> STEP → DXF 2D (_views.dxf)</span>
+          <small>AutoCAD 2D views (Top, Front, Right, ISO) with 1:1 mm dimensions &amp; hole table</small>
+        </label>
+        <label class="modal-opt">
+          <span class="modal-opt-title"><input type="radio" name="exportMode" value="dxf3d"> STEP → DXF 3D (_3d.dxf)</span>
+          <small>3D surface meshes, B-Rep edge polylines &amp; hole axes</small>
+        </label>
+      </div>
+
+      <div class="modal-msg" id="exportMsg"></div>
+      <div class="modal-out" id="exportOut"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn" id="btnExportCancel">Cancel</button>
+        <button type="button" class="btn primary" id="btnExportConvert">Convert &amp; Download</button>
+      </div>
+    </div>
   </div>
 
   <script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>

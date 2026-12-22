@@ -144,11 +144,13 @@ def _dist_shapes(s1, s2):
 # --------------------------------------------------------------------------
 class Model:
     def __init__(self, path, name):
+        self.path = path
         self.name = name
         self.shape = None
         self.faces = []          # list[TopoDS_Face]
         self.face_part = []      # face index -> part index
         self.parts = []          # [{"name":..., "faces":[...]}]
+        self.part_shapes = []    # part index -> TopoDS_Shape
         self.neighbors = {}      # face index -> set(face index)
         self._edge_faces = None
         self.mesh = None         # filled by tessellate()
@@ -180,6 +182,7 @@ class Model:
             exp.Next()
 
         groups = solids if solids else [self.shape]   # sheet bodies: one part
+        self.part_shapes = list(groups)
         self._face_ids = ShapeMap()  # TopoDS_Face -> face index (IsSame identity)
         for gi, grp in enumerate(groups):
             ids = []
@@ -504,6 +507,18 @@ class Model:
         for f in face_ids:
             b.Add(comp, self.faces[f])
         return comp
+
+    def export_part_step(self, part_idx, step_path):
+        """Write a single indexed part (solid or sheet body) to an independent STEP file."""
+        if not isinstance(part_idx, int) or part_idx < 0 or part_idx >= len(self.part_shapes):
+            raise CadError("That part does not exist in this model.")
+        with CAD_LOCK:
+            from OCP.STEPControl import STEPControl_AsIs, STEPControl_Writer
+            _set_static_str("write.step.unit", "MM")
+            wr = STEPControl_Writer()
+            wr.Transfer(self.part_shapes[part_idx], STEPControl_AsIs)
+            if wr.Write(step_path) != IFSelect_RetDone:
+                raise CadError("Could not extract this part to STEP.")
 
     # ---- public measurement API --------------------------------------------
     def measure(self, req):

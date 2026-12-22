@@ -659,7 +659,20 @@ function renderPartList() {
 const ctxMenu = $('ctxMenu');
 const ctxHide = $('ctxHide');
 const ctxShowOnly = $('ctxShowOnly');
+const ctxExportPart = $('ctxExportPart');
 let ctxPartIdx = -1;
+
+const exportModal = $('exportModal');
+const exportTitle = $('exportTitle');
+const exportSub = $('exportSub');
+const exportMsg = $('exportMsg');
+const exportOut = $('exportOut');
+const btnExportClose = $('btnExportClose');
+const btnExportCancel = $('btnExportCancel');
+const btnExportConvert = $('btnExportConvert');
+let exportPartIdx = -1;
+let exportBusy = false;
+let exportUrl = null;
 
 function hideCtxMenu() {
   ctxMenu.classList.remove('open');
@@ -726,6 +739,96 @@ ctxShowOnly.onclick = (ev) => {
   hideCtxMenu();
 };
 
+function openExportModal(partIdx) {
+  if (!model || !model.meta.parts[partIdx]) return;
+  exportPartIdx = partIdx;
+  const part = model.meta.parts[partIdx];
+  exportTitle.textContent = `Export ${part.name}`;
+  exportSub.textContent = `Convert and download only ${part.name} (${part.faces.length} faces) from ${model.meta.name}.`;
+  exportMsg.className = 'modal-msg';
+  exportMsg.textContent = '';
+  exportOut.replaceChildren();
+  if (exportUrl) { URL.revokeObjectURL(exportUrl); exportUrl = null; }
+  btnExportConvert.disabled = false;
+  exportModal.hidden = false;
+}
+
+function closeExportModal() {
+  if (exportBusy) return;
+  exportModal.hidden = true;
+  exportPartIdx = -1;
+  if (exportUrl) { URL.revokeObjectURL(exportUrl); exportUrl = null; }
+}
+
+ctxExportPart.onclick = (ev) => {
+  ev.stopPropagation();
+  const idx = ctxPartIdx;
+  hideCtxMenu();
+  openExportModal(idx);
+};
+
+btnExportClose.onclick = closeExportModal;
+btnExportCancel.onclick = closeExportModal;
+exportModal.addEventListener('click', (ev) => {
+  if (ev.target === exportModal) closeExportModal();
+});
+
+btnExportConvert.onclick = async () => {
+  if (exportBusy || !model || exportPartIdx < 0) return;
+  const modeEl = document.querySelector('input[name="exportMode"]:checked');
+  const mode = modeEl ? modeEl.value : 'iges';
+  exportBusy = true;
+  btnExportConvert.disabled = true;
+  btnExportCancel.disabled = true;
+  exportOut.replaceChildren();
+  if (exportUrl) { URL.revokeObjectURL(exportUrl); exportUrl = null; }
+  exportMsg.className = 'modal-msg';
+  exportMsg.textContent = 'Converting selected part…';
+  setStatus('Converting part…');
+
+  try {
+    const r = await fetch(`/api/model/${model.id}/export_part`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ part: exportPartIdx, mode }),
+    });
+    if (!r.ok) {
+      let errMsg = 'Export failed.';
+      try { errMsg = (await r.json()).error || errMsg; } catch {}
+      throw new Error(errMsg);
+    }
+    const blob = await r.blob();
+    const cd = r.headers.get('Content-Disposition') || '';
+    const filename = cd.match(/filename="?([^";]+)/)?.[1] || `part_${exportPartIdx + 1}`;
+    exportUrl = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = exportUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    const dlLink = document.createElement('a');
+    dlLink.href = exportUrl;
+    dlLink.download = filename;
+    dlLink.textContent = `Download ${filename} again`;
+    exportOut.appendChild(dlLink);
+
+    exportMsg.className = 'modal-msg ok';
+    exportMsg.textContent = `Done — downloaded ${filename}`;
+    setStatus(`Exported ${filename}`);
+  } catch (err) {
+    exportMsg.className = 'modal-msg er';
+    exportMsg.textContent = err.message;
+    setStatus('Error');
+  } finally {
+    exportBusy = false;
+    btnExportConvert.disabled = false;
+    btnExportCancel.disabled = false;
+  }
+};
+
 $('btnShowAll').onclick = () => {
   if (!model) return;
   if (changeVisibility('show all parts', () => {
@@ -781,7 +884,8 @@ $('btnClear').onclick = () => { clearResults(); resetPicks(); };
 document.querySelectorAll('[data-view]').forEach((b) => { b.onclick = () => setView(b.dataset.view); });
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    if (ctxMenu.classList.contains('open')) hideCtxMenu();
+    if (!exportModal.hidden) closeExportModal();
+    else if (ctxMenu.classList.contains('open')) hideCtxMenu();
     else resetPicks();
     return;
   }
