@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2D Viewer – 3D_STEP &amp; 2D_Viewer</title>
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/app_icon.ico') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    .stage2d {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+      background: #212830;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .stage2d.ready { cursor: grab; }
+    .stage2d.panning { cursor: grabbing; }
+
+    .canvas2d {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas2d svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .canvas2d img {
+      max-width: none;
+      max-height: none;
+      transform-origin: 0 0;
+      image-rendering: auto;
+      pointer-events: none;
+    }
+
+    .coords-pill {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      padding: 6px 11px;
+      background: rgba(20, 23, 27, .9);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-family: var(--num);
+      font-size: 12px;
+      color: var(--text);
+      pointer-events: none;
+      display: none;
+    }
+    .coords-pill.show { display: block; }
+
+    .side2d {
+      width: 340px;
+      flex: none;
+      display: flex;
+      flex-direction: column;
+      background: var(--panel);
+      border-left: 1px solid var(--line);
+      min-height: 0;
+    }
+
+    .layer-list {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .layer-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 2px;
+      cursor: pointer;
+    }
+    .layer-row input { accent-color: var(--sel-a); }
+    .layer-row .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex: none;
+      border: 1px solid rgba(255, 255, 255, .25);
+    }
+    .layer-row .lname {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .layer-row .lcount {
+      color: var(--muted);
+      font-family: var(--num);
+      font-size: 11.5px;
+    }
+
+    .info-card {
+      padding: 10px 11px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .info-card h3 {
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-bottom: 6px;
+    }
+    .info-rows {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4px 12px;
+      font-size: 12px;
+    }
+    .info-rows .k { color: var(--muted); }
+    .info-rows .v {
+      font-family: var(--num);
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1000px) {
+      .side2d { width: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <strong class="brand">3D_STEP &amp; 2D_Viewer</strong>
+    <input type="file" id="fileInput2d" accept=".dxf,.svg,.png,.jpg,.jpeg,.webp,.bmp,.gif" hidden>
+    <button class="btn primary" id="btnOpen2d">Open 2D file</button>
+    <span class="file-name" id="fileName2d">No file open</span>
+    <span class="status" id="status2d">Ready</span>
+    <div class="topbar-right">
+      <div class="views" role="group" aria-label="2D View Controls">
+        <button class="btn small" id="btnFit2d" type="button">Fit</button>
+        <button class="btn small" id="btnZoomIn2d" type="button">Zoom +</button>
+        <button class="btn small" id="btnZoomOut2d" type="button">Zoom −</button>
+      </div>
+      <a class="btn small" href="{{ url_for('main_app') }}">← Back to 3D Viewer</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage2d" id="stage2d">
+      <div class="canvas2d" id="canvas2d"></div>
+      <div class="coords-pill" id="coords2d">X: 0.00 , Y: 0.00</div>
+      <div class="empty" id="empty2d">
+        <p>Open or drop a <strong>.dxf</strong> (AutoCAD 2D/3D), <strong>.svg</strong>, or image file to inspect.</p>
+        <button class="btn primary" id="btnOpen2dEmpty" type="button">Open 2D file</button>
+      </div>
+      <div class="loading" id="loading2d"><div class="spinner"></div><span id="loadingText2d">Loading 2D drawing…</span></div>
+      <div class="toast" id="toast2d" role="alert"></div>
+    </section>
+
+    <aside class="side2d">
+      <section class="block" id="layersBlock">
+        <div class="block-head">
+          <h2>Layers <span class="count" id="layerCount">0</span></h2>
+          <div class="part-actions">
+            <button class="btn small" id="btnLayersAll" type="button">Show all</button>
+            <button class="btn small" id="btnLayersNone" type="button">Hide all</button>
+          </div>
+        </div>
+        <div class="layer-list" id="layerList">
+          <p class="muted">No layers loaded.</p>
+        </div>
+      </section>
+
+      <section class="block grow">
+        <h2>File Information</h2>
+        <div id="infoPanel">
+          <p class="muted">Open a DXF or 2D file to view its dimensions, units, layers, and entity details.</p>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="{{ url_for('static', filename='js/viewer2d.js') }}"></script>
+</body>
+</html>

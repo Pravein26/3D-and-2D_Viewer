@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>3D_STEP_Viewer</title>
+  <title>3D_STEP &amp; 2D_Viewer</title>
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/app_icon.ico') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <script type="importmap">
   {
@@ -14,9 +16,10 @@
   }
   </script>
 </head>
+
 <body>
   <header class="topbar">
-    <strong class="brand">3D_STEP_Viewer</strong>
+    <strong class="brand">3D_STEP &amp; 2D_Viewer</strong>
     <input type="file" id="fileInput" accept=".step,.stp" hidden>
     <button class="btn primary" id="btnOpen">Open STEP file</button>
     <span class="file-name" id="fileName">No file open</span>
@@ -29,7 +32,7 @@
         <button class="btn small" data-view="front">Front</button>
         <button class="btn small" data-view="right">Right</button>
       </div>
-      <a class="btn small converter-btn" id="btnConverter" href="{{ url_for('converter_page') }}">Converter</a>
+      <a class="btn small converter-btn" id="btnConverter" href="{{ url_for('converter_page') }}">⇄ Converter</a>
     </div>
   </header>
 
@@ -59,6 +62,10 @@
         <span class="t-name">Point to point</span>
         <span class="t-desc">Two points, snapped to vertices, edges or the exact surface.</span>
       </button>
+      <a class="tool nav-tool" id="btnViewer2D" href="{{ url_for('viewer2d_page') }}">
+        <span class="t-name">2D Viewer</span>
+        <span class="t-desc">Open &amp; inspect DXF and 2D drawings.</span>
+      </a>
       <button class="tool clear" id="btnClear">Clear all measurements</button>
     </nav>
 
@@ -70,7 +77,9 @@
         <p>Open a STEP file from your Library .</p>
         <button class="btn primary" id="btnOpen2">Open STEP file</button>
       </div>
-      <div class="loading" id="loading"><div class="spinner"></div><span id="loadingText">Loading…</span></div>
+      <div class="loading" id="loading">
+        <div class="spinner"></div><span id="loadingText">Loading…</span>
+      </div>
       <div class="toast" id="toast" role="alert"></div>
     </section>
 
@@ -110,15 +119,18 @@
 
       <div class="modal-opts">
         <label class="modal-opt">
-          <span class="modal-opt-title"><input type="radio" name="exportMode" value="iges" checked> STEP → IGES (.igs)</span>
+          <span class="modal-opt-title"><input type="radio" name="exportMode" value="iges" checked> STEP → IGES
+            (.igs)</span>
           <small>Zeiss Calypso &amp; CAD ready (NURBS 128/144, 1e-5 mm precision)</small>
         </label>
         <label class="modal-opt">
-          <span class="modal-opt-title"><input type="radio" name="exportMode" value="dxf"> STEP → DXF 2D (_views.dxf)</span>
+          <span class="modal-opt-title"><input type="radio" name="exportMode" value="dxf"> STEP → DXF 2D
+            (_views.dxf)</span>
           <small>AutoCAD 2D views (Top, Front, Right, ISO) with 1:1 mm dimensions &amp; hole table</small>
         </label>
         <label class="modal-opt">
-          <span class="modal-opt-title"><input type="radio" name="exportMode" value="dxf3d"> STEP → DXF 3D (_3d.dxf)</span>
+          <span class="modal-opt-title"><input type="radio" name="exportMode" value="dxf3d"> STEP → DXF 3D
+            (_3d.dxf)</span>
           <small>3D surface meshes, B-Rep edge polylines &amp; hole axes</small>
         </label>
       </div>
@@ -135,4 +147,5 @@
 
   <script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
+
 </html>

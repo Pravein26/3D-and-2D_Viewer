@@ -2,22 +2,37 @@ import io
 import json
 import os
 import shutil
+import socket
+import sys
 import tempfile
+import threading
 import time
 import uuid
+import webbrowser
 from collections import OrderedDict
 
-from flask import Flask, Response, jsonify, render_template, request, send_file
+from flask import (Flask, Response, jsonify, render_template, request,
+                   send_file, send_from_directory)
 from werkzeug.utils import secure_filename
 
 from cad_engine import (CAD_LOCK, CadError, Model,
                         step_to_dxf, step_to_dxf_3d, step_to_iges)
+from viewer2d_engine import ALLOWED_2D_EXTS, Viewer2DError, load_2d_file
 
-BASE = os.path.dirname(os.path.abspath(__file__))
-UPLOADS = os.path.join(BASE, "uploads")
+FROZEN = getattr(sys, "frozen", False)
+BASE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+UPLOADS = (
+    os.path.join(tempfile.gettempdir(), "3D_STEP_2D_Viewer", "uploads")
+    if FROZEN
+    else os.path.join(BASE, "uploads")
+)
 os.makedirs(UPLOADS, exist_ok=True)
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    template_folder=os.path.join(BASE, "templates"),
+    static_folder=os.path.join(BASE, "static"),
+)
 app.config["MAX_CONTENT_LENGTH"] = 300 * 1024 * 1024
 ALLOWED = {"step", "stp"}
 MAX_MODELS = 5
@@ -42,6 +57,15 @@ def _too_big(_):
     return jsonify({"error": "File is larger than 300 MB."}), 413
 
 
+@app.route("/favicon.ico")
+def favicon():
+    return send_from_directory(
+        os.path.join(app.static_folder, "images"),
+        "app_icon.ico",
+        mimetype="image/vnd.microsoft.icon",
+    )
+
+
 @app.route("/")
 def intro():
     """Splash / intro page – shows for ~6 seconds then redirects to main app."""
@@ -56,6 +80,34 @@ def main_app():
 @app.route("/converter")
 def converter_page():
     return render_template("converter.html")
+
+
+@app.route("/viewer2d")
+def viewer2d_page():
+    return render_template("viewer2d.html")
+
+
+@app.route("/api/2d/upload", methods=["POST"])
+def upload_2d():
+    f = request.files.get("file")
+    if f is None or f.filename == "":
+        return jsonify(error="Choose a 2D file (.dxf, .svg, or image)."), 400
+    ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
+    if ext not in ALLOWED_2D_EXTS:
+        return jsonify(error="Unsupported file type. Supported: .dxf, .svg, .png, .jpg, .webp."), 400
+
+    tmp = tempfile.mkdtemp()
+    safe = secure_filename(f.filename) or f"drawing.{ext}"
+    path = os.path.join(tmp, safe)
+    try:
+        f.save(path)
+        return jsonify(load_2d_file(path, f.filename))
+    except Viewer2DError as exc:
+        return jsonify(error=str(exc)), 400
+    except Exception as exc:
+        return jsonify(error=f"Could not render 2D file: {exc}"), 500
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def _run_conversion(src_step, mode, base, out_dir):
@@ -195,7 +247,32 @@ def measure(model_id):
         raise CadError(f"Measurement failed: {exc}")
 
 
+def _pick_port(preferred):
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        if s.connect_ex(("127.0.0.1", preferred)) != 0:
+            return preferred
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+def _open_browser_when_ready(port):
+    url = f"http://127.0.0.1:{port}/"
+    for _ in range(40):
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            if s.connect_ex(("127.0.0.1", port)) == 0:
+                webbrowser.open(url)
+                return
+        time.sleep(0.25)
+    webbrowser.open(url)
+
+
 if __name__ == "__main__":
-    debug = os.environ.get("VIEWER_DEBUG") == "1"
-    app.run(host="127.0.0.1", port=int(os.environ.get("PORT", 5001)),
-            debug=debug, threaded=True)
+    debug = False if FROZEN else (os.environ.get("VIEWER_DEBUG") == "1")
+    preferred_port = int(os.environ.get("PORT", 5001))
+    port = _pick_port(preferred_port) if FROZEN else preferred_port
+    if FROZEN or os.environ.get("OPEN_BROWSER") == "1":
+        print(f"Starting 3D_STEP & 2D_Viewer at http://127.0.0.1:{port}/")
+        print("Close this window to stop the server.")
+        threading.Thread(target=_open_browser_when_ready, args=(port,), daemon=True).start()
+    app.run(host="127.0.0.1", port=port, debug=debug, threaded=True)

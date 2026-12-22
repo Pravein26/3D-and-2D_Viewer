@@ -78,20 +78,41 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .brand { font-size: 15px; font-weight: 650; letter-spacing: .01em; }
 .file-name { color: var(--muted); max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .status { margin-left: auto; color: var(--muted); }
-.header-tools { display: flex; flex-direction: column; align-items: stretch; gap: 4px; flex-shrink: 0; }
+.header-tools { display: flex; flex-direction: column; align-items: stretch; gap: 5px; flex-shrink: 0; }
 .views { display: flex; gap: 4px; }
-.converter-btn { text-align: center; text-decoration: none; display: block; }
 
 .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   padding: 7px 12px;
   border: 1px solid var(--line);
   background: var(--panel-2);
+  color: var(--text);
+  text-decoration: none;
   border-radius: 6px;
+  transition: background .15s, border-color .15s, color .15s;
 }
 .btn:hover { border-color: #46515c; background: #29313a; }
 .btn.primary { background: #1f6fb5; border-color: #2a84d2; color: #fff; }
 .btn.primary:hover { background: #2a84d2; }
 .btn.small { padding: 4px 9px; font-size: 12px; }
+.converter-btn {
+  width: 100%;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  background: rgba(57, 182, 255, .12);
+  border-color: rgba(57, 182, 255, .42);
+  color: #8ad4ff;
+}
+.converter-btn:hover {
+  background: rgba(57, 182, 255, .22);
+  border-color: var(--sel-a);
+  color: #fff;
+}
 
 /* ---------- layout ---------- */
 .layout { flex: 1; min-height: 0; display: flex; }
@@ -119,7 +140,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tool.active { background: var(--panel-2); border-left-color: var(--sel-a); border-color: #3a4450; border-left-color: var(--sel-a); }
 .t-name { display: block; font-weight: 600; }
 .t-desc { display: block; margin-top: 3px; font-size: 12px; line-height: 1.35; color: var(--muted); }
-.tool.clear { margin-top: auto; text-align: center; color: var(--muted); border-left-width: 1px; }
+.tool.nav-tool {
+  margin-top: auto;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-left-color: var(--ok);
+}
+.tool.nav-tool:hover { border-color: #3a4450; border-left-color: var(--ok); }
+.tool.clear { margin-top: 0; text-align: center; color: var(--muted); border-left-width: 1px; }
 .tool.clear:hover { color: var(--danger); }
 
 .stage { flex: 1; min-width: 0; position: relative; background: #20252b; }

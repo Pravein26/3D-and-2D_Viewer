@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>STEP Converter – 3D_STEP_Viewer</title>
+  <title>STEP Converter – 3D_STEP &amp; 2D_Viewer</title>
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/app_icon.ico') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <style>
     .converter-page {
@@ -176,7 +177,7 @@
 </head>
 <body>
   <header class="topbar">
-    <strong class="brand">3D_STEP_Viewer</strong>
+    <strong class="brand">3D_STEP &amp; 2D_Viewer</strong>
     <span class="file-name">STEP Converter</span>
     <span class="status" id="convStatus">Select a mode</span>
     <a class="btn small" href="{{ url_for('main_app') }}">← Back to Viewer</a>
