@@ -54,6 +54,10 @@
         <span class="t-name">Hole to hole</span>
         <span class="t-desc">Wall of hole A, then wall of hole B.</span>
       </button>
+      <button class="tool" data-tool="pitch">
+        <span class="t-name">Find pitch</span>
+        <span class="t-desc">Two hole walls. Detects their X, Y, or Z pitch automatically.</span>
+      </button>
       <button class="tool" data-tool="f2f">
         <span class="t-name">Face to face</span>
         <span class="t-desc">Two faces. Exact minimum distance.</span>
@@ -92,6 +96,16 @@
           </div>
         </div>
         <div class="part-list" id="partList"></div>
+        <div class="measure-mode" aria-label="Measurement mode">
+          <span class="mode-label">Measure by</span>
+          <span>Faces</span>
+          <label class="mode-switch" title="Switch between face and part measurements">
+            <input id="measureMode" type="checkbox" aria-label="Measure by parts">
+            <span class="mode-slider"></span>
+          </label>
+          <span>Parts</span>
+        </div>
+        <p class="mode-help" id="modeHelp">Faces: use the measurement tools to inspect exact B-rep faces.</p>
       </section>
       <section class="block grow">
         <h2>Measurements <span class="count" id="resultCount">0</span></h2>

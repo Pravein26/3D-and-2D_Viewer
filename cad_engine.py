@@ -156,6 +156,7 @@ class Model:
         self.mesh = None         # filled by tessellate()
         self.bbox = None
         self._hole_cache = {}
+        self._source_parts = None  # XCAF part names / colours when STEP supplies them
         with CAD_LOCK:
             self._load(path)
             self._index()
@@ -163,6 +164,24 @@ class Model:
 
     # ---- loading ---------------------------------------------------------
     def _load(self, path):
+        # STEPCAF retains assembly leaves, names and surface colours.  The plain
+        # STEP reader below is kept as a compatibility fallback for older or
+        # geometry-only STEP files.
+        try:
+            leaves = _leaf_components(path)
+            if leaves:
+                compound, builder = TopoDS_Compound(), BRep_Builder()
+                builder.MakeCompound(compound)
+                for leaf in leaves:
+                    builder.Add(compound, leaf["shape"])
+                self.shape = compound
+                self._source_parts = leaves
+                return
+        except Exception:
+            # Names/colours are optional metadata; never reject valid geometry
+            # merely because an exporter has incomplete XCAF metadata.
+            self._source_parts = None
+
         reader = STEPControl_Reader()
         status = reader.ReadFile(path)
         if status != IFSelect_RetDone:
@@ -181,10 +200,15 @@ class Model:
             solids.append(exp.Current())
             exp.Next()
 
-        groups = solids if solids else [self.shape]   # sheet bodies: one part
-        self.part_shapes = list(groups)
+        if self._source_parts:
+            groups = self._source_parts
+        else:
+            groups = [{"name": f"Part {i + 1}", "shape": shape}
+                      for i, shape in enumerate(solids if solids else [self.shape])]
+        self.part_shapes = [part["shape"] for part in groups]
         self._face_ids = ShapeMap()  # TopoDS_Face -> face index (IsSame identity)
-        for gi, grp in enumerate(groups):
+        for gi, source_part in enumerate(groups):
+            grp = source_part["shape"]
             ids = []
             fe = TopExp_Explorer(grp, TopAbs_FACE)
             while fe.More():
@@ -196,7 +220,11 @@ class Model:
                 ids.append(len(self.faces))
                 self.faces.append(f)
                 self.face_part.append(gi)
-            self.parts.append({"name": f"Part {gi + 1}", "faces": ids})
+            part = {"name": source_part.get("name") or f"Part {gi + 1}", "faces": ids}
+            color = _color_rgb(source_part.get("color"))
+            if color is not None:
+                part["color"] = color
+            self.parts.append(part)
         if not self.faces:
             raise CadError("No faces found in this STEP file.")
 
@@ -531,6 +559,8 @@ class Model:
                 "face_face": self._m_face_face,
                 "surface_hole": self._m_surface_hole,
                 "hole_hole": self._m_hole_hole,
+                "pitch": self._m_pitch,
+                "part_info": self._m_part_info,
             }.get(kind)
             if fn is None:
                 raise CadError(f"Unknown measurement type: {kind!r}")
@@ -779,6 +809,66 @@ class Model:
                                    {"center": hb["center"], "normal": hb["axisDir"], "radius": hb["radius"]}],
                          "points": [ha["center"], hb["center"]]}}
 
+    # -- pitch (centre-to-centre along the automatically detected CAD axis)
+    def _m_pitch(self, req):
+        ha, hb = self.hole_info(req.get("a")), self.hole_info(req.get("b"))
+        if set(ha["faceIds"]) & set(hb["faceIds"]):
+            raise CadError("Pick two different holes.")
+        a, b = np.array(ha["center"]), np.array(hb["center"])
+        delta = b - a
+        axis = int(np.argmax(np.abs(delta)))
+        pitch = abs(float(delta[axis]))
+        if pitch <= 1e-9:
+            raise CadError("The two hole centres have no measurable X, Y, or Z pitch.")
+        names = ("X", "Y", "Z")
+        projected = a.copy()
+        projected[axis] = b[axis]
+        off_axis = float(np.linalg.norm(np.delete(delta, axis)))
+        rows = [
+            ("Detected pitch axis", names[axis]),
+            ("Hole A centre", _fmt3(a)),
+            ("Hole B centre", _fmt3(b)),
+            ("ΔX", f"{delta[0]:.4f} mm"),
+            ("ΔY", f"{delta[1]:.4f} mm"),
+            ("ΔZ", f"{delta[2]:.4f} mm"),
+            ("Off-axis deviation", f"{off_axis:.4f} mm"),
+            ("Hole A diameter", f"{ha['diameter']:.4f} mm"),
+            ("Hole B diameter", f"{hb['diameter']:.4f} mm"),
+        ]
+        return {"title": "Hole pitch",
+                "primary": (f"{names[axis]}-axis pitch", pitch, "mm"), "rows": _rows(rows),
+                "draw": {"faces": ha["faceIds"] + hb["faceIds"],
+                         "segments": [{"a": _l(a), "b": _l(projected), "kind": "dim"}],
+                         "rings": [{"center": ha["center"], "normal": ha["axisDir"], "radius": ha["radius"]},
+                                   {"center": hb["center"], "normal": hb["axisDir"], "radius": hb["radius"]}],
+                         "points": [ha["center"], hb["center"]]}}
+
+    # -- whole-part dimensions, in the STEP model's global X/Y/Z coordinates
+    def _m_part_info(self, req):
+        idx = req.get("part")
+        if not isinstance(idx, int) or isinstance(idx, bool) or not (0 <= idx < len(self.part_shapes)):
+            raise CadError("That part does not exist in this model.")
+        box = Bnd_Box()
+        # Use analytic geometry without mesh or shape-tolerance inflation: this
+        # is the manufacturing X/Y/Z size, not the display tessellation extent.
+        BRepBndLib.AddOptimal_s(self.part_shapes[idx], box, False, False)
+        if box.IsVoid():
+            raise CadError("Could not calculate dimensions for this part.")
+        lo, hi = box.CornerMin(), box.CornerMax()
+        mn, mx = _v(lo), _v(hi)
+        size = mx - mn
+        rows = [
+            ("X-axis distance", f"{size[0]:.4f} mm"),
+            ("Y-axis distance", f"{size[1]:.4f} mm"),
+            ("Z-axis distance", f"{size[2]:.4f} mm"),
+            ("X range", f"{mn[0]:.4f} → {mx[0]:.4f} mm"),
+            ("Y range", f"{mn[1]:.4f} → {mx[1]:.4f} mm"),
+            ("Z range", f"{mn[2]:.4f} → {mx[2]:.4f} mm"),
+        ]
+        return {"title": f"Part dimensions — {self.parts[idx]['name']}",
+                "primary": ("X-axis distance", float(size[0]), "mm"), "rows": _rows(rows),
+                "draw": {"faces": self.parts[idx]["faces"], "segments": [], "rings": [], "points": []}}
+
 
 def _fmt3(a):
     return f"({a[0]:.4f}, {a[1]:.4f}, {a[2]:.4f})"
@@ -786,6 +876,16 @@ def _fmt3(a):
 
 def _rows(rows):
     return [{"label": k, "value": v} for k, v in rows]
+
+
+def _color_rgb(color):
+    """XCAF Quantity_Color -> browser RGB; None means the STEP had no colour."""
+    if color is None:
+        return None
+    try:
+        return [float(color.Red()), float(color.Green()), float(color.Blue())]
+    except Exception:
+        return None
 
 
 # --------------------------------------------------------------------------

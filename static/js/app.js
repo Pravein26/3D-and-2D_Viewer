@@ -14,7 +14,7 @@ const el = (tag, cls, text) => {
 };
 
 const COLORS = { A: 0x39b6ff, B: 0xff8f3f, OK: 0x3ddc97, DIM: 0xffd24a, HOVER: 0xbfe6ff };
-const PART_COLORS = [0xb7c1cb, 0xc9b99f, 0xa3b9aa, 0xb9aecb, 0xc9a9a9, 0x9fb8c9];
+const PART_COLORS = [0xd0dce8, 0xe6c88f, 0x9edbb9, 0xd1b5ec, 0xeeaaaa, 0x9fd6eb];
 
 /* ------------------------------------------------------------------ scene */
 const viewerEl = $('viewer');
@@ -28,8 +28,8 @@ scene.background = new THREE.Color(0x20252b);
 const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 10000);
 camera.up.set(0, 0, 1);                       // CAD convention: Z up
 scene.add(camera);
-scene.add(new THREE.HemisphereLight(0xffffff, 0x3a4048, 1.5));
-const headlight = new THREE.DirectionalLight(0xffffff, 2.2);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x3a4048, 2.1));
+const headlight = new THREE.DirectionalLight(0xffffff, 3.1);
 headlight.position.set(0.4, 0.3, 1);
 headlight.target.position.set(0, 0, -1);
 camera.add(headlight, headlight.target);
@@ -74,6 +74,7 @@ const pickMeshes = [];
 const undoStack = [];
 const MAX_UNDO = 40;
 let partCheckboxes = [];
+let measureMode = 'faces';
 
 const TOOLS = {
   inspect: { name: 'Inspect face', steps: [{ need: 'any', hint: 'Click a face to inspect it.' }] },
@@ -90,6 +91,13 @@ const TOOLS = {
     steps: [
       { need: 'cylinder', hint: 'Click the wall of hole A.' },
       { need: 'cylinder', hint: 'Now click the wall of hole B.' },
+    ],
+  },
+  pitch: {
+    name: 'Find pitch',
+    steps: [
+      { need: 'cylinder', hint: 'Click the wall of the first hole.' },
+      { need: 'cylinder', hint: 'Now click the wall of the second hole.' },
     ],
   },
   f2f: {
@@ -127,6 +135,11 @@ const hideLoading = () => $('loading').classList.remove('show');
 function updateHint() {
   const h = $('hint');
   if (!model) { h.classList.remove('show'); return; }
+  if (measureMode === 'parts') {
+    h.textContent = 'Parts mode: click a part to isolate it and check its X, Y, and Z dimensions.';
+    h.classList.add('show');
+    return;
+  }
   const step = TOOLS[tool].steps[picks.length];
   h.textContent = `${TOOLS[tool].name}: ${step.hint}  (Esc cancels)`;
   h.classList.add('show');
@@ -194,7 +207,7 @@ function buildModel(meta, buf) {
     g.computeBoundingSphere();
     g.computeBoundingBox();
     const mat = new THREE.MeshStandardMaterial({
-      color: PART_COLORS[i % PART_COLORS.length], metalness: 0.1, roughness: 0.6,
+      color: displayPartColor(meta.parts[i].color, PART_COLORS[i % PART_COLORS.length]), metalness: 0.05, roughness: 0.42,
       side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
     });
     const mesh = new THREE.Mesh(g, mat);
@@ -219,6 +232,18 @@ function buildModel(meta, buf) {
   renderPartList();
   setView('iso');
   updateHint();
+}
+
+function displayPartColor(source, fallback) {
+  const c = new THREE.Color(fallback);
+  if (Array.isArray(source) && source.length === 3 && source.every(Number.isFinite)) {
+    // Preserve the STEP/XCAF hue but lift it slightly for the dark CAD viewport.
+    c.setRGB(source[0], source[1], source[2]);
+    const hsl = {};
+    c.getHSL(hsl);
+    c.setHSL(hsl.h, Math.min(1, hsl.s * 1.08), Math.min(0.78, hsl.l + 0.10));
+  }
+  return c;
 }
 
 /* ------------------------------------------------------------------ views */
@@ -309,7 +334,7 @@ function pickAt(ev) {
   const h = hits[0];
   const fid = model.triFace[h.object.userData.tStart + h.faceIndex];
   const worldPerPx = (2 * h.distance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / rect.height;
-  return { fid, point: h.point.clone(), snapTol: worldPerPx * 8 };
+  return { fid, part: h.object.userData.part, point: h.point.clone(), snapTol: worldPerPx * 8 };
 }
 
 let moveEv = null;
@@ -326,10 +351,11 @@ function processHover() {
   if (!ev || !model) return;
   const hit = pickAt(ev);
   const fid = hit ? hit.fid : -1;
-  if (fid === hoverFid) return;
+  const hoverKey = hit && measureMode === 'parts' ? -(hit.part + 2) : fid;
+  if (hoverKey === hoverFid) return;
   disposeMesh(hoverMesh);
-  hoverMesh = fid >= 0 ? faceMesh([fid], COLORS.HOVER, 0.28) : null;
-  hoverFid = fid;
+  hoverMesh = fid >= 0 ? faceMesh(measureMode === 'parts' ? model.meta.parts[hit.part].faces : [fid], COLORS.HOVER, 0.28) : null;
+  hoverFid = hoverKey;
   requestRender();
 }
 
@@ -401,6 +427,10 @@ function handleClick(ev) {
   if (!model) return;
   const hit = pickAt(ev);
   if (!hit) return;
+  if (measureMode === 'parts') {
+    inspectPart(hit.part);
+    return;
+  }
   const step = TOOLS[tool].steps[picks.length];
   const type = model.meta.faces[hit.fid].type;
   if (step.need !== 'any' && type !== step.need) {
@@ -434,6 +464,7 @@ async function submit() {
     case 'hole': req = { type: 'hole', face: p[0].fid }; break;
     case 's2h': req = { type: 'surface_hole', surface: p[0].fid, hole: p[1].fid }; break;
     case 'h2h': req = { type: 'hole_hole', a: p[0].fid, b: p[1].fid }; break;
+    case 'pitch': req = { type: 'pitch', a: p[0].fid, b: p[1].fid }; break;
     case 'f2f': req = { type: 'face_face', a: p[0].fid, b: p[1].fid }; break;
     case 'p2p':
       req = { type: 'point_point', picks: p.map((q) => ({ face: q.fid, point: q.point.toArray(), tol: q.snapTol })) };
@@ -453,6 +484,30 @@ async function submit() {
     setStatus('Error');
   } finally {
     resetPicks();
+  }
+}
+
+async function inspectPart(partIdx) {
+  if (!model || !Number.isInteger(partIdx) || !model.meta.parts[partIdx]) return;
+  const part = model.meta.parts[partIdx];
+  changeVisibility(`inspect ${part.name}`, () => {
+    model.partMeshes.forEach((mesh, i) => { mesh.visible = i === partIdx; });
+  });
+  clearHover();
+  setActiveHighlight(part.faces);
+  setStatus('Checking part dimensions…');
+  try {
+    const r = await fetch(`/api/model/${model.id}/measure`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'part_info', part: partIdx }),
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || 'Part measurement failed.');
+    addResult(data);
+    setStatus(`Showing ${part.name}`);
+  } catch (e) {
+    toast(e.message);
+    setStatus('Error');
   }
 }
 
@@ -649,7 +704,7 @@ function renderPartList() {
     };
     partCheckboxes.push(cb);
     const sw = el('span', 'swatch');
-    sw.style.background = '#' + PART_COLORS[i % PART_COLORS.length].toString(16).padStart(6, '0');
+    sw.style.background = '#' + displayPartColor(p.color, PART_COLORS[i % PART_COLORS.length]).getHexString();
     row.append(cb, sw, el('span', '', `${p.name} (${p.faces.length} faces)`));
     box.appendChild(row);
   });
@@ -865,6 +920,22 @@ function loop() {
 }
 loop();
 
+function setMeasureMode(nextMode) {
+  measureMode = nextMode;
+  const parts = measureMode === 'parts';
+  $('measureMode').checked = parts;
+  $('measureMode').setAttribute('aria-label', parts ? 'Measure by parts' : 'Measure by faces');
+  $('modeHelp').textContent = parts
+    ? 'Parts: click one part to isolate it and show its global X, Y, and Z distances.'
+    : 'Faces: use the measurement tools to inspect exact B-rep faces.';
+  document.querySelectorAll('.tool[data-tool]').forEach((button) => {
+    button.classList.toggle('mode-disabled', parts);
+    button.setAttribute('aria-disabled', String(parts));
+  });
+  resetPicks();
+  clearHover();
+}
+
 /* ------------------------------------------------------------------ wiring */
 const fileInput = $('fileInput');
 $('btnOpen').onclick = () => fileInput.click();
@@ -875,11 +946,16 @@ stage.addEventListener('drop', (e) => { e.preventDefault(); openFile(e.dataTrans
 
 document.querySelectorAll('.tool[data-tool]').forEach((b) => {
   b.onclick = () => {
+    if (measureMode === 'parts') {
+      toast('Switch to Faces mode to use face measurement tools.');
+      return;
+    }
     tool = b.dataset.tool;
     document.querySelectorAll('.tool[data-tool]').forEach((x) => x.classList.toggle('active', x === b));
     resetPicks();
   };
 });
+$('measureMode').onchange = (ev) => setMeasureMode(ev.target.checked ? 'parts' : 'faces');
 $('btnClear').onclick = () => { clearResults(); resetPicks(); };
 document.querySelectorAll('[data-view]').forEach((b) => { b.onclick = () => setView(b.dataset.view); });
 window.addEventListener('keydown', (e) => {

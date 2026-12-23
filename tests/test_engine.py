@@ -102,6 +102,18 @@ r = m.measure({"type": "hole_hole", "a": h10, "b": h6})
 # D6 axis: y=45,z=15 along X ; D10 axis: x=30,y=30 along Z -> skew, perpendicular offset 15 in z? (axes cross at z=15: distance 15 in y)
 check("D10 <-> D6 axis distance (skew)", r["primary"][1], 15)
 
+print("\n-- pitch")
+r = m.measure({"type": "pitch", "a": h10, "b": h8})
+check_true("pitch automatically selects X axis", r["primary"][0] == "X-axis pitch")
+check("D10 <-> D8 X pitch", r["primary"][1], 40)
+
+print("\n-- part dimensions")
+r = m.measure({"type": "part_info", "part": 0})
+check("part X distance", r["primary"][1], 100)
+part_rows = {row["label"]: row["value"] for row in r["rows"]}
+check("part Y distance", float(part_rows["Y-axis distance"].split()[0]), 60)
+check("part Z distance", float(part_rows["Z-axis distance"].split()[0]), 30)
+
 print("\n-- face to face")
 right = plane_with((0, 1), 100)
 r = m.measure({"type": "face_face", "a": left, "b": right})
