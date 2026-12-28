@@ -385,3 +385,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .side { width: 280px; }
   .file-name { display: none; }
 }
+
+/* ---------- multi-select box + assembly tree ---------- */
+.tools > * { flex-shrink: 0; }
+.select-box { position: absolute; border: 1px dashed var(--sel-a); background: rgba(57,182,255,.12); pointer-events: none; }
+.asm-tree:not(:empty) { border-top: 1px solid var(--line); padding-top: 10px; }
+.asm-tree h2 { font-size: 13px; margin-bottom: 6px; }
+.asm-tree details > :not(summary) { margin-left: 14px; }
+.asm-tree summary, .asm-tree label { display: flex; align-items: center; gap: 6px; padding: 3px 4px; cursor: pointer; overflow-wrap: anywhere; border-radius: 4px; }
+.asm-tree summary:hover, .asm-tree label:hover { background: var(--panel-2); }
+.asm-tree summary::before { content: '▸'; width: 10px; color: var(--muted); }
+.asm-tree details[open] > summary::before { content: '▾'; }
+.asm-tree label { padding-left: 16px; }
+.asm-tree input { accent-color: var(--sel-a); flex: none; }

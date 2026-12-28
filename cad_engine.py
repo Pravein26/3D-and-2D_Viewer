@@ -1,3 +1,4 @@
+import colorsys
 import math
 import os
 import threading
@@ -220,7 +221,8 @@ class Model:
                 ids.append(len(self.faces))
                 self.faces.append(f)
                 self.face_part.append(gi)
-            part = {"name": source_part.get("name") or f"Part {gi + 1}", "faces": ids}
+            part = {"name": source_part.get("name") or f"Part {gi + 1}", "faces": ids,
+                    "path": source_part.get("path", [])}
             color = _color_rgb(source_part.get("color"))
             if color is not None:
                 part["color"] = color
@@ -536,17 +538,39 @@ class Model:
             b.Add(comp, self.faces[f])
         return comp
 
-    def export_part_step(self, part_idx, step_path):
-        """Write a single indexed part (solid or sheet body) to an independent STEP file."""
-        if not isinstance(part_idx, int) or part_idx < 0 or part_idx >= len(self.part_shapes):
-            raise CadError("That part does not exist in this model.")
+    def export_parts_step(self, indices, step_path):
+        """Write the selected parts, in their original positions, to one STEP file."""
         with CAD_LOCK:
             from OCP.STEPControl import STEPControl_AsIs, STEPControl_Writer
             _set_static_str("write.step.unit", "MM")
+            comp, builder = TopoDS_Compound(), BRep_Builder()
+            builder.MakeCompound(comp)
+            for i in indices:
+                builder.Add(comp, self.part_shapes[i])
             wr = STEPControl_Writer()
-            wr.Transfer(self.part_shapes[part_idx], STEPControl_AsIs)
+            wr.Transfer(comp, STEPControl_AsIs)
             if wr.Write(step_path) != IFSelect_RetDone:
-                raise CadError("Could not extract this part to STEP.")
+                raise CadError("Could not extract these parts to STEP.")
+
+    def leaves(self, indices):
+        """Selected parts, copied without mesh triangulation and coloured as the viewer shows them, ready for IGES."""
+        with CAD_LOCK:
+            from OCP.BRepBuilderAPI import BRepBuilderAPI_Copy
+            out = []
+            for i in indices:
+                shp = self.part_shapes[i]
+                try:
+                    copied = BRepBuilderAPI_Copy(shp, True, False).Shape()
+                    if not copied.IsNull():
+                        shp = copied
+                except Exception:
+                    pass
+                out.append({
+                    "name": self.parts[i]["name"],
+                    "shape": shp,
+                    "color": _display_color(self.parts[i].get("color"), i),
+                })
+            return out
 
     # ---- public measurement API --------------------------------------------
     def measure(self, req):
@@ -888,6 +912,23 @@ def _color_rgb(color):
         return None
 
 
+# Keep in step with PART_COLORS and displayPartColor() in app.js.
+PART_COLORS = (0xd0dce8, 0xe6c88f, 0x9edbb9, 0xd1b5ec, 0xeeaaaa, 0x9fd6eb)
+
+
+def _display_color(rgb, index):
+    """The colour the 3D viewer paints a part, as an OCC colour."""
+    from OCP.Quantity import Quantity_Color, Quantity_TOC_RGB, Quantity_TOC_sRGB
+    if rgb is None:
+        c = PART_COLORS[index % len(PART_COLORS)]
+        return Quantity_Color((c >> 16) / 255, (c >> 8 & 255) / 255, (c & 255) / 255,
+                              Quantity_TOC_sRGB)
+    h, l, s = colorsys.rgb_to_hls(*rgb)
+    r, g, b = colorsys.hls_to_rgb(h, min(0.78, l + 0.10), min(1.0, s * 1.08))
+    clamp = lambda x: min(1.0, max(0.0, float(x)))
+    return Quantity_Color(clamp(r), clamp(g), clamp(b), Quantity_TOC_RGB)
+
+
 # --------------------------------------------------------------------------
 # STEP conversion (STEP -> IGES / STEP -> 2D DXF)
 # --------------------------------------------------------------------------
@@ -1049,9 +1090,17 @@ def _leaf_components(step_path):
     if not rd.Transfer(doc):
         raise CadError("STEP transfer failed.")
     leaves, ex = [], XCAFPrs_DocumentExplorer(doc, XCAFPrs_DocumentExplorerFlags_None)
+    stack, n_asm = [], 0          # assemblies above the current node
     while ex.More():
         node = ex.Current()
-        if not node.IsAssembly:
+        del stack[ex.CurrentDepth():]
+        if node.IsAssembly:
+            nm = TDataStd_Name()
+            n_asm += 1
+            label = (nm.Get().ToExtString() if node.RefLabel.FindAttribute(TDataStd_Name.GetID_s(), nm)
+                     else f"Assembly {n_asm}")
+            stack.append({"id": n_asm, "name": label})
+        else:
             nm = TDataStd_Name()
             name = nm.Get().ToExtString() if node.RefLabel.FindAttribute(TDataStd_Name.GetID_s(), nm) else "part"
             st = node.Style
@@ -1059,7 +1108,7 @@ def _leaf_components(step_path):
             shape = XCAFDoc_ShapeTool.GetShape_s(node.RefLabel).Moved(node.Location)
             if name.strip().upper() in ("", "SOLID", "SHELL", "COMPOUND", "FACE", "PART"):
                 name = f"{name.strip() or 'PART'}_{len(leaves) + 1}"      # unique, never anonymous
-            leaves.append({"name": name, "color": color, "shape": shape})
+            leaves.append({"name": name, "color": color, "shape": shape, "path": list(stack)})
         ex.Next()
     if not leaves:
         raise CadError("STEP file contains no shapes.")
@@ -1113,11 +1162,18 @@ def _write_iges_components(leaves, iges_path):
     doc = TDocStd_Document(TCollection_ExtendedString("out"))
     st = XCAFDoc_DocumentTool.ShapeTool_s(doc.Main())
     ct = XCAFDoc_DocumentTool.ColorTool_s(doc.Main())
+    added = 0
     for lf in leaves:
-        label = st.AddShape(lf["shape"], False)
-        TDataStd_Name.Set_s(label, TCollection_ExtendedString(lf["name"]))
+        shp = lf.get("shape")
+        if shp is None or shp.IsNull():
+            continue
+        label = st.AddShape(shp, False)
+        TDataStd_Name.Set_s(label, TCollection_ExtendedString(str(lf.get("name") or "part")))
         if lf.get("color") is not None:
             ct.SetColor(label, lf["color"], XCAFDoc_ColorSurf)
+        added += 1
+    if not added:
+        raise CadError("No valid geometry to export to IGES.")
     wr = IGESCAFControl_Writer()
     wr.SetColorMode(True)
     wr.SetNameMode(True)
@@ -1242,7 +1298,7 @@ def stamp_iges_start(iges_path, text):
 
 def step_to_iges(step_path, iges_path, profile="brep", precision=None,
                  heal=False, merge_faces=False, verify=True,
-                 dedupe=None, tile_max_area=None):
+                 dedupe=None, tile_max_area=None, leaves=None):
     """Convert a STEP file to IGES (for Zeiss CMM / CAD).
 
     profile     'brep' (default, original behaviour) | 'faces' | 'nurbs' | 'calypso'
@@ -1281,20 +1337,30 @@ def step_to_iges(step_path, iges_path, profile="brep", precision=None,
             do_dedupe = prof.get("dedupe", False) if dedupe is None else dedupe
             tile = prof.get("tile_max_area") if tile_max_area is None else tile_max_area
 
+            def _safe_step(shape, fn):
+                try:
+                    res = fn(shape)
+                    return res if (res is not None and not res.IsNull()) else shape
+                except Exception:
+                    return shape
+
             def process(shape):
                 if heal:
-                    shape = _heal_shape(shape, tol=float(precision or 1e-5), merge_faces=merge_faces)
+                    shape = _safe_step(shape, lambda s: _heal_shape(s, tol=float(precision or 1e-5), merge_faces=merge_faces))
                 if prof.get("split_closed"):
-                    shape = _split_closed_faces(shape)
+                    shape = _safe_step(shape, _split_closed_faces)
                 if tile:
-                    shape = _tile_large_faces(shape, tile)
+                    shape = _safe_step(shape, lambda s: _tile_large_faces(s, tile))
                 if prof.get("nurbs"):
-                    shape = _to_nurbs(shape)
+                    shape = _safe_step(shape, _to_nurbs)
                 return shape
 
             if prof.get("colors"):
                 # part-by-part: keeps names + colours, can drop duplicate bodies
-                leaves = _leaf_components(step_path)
+                if leaves is None:      # whole file: same colours as the viewer
+                    leaves = _leaf_components(step_path)
+                    for i, lf in enumerate(leaves):
+                        lf["color"] = _display_color(_color_rgb(lf["color"]), i)
                 removed = []
                 if do_dedupe:
                     leaves, removed = _dedupe_leaves(leaves)

@@ -21,13 +21,6 @@ from viewer2d_engine import ALLOWED_2D_EXTS, Viewer2DError, load_2d_file
 
 FROZEN = getattr(sys, "frozen", False)
 BASE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
-UPLOADS = (
-    os.path.join(tempfile.gettempdir(), "3D_STEP_2D_Viewer", "uploads")
-    if FROZEN
-    else os.path.join(BASE, "uploads")
-)
-os.makedirs(UPLOADS, exist_ok=True)
-
 app = Flask(
     __name__,
     template_folder=os.path.join(BASE, "templates"),
@@ -110,11 +103,12 @@ def upload_2d():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
-def _run_conversion(src_step, mode, base, out_dir):
+def _run_conversion(src_step, mode, base, out_dir, leaves=None):
     if mode == "iges":
         name = f"{base}.igs"
         out = os.path.join(out_dir, name)
-        report = step_to_iges(src_step, out, profile="calypso", heal=True, dedupe=True)
+        report = step_to_iges(src_step, out, profile="calypso", heal=True, dedupe=True,
+                              leaves=leaves)
     elif mode == "dxf":
         name = f"{base}_views.dxf"
         out = os.path.join(out_dir, name)
@@ -128,6 +122,18 @@ def _run_conversion(src_step, mode, base, out_dir):
     with open(out, "rb") as fh:
         payload = fh.read()
     return payload, name, report
+
+
+def _safe_report_header(report):
+    raw = json.dumps(report, ensure_ascii=True)
+    if len(raw) <= 3500:
+        return raw
+    slim = {k: v for k, v in report.items() if k not in ("duplicates_removed", "warnings")}
+    if "duplicates_removed" in report:
+        slim["duplicates_removed_count"] = len(report["duplicates_removed"])
+    if "warnings" in report:
+        slim["warnings"] = report["warnings"][:3]
+    return json.dumps(slim, ensure_ascii=True)[:3500]
 
 
 @app.route("/convert", methods=["POST"])
@@ -158,33 +164,49 @@ def convert():
         as_attachment=True,
         download_name=name,
     )
-    resp.headers["X-Convert-Report"] = json.dumps(report, ensure_ascii=True)
+    resp.headers["X-Convert-Report"] = _safe_report_header(report)
     return resp
 
 
 @app.route("/api/model/<model_id>/export_part", methods=["POST"])
 def export_part(model_id):
     req = request.get_json(silent=True) or {}
-    part_idx = req.get("part")
+    picked = req.get("parts")
     mode = req.get("mode")
     if mode not in ("iges", "dxf", "dxf3d"):
         return jsonify(error="Choose a conversion format (IGES, DXF 2D, or DXF 3D)."), 400
-    if not isinstance(part_idx, int) or isinstance(part_idx, bool):
-        return jsonify(error="Invalid part index."), 400
+    if not isinstance(picked, list) or not picked or any(type(i) is not int for i in picked):
+        return jsonify(error="Select at least one part."), 400
 
     model = _get(model_id)
-    if part_idx < 0 or part_idx >= len(model.parts):
+    picked = sorted(set(picked))
+    if picked[0] < 0 or picked[-1] >= len(model.parts):
         return jsonify(error="That part does not exist in this model."), 400
 
     model_base = os.path.splitext(secure_filename(model.name) or "model")[0]
-    part_slug = secure_filename(model.parts[part_idx]["name"]) or f"Part_{part_idx + 1}"
+    label_slug = secure_filename(str(req.get("label") or ""))
+    if label_slug:
+        part_slug = label_slug
+    elif len(picked) == 1:
+        part_slug = secure_filename(model.parts[picked[0]]["name"]) or f"Part_{picked[0] + 1}"
+    else:
+        part_slug = f"{len(picked)}_parts"
     base = f"{model_base}_{part_slug}"
 
     tmp = tempfile.mkdtemp()
     src = os.path.join(tmp, f"{base}.step")
     try:
-        model.export_part_step(part_idx, src)
-        payload, name, report = _run_conversion(src, mode, base, tmp)
+        if mode == "iges":        # written straight from memory: keeps names and colours
+            leaves = model.leaves(picked)
+            try:
+                payload, name, _ = _run_conversion(src, mode, base, tmp, leaves)
+            except Exception:
+                # Fallback via clean STEP round-trip if in-memory XCAF export fails
+                model.export_parts_step(picked, src)
+                payload, name, _ = _run_conversion(src, mode, base, tmp, None)
+        else:
+            model.export_parts_step(picked, src)
+            payload, name, _ = _run_conversion(src, mode, base, tmp, None)
     except CadError as exc:
         return jsonify(error=str(exc)), 400
     except Exception as exc:
@@ -192,13 +214,11 @@ def export_part(model_id):
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
-    resp = send_file(
+    return send_file(
         io.BytesIO(payload),
         as_attachment=True,
         download_name=name,
     )
-    resp.headers["X-Convert-Report"] = json.dumps(report, ensure_ascii=True)
-    return resp
 
 
 @app.route("/api/upload", methods=["POST"])
@@ -211,15 +231,19 @@ def upload():
         raise CadError("Only .step / .stp files are supported. Export STEP (AP203/214/242) from NX.")
     safe = secure_filename(f.filename) or "model.step"
     model_id = uuid.uuid4().hex[:12]
-    path = os.path.join(UPLOADS, f"{model_id}_{safe}")
-    f.save(path)
+    # The STEP file is only needed while the model loads, so it is always removed.
+    tmp = tempfile.mkdtemp()
+    path = os.path.join(tmp, safe)
     t0 = time.time()
     try:
+        f.save(path)
         model = Model(path, f.filename)
     except CadError:
         raise
     except Exception as exc:                                    # OCC failures
         raise CadError(f"Could not process this file: {exc}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     MODELS[model_id] = model
     while len(MODELS) > MAX_MODELS:
         MODELS.popitem(last=False)

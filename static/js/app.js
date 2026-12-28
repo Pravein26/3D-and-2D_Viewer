@@ -75,6 +75,8 @@ const undoStack = [];
 const MAX_UNDO = 40;
 let partCheckboxes = [];
 let measureMode = 'faces';
+const selected = new Set();   // part indices chosen with Ctrl
+let treeChecks = [];          // [{ box, parts }] in the assembly tree
 
 const TOOLS = {
   inspect: { name: 'Inspect face', steps: [{ need: 'any', hint: 'Click a face to inspect it.' }] },
@@ -174,6 +176,9 @@ function disposeModel() {
   hideCtxMenu();
   undoStack.length = 0;
   partCheckboxes = [];
+  treeChecks = [];
+  $('asmTree').replaceChildren();
+  setSelection([]);
   clearResults();
   resetPicks();
   clearHover();
@@ -230,6 +235,7 @@ function buildModel(meta, buf) {
   $('empty').classList.add('hidden');
   viewerEl.classList.add('pick');
   renderPartList();
+  renderTree();
   setView('iso');
   updateHint();
 }
@@ -425,6 +431,7 @@ function resetPicks() {
 
 function handleClick(ev) {
   if (!model) return;
+  setSelection([]);
   const hit = pickAt(ev);
   if (!hit) return;
   if (measureMode === 'parts') {
@@ -655,6 +662,12 @@ function syncPartCheckboxes() {
   model.partMeshes.forEach((m, i) => {
     if (partCheckboxes[i]) partCheckboxes[i].checked = m.visible;
   });
+  for (const { box, parts } of treeChecks) {
+    const on = parts.filter((i) => model.partMeshes[i].visible).length;
+    box.checked = on === parts.length;
+    box.indeterminate = on > 0 && on < parts.length;
+  }
+  setSelection([...selected].filter((i) => model.partMeshes[i].visible));
 }
 
 function changeVisibility(label, mutate) {
@@ -710,12 +723,171 @@ function renderPartList() {
   });
 }
 
+/* ------------------------------------------------------------------ assembly tree */
+function renderTree() {
+  const root = { kids: new Map(), parts: [] };
+  model.meta.parts.forEach((p, i) => {
+    let node = root;
+    node.parts.push(i);
+    for (const a of p.path || []) {
+      if (!node.kids.has(a.id)) node.kids.set(a.id, { name: a.name, kids: new Map(), parts: [] });
+      node = node.kids.get(a.id);
+      node.parts.push(i);
+    }
+  });
+  const check = (name, parts) => {
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = true;
+    box.setAttribute('aria-label', `Show ${name}`);
+    box.onchange = () => {
+      const next = box.checked;
+      changeVisibility(`${next ? 'show' : 'hide'} ${name}`, () => {
+        parts.forEach((i) => { model.partMeshes[i].visible = next; });
+      });
+    };
+    treeChecks.push({ box, parts });
+    return box;
+  };
+  const draw = (node, host) => {
+    const done = new Set();
+    for (const i of node.parts) {          // keeps the STEP file's order
+      const a = (model.meta.parts[i].path || [])[node.depth || 0];
+      if (!a) {
+        const row = el('label');
+        const name = model.meta.parts[i].name;
+        row.append(check(name, [i]), el('span', '', name));
+        row.addEventListener('contextmenu', (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          showCtxMenuForParts(ev.clientX, ev.clientY, [i], name);
+        });
+        host.appendChild(row);
+      } else if (!done.has(a.id)) {
+        done.add(a.id);
+        const kid = node.kids.get(a.id);
+        kid.depth = (node.depth || 0) + 1;
+        const det = el('details');
+        det.open = kid.depth < 2;
+        const sum = el('summary');
+        sum.append(check(kid.name, kid.parts), el('span', '', kid.name));
+        sum.addEventListener('contextmenu', (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          showCtxMenuForParts(ev.clientX, ev.clientY, kid.parts, kid.name);
+        });
+        det.appendChild(sum);
+        draw(kid, det);
+        host.appendChild(det);
+      }
+    }
+  };
+  const host = $('asmTree');
+  host.appendChild(el('h2', '', 'Assembly-Details : '));
+  draw(root, host);
+}
+
+/* ------------------------------------------------------------------ Ctrl select: click or drag a box */
+function setSelection(ids) {
+  selected.clear();
+  ids.forEach((i) => selected.add(i));
+  model?.partMeshes.forEach((m, i) => m.material.emissive.setHex(selected.has(i) ? 0x1f6fb5 : 0));
+  requestRender();
+}
+
+/* Parts with at least one pixel on screen inside the box: each part is drawn in
+   its own ID colour off screen, so hidden-behind parts are never picked. */
+function visiblePartsIn(x, y, w, h) {
+  const W = viewerEl.clientWidth, H = viewerEl.clientHeight;
+  const target = new THREE.WebGLRenderTarget(W, H);
+  const background = scene.background;
+  const hidden = scene.children.filter((o) => o !== modelGroup && o !== camera && o.visible);
+  hidden.forEach((o) => { o.visible = false; });
+  scene.background = new THREE.Color(0x000000);
+  const saved = model.partMeshes.map((mesh, i) => {
+    const material = mesh.material;
+    const id = i + 1;
+    mesh.material = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
+    mesh.material.color.setRGB((id & 255) / 255, (id >> 8) / 255, 0);
+    mesh.children.forEach((c) => { c.visible = false; });
+    return material;
+  });
+  renderer.setRenderTarget(target);
+  renderer.render(scene, camera);
+  const px = new Uint8Array(w * h * 4);
+  renderer.readRenderTargetPixels(target, x, H - y - h, w, h, px);
+  renderer.setRenderTarget(null);
+  model.partMeshes.forEach((mesh, i) => {
+    mesh.material.dispose();
+    mesh.material = saved[i];
+    mesh.children.forEach((c) => { c.visible = true; });
+  });
+  hidden.forEach((o) => { o.visible = true; });
+  scene.background = background;
+  target.dispose();
+  const ids = new Set();
+  for (let k = 0; k < px.length; k += 4) {
+    const id = px[k] + (px[k + 1] << 8);
+    if (id) ids.add(id - 1);
+  }
+  requestRender();
+  return [...ids];
+}
+
+let boxDrag = null;
+const boxRect = (ev) => {
+  const r = viewerEl.getBoundingClientRect();
+  const cx = Math.min(Math.max(ev.clientX - r.left, 0), r.width);
+  const cy = Math.min(Math.max(ev.clientY - r.top, 0), r.height);
+  return {
+    x: Math.floor(Math.min(cx, boxDrag.x)), y: Math.floor(Math.min(cy, boxDrag.y)),
+    w: Math.floor(Math.abs(cx - boxDrag.x)), h: Math.floor(Math.abs(cy - boxDrag.y)),
+  };
+};
+/* Capture phase on the parent, so orbit/pan never sees a Ctrl + left drag. */
+viewerEl.addEventListener('pointerdown', (ev) => {
+  if (!model || ev.button !== 0 || !ev.ctrlKey) return;
+  ev.stopPropagation();
+  ev.preventDefault();
+  hideCtxMenu();
+  clearHover();
+  const r = viewerEl.getBoundingClientRect();
+  boxDrag = { x: ev.clientX - r.left, y: ev.clientY - r.top, div: el('div', 'select-box') };
+  viewerEl.appendChild(boxDrag.div);
+  viewerEl.setPointerCapture(ev.pointerId);
+}, true);
+viewerEl.addEventListener('pointermove', (ev) => {
+  if (!boxDrag) return;
+  const b = boxRect(ev);
+  Object.assign(boxDrag.div.style, { left: `${b.x}px`, top: `${b.y}px`, width: `${b.w}px`, height: `${b.h}px` });
+});
+const endBox = (ev) => {
+  if (!boxDrag) return;
+  const b = boxRect(ev);
+  boxDrag.div.remove();
+  boxDrag = null;
+  if (ev.type === 'pointercancel') return;
+  if (b.w < 5 && b.h < 5) {                       // Ctrl + click toggles one part
+    const hit = pickAt(ev);
+    if (!hit) return;
+    const next = new Set(selected);
+    if (!next.delete(hit.part)) next.add(hit.part);
+    setSelection([...next]);
+  } else if (b.w && b.h) {
+    setSelection([...new Set([...selected, ...visiblePartsIn(b.x, b.y, b.w, b.h)])]);
+  }
+  setStatus(`${selected.size} part${selected.size === 1 ? '' : 's'} selected`);
+};
+viewerEl.addEventListener('pointerup', endBox);
+viewerEl.addEventListener('pointercancel', endBox);
+
 /* ------------------------------------------------------------------ right-click context menu */
 const ctxMenu = $('ctxMenu');
 const ctxHide = $('ctxHide');
 const ctxShowOnly = $('ctxShowOnly');
 const ctxExportPart = $('ctxExportPart');
-let ctxPartIdx = -1;
+let ctxParts = [];
+let ctxLabel = '';
 
 const exportModal = $('exportModal');
 const exportTitle = $('exportTitle');
@@ -725,17 +897,18 @@ const exportOut = $('exportOut');
 const btnExportClose = $('btnExportClose');
 const btnExportCancel = $('btnExportCancel');
 const btnExportConvert = $('btnExportConvert');
-let exportPartIdx = -1;
+let exportParts = [];
+let exportLabel = '';
 let exportBusy = false;
 let exportUrl = null;
 
 function hideCtxMenu() {
   ctxMenu.classList.remove('open');
-  ctxPartIdx = -1;
+  ctxParts = [];
+  ctxLabel = '';
 }
 
-function showCtxMenu(clientX, clientY, partIdx) {
-  ctxPartIdx = partIdx;
+function positionCtxMenu(clientX, clientY) {
   ctxMenu.classList.add('open');
   const w = ctxMenu.offsetWidth;
   const h = ctxMenu.offsetHeight;
@@ -743,6 +916,30 @@ function showCtxMenu(clientX, clientY, partIdx) {
   const y = Math.min(clientY, window.innerHeight - h - 4);
   ctxMenu.style.left = Math.max(0, x) + 'px';
   ctxMenu.style.top = Math.max(0, y) + 'px';
+}
+
+function showCtxMenu(clientX, clientY, partIdx) {
+  if (!selected.has(partIdx)) setSelection([]);
+  ctxParts = selected.size ? [...selected].sort((a, b) => a - b) : [partIdx];
+  ctxLabel = ctxParts.length === 1 ? (model.meta.parts[ctxParts[0]]?.name || '') : '';
+  const what = ctxParts.length > 1 ? `${ctxParts.length} selected parts` : 'this part';
+  ctxHide.textContent = `Hide ${what}`;
+  ctxShowOnly.textContent = `Show only ${what}`;
+  ctxExportPart.textContent = `Export ${what}…`;
+  positionCtxMenu(clientX, clientY);
+}
+
+function showCtxMenuForParts(clientX, clientY, parts, label) {
+  if (!model || !parts || !parts.length) return;
+  ctxParts = [...new Set(parts)].sort((a, b) => a - b);
+  ctxLabel = label || '';
+  setSelection(ctxParts);
+  const count = ctxParts.length;
+  const what = count > 1 ? `${label} (${count} parts)` : (label || 'this part');
+  ctxHide.textContent = `Hide ${what}`;
+  ctxShowOnly.textContent = `Show only ${what}`;
+  ctxExportPart.textContent = `Export ${what}…`;
+  positionCtxMenu(clientX, clientY);
 }
 
 renderer.domElement.addEventListener('contextmenu', (ev) => {
@@ -768,38 +965,28 @@ document.addEventListener('pointerdown', (ev) => {
 });
 document.addEventListener('wheel', hideCtxMenu, { passive: true });
 
-ctxHide.onclick = (ev) => {
-  ev.stopPropagation();
-  if (model && ctxPartIdx >= 0 && model.partMeshes[ctxPartIdx]) {
-    const idx = ctxPartIdx;
-    const name = model.meta.parts[idx].name;
-    changeVisibility('hide this part', () => {
-      model.partMeshes[idx].visible = false;
+function applyToCtx(verb, visibleFor) {
+  const ids = new Set(ctxParts);
+  if (model && ids.size) {
+    changeVisibility(verb, () => {
+      model.partMeshes.forEach((m, i) => { m.visible = visibleFor(ids.has(i), m.visible); });
     });
-    setStatus(`Hidden: ${name}`);
+    setStatus(`${verb}: ${ids.size} part${ids.size > 1 ? 's' : ''}`);
   }
   hideCtxMenu();
-};
+}
+ctxHide.onclick = (ev) => { ev.stopPropagation(); applyToCtx('Hidden', (hit, was) => !hit && was); };
+ctxShowOnly.onclick = (ev) => { ev.stopPropagation(); applyToCtx('Showing only', (hit) => hit); };
 
-ctxShowOnly.onclick = (ev) => {
-  ev.stopPropagation();
-  if (model && ctxPartIdx >= 0 && model.partMeshes[ctxPartIdx]) {
-    const keep = ctxPartIdx;
-    const name = model.meta.parts[keep].name;
-    changeVisibility('show only this part', () => {
-      model.partMeshes.forEach((m, i) => { m.visible = i === keep; });
-    });
-    setStatus(`Showing only: ${name}`);
-  }
-  hideCtxMenu();
-};
-
-function openExportModal(partIdx) {
-  if (!model || !model.meta.parts[partIdx]) return;
-  exportPartIdx = partIdx;
-  const part = model.meta.parts[partIdx];
-  exportTitle.textContent = `Export ${part.name}`;
-  exportSub.textContent = `Convert and download only ${part.name} (${part.faces.length} faces) from ${model.meta.name}.`;
+function openExportModal(ids, label = '') {
+  if (!model || !ids.length) return;
+  exportParts = ids;
+  exportLabel = label || (ids.length === 1 ? (model.meta.parts[ids[0]]?.name || '') : '');
+  const what = label
+    ? (ids.length > 1 ? `${label} (${ids.length} parts)` : label)
+    : (ids.length > 1 ? `${ids.length} parts` : model.meta.parts[ids[0]].name);
+  exportTitle.textContent = `Export ${what}`;
+  exportSub.textContent = `Convert and download only ${what} from ${model.meta.name}, as one file.`;
   exportMsg.className = 'modal-msg';
   exportMsg.textContent = '';
   exportOut.replaceChildren();
@@ -811,15 +998,17 @@ function openExportModal(partIdx) {
 function closeExportModal() {
   if (exportBusy) return;
   exportModal.hidden = true;
-  exportPartIdx = -1;
+  exportParts = [];
+  exportLabel = '';
   if (exportUrl) { URL.revokeObjectURL(exportUrl); exportUrl = null; }
 }
 
 ctxExportPart.onclick = (ev) => {
   ev.stopPropagation();
-  const idx = ctxPartIdx;
+  const ids = ctxParts;
+  const label = ctxLabel;
   hideCtxMenu();
-  openExportModal(idx);
+  openExportModal(ids, label);
 };
 
 btnExportClose.onclick = closeExportModal;
@@ -829,7 +1018,7 @@ exportModal.addEventListener('click', (ev) => {
 });
 
 btnExportConvert.onclick = async () => {
-  if (exportBusy || !model || exportPartIdx < 0) return;
+  if (exportBusy || !model || !exportParts.length) return;
   const modeEl = document.querySelector('input[name="exportMode"]:checked');
   const mode = modeEl ? modeEl.value : 'iges';
   exportBusy = true;
@@ -838,14 +1027,14 @@ btnExportConvert.onclick = async () => {
   exportOut.replaceChildren();
   if (exportUrl) { URL.revokeObjectURL(exportUrl); exportUrl = null; }
   exportMsg.className = 'modal-msg';
-  exportMsg.textContent = 'Converting selected part…';
-  setStatus('Converting part…');
+  exportMsg.textContent = 'Converting selection…';
+  setStatus('Converting…');
 
   try {
     const r = await fetch(`/api/model/${model.id}/export_part`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ part: exportPartIdx, mode }),
+      body: JSON.stringify({ parts: exportParts, mode, label: exportLabel }),
     });
     if (!r.ok) {
       let errMsg = 'Export failed.';
@@ -854,7 +1043,7 @@ btnExportConvert.onclick = async () => {
     }
     const blob = await r.blob();
     const cd = r.headers.get('Content-Disposition') || '';
-    const filename = cd.match(/filename="?([^";]+)/)?.[1] || `part_${exportPartIdx + 1}`;
+    const filename = cd.match(/filename="?([^";]+)/)?.[1] || 'parts';
     exportUrl = URL.createObjectURL(blob);
 
     const a = document.createElement('a');
@@ -875,7 +1064,9 @@ btnExportConvert.onclick = async () => {
     setStatus(`Exported ${filename}`);
   } catch (err) {
     exportMsg.className = 'modal-msg er';
-    exportMsg.textContent = err.message;
+    exportMsg.textContent = err.message === 'Failed to fetch'
+      ? 'Connection to the local server failed during conversion. Please ensure the app is running and retry.'
+      : err.message;
     setStatus('Error');
   } finally {
     exportBusy = false;
@@ -962,7 +1153,7 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (!exportModal.hidden) closeExportModal();
     else if (ctxMenu.classList.contains('open')) hideCtxMenu();
-    else resetPicks();
+    else { setSelection([]); resetPicks(); }
     return;
   }
   if ((e.ctrlKey || e.metaKey) && (e.key || '').toLowerCase() === 'z' && !e.shiftKey) {
